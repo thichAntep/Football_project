@@ -63,13 +63,13 @@ namespace QuanLySanBong.GUI
             // Tô nút đang chọn (màu nền khác với các nút còn lại)
             if (nutDangChon != null)
             {
-                nutDangChon.BackColor = GiaoDien.Sidebar;
+                nutDangChon.BackColor = BangMau.Sidebar;
                 nutDangChon.ForeColor = Color.FromArgb(226, 232, 240);
-                nutDangChon.FlatAppearance.MouseOverBackColor = GiaoDien.SidebarHover;
+                nutDangChon.FlatAppearance.MouseOverBackColor = BangMau.SidebarHover;
             }
-            nut.BackColor = GiaoDien.Chinh;
+            nut.BackColor = BangMau.Chinh;
             nut.ForeColor = Color.White;
-            nut.FlatAppearance.MouseOverBackColor = GiaoDien.Chinh;
+            nut.FlatAppearance.MouseOverBackColor = BangMau.Chinh;
             nutDangChon = nut;
         }
 

@@ -12,6 +12,30 @@ namespace QuanLySanBong.DAL
         public static LichSanDAL Instance => instance;
 
         private LichSanDAL() { }
+        public DataTable GetLichTheoNgay0(DateTime ngay)
+        {
+            const string query = @"
+                SELECT s.MaSan, s.TenSan, s.TrangThai AS TrangThaiSan,
+                       kg.MaKhungGio, kg.GioBatDau, kg.GioKetThuc,
+                       p.TrangThai, k.TenKH, k.SoDienThoai
+                FROM SanBong_KhungGio sbk
+                INNER JOIN SanBong s   ON sbk.MaSan = s.MaSan
+                INNER JOIN KhungGio kg ON sbk.MaKhungGio = kg.MaKhungGio
+                LEFT JOIN PHIEUDATSAN p
+                       ON p.MaSan = sbk.MaSan
+                      AND p.GioBatDau = kg.GioBatDau
+                      AND p.NgayDat = @Ngay
+                      AND p.TrangThai <> @DaHuy
+                LEFT JOIN KhachHang k ON k.MaKH = p.MaKH
+                WHERE kg.TrangThai = 1
+                ORDER BY s.MaSan, kg.GioBatDau";
+
+            return DataProvider.Instance.ExecuteQuery(query, new[]
+            {
+                new SqlParameter("@Ngay", SqlDbType.Date) { Value = ngay.Date },
+                new SqlParameter("@DaHuy", SqlDbType.NVarChar, 20) { Value = HangSo.PHIEU_DA_HUY }
+            });
+        }
 
         // 1. Tất cả khung giờ đang hoạt động
         public List<KhungGioDTO> GetAllKhungGio()

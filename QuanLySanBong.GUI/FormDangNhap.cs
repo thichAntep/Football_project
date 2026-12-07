@@ -21,7 +21,7 @@ namespace QuanLySanBong.GUI
             btnDangNhap.Enabled = false;
             try
             {
-                bool thanhCong = await GiaoDien.TaiAsync(this, () => taiKhoanBUS.DangNhap(tenDangNhap, matKhau));
+                bool thanhCong = await TienIch.TaiAsync(this, () => taiKhoanBUS.DangNhap(tenDangNhap, matKhau));
                 if (!thanhCong)
                 {
                     ThongBao.CanhBao("Tên đăng nhập hoặc mật khẩu không đúng.");

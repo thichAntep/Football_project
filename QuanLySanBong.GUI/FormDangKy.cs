@@ -23,7 +23,7 @@ namespace QuanLySanBong.GUI
             btnDangKy.Enabled = false;
             try
             {
-                await GiaoDien.TaiAsync(this, () => taiKhoanBUS.DangKy(tenDangNhap, matKhau, nhapLai, hoTen));
+                await TienIch.TaiAsync(this, () => taiKhoanBUS.DangKy(tenDangNhap, matKhau, nhapLai, hoTen));
                 ThongBao.ThanhCong("Đăng ký thành công! Bạn có thể đăng nhập bằng tài khoản vừa tạo.");
                 Close();
             }

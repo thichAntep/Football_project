@@ -45,7 +45,7 @@ namespace QuanLySanBong.GUI
 
             try
             {
-                var dsLoai = await GiaoDien.TaiAsync(this, () => bus.LayLoaiSan());
+                var dsLoai = await TienIch.TaiAsync(this, () => bus.LayLoaiSan());
                 dsLoai.Insert(0, new LoaiSanDTO { MaLoai = 0, TenLoai = "Tất cả loại sân" });
                 cboLoaiSan.DisplayMember = "TenLoai";
                 cboLoaiSan.ValueMember = "MaLoai";
@@ -71,7 +71,7 @@ namespace QuanLySanBong.GUI
             {
                 int maLoai = cboLoaiSan.SelectedValue is int v ? v : 0;
                 DateTime ngay = dtpNgay.Value.Date;
-                List<OSanDTO> ds = await GiaoDien.TaiAsync(fplSoDoSan, () => bus.LaySoDo(ngay, maLoai));
+                List<OSanDTO> ds = await TienIch.TaiAsync(fplSoDoSan, () => bus.LaySoDo(ngay, maLoai));
 
                 ngayDangXem = ngay;
                 LamMoiPhieu();
@@ -102,7 +102,7 @@ namespace QuanLySanBong.GUI
                     Text = "Không có sân phù hợp.",
                     AutoSize = true,
                     Font = fontO,
-                    ForeColor = GiaoDien.ChuPhu,
+                    ForeColor = BangMau.ChuPhu,
                     Margin = new Padding(10)
                 });
                 fplSoDoSan.ResumeLayout();
@@ -133,7 +133,7 @@ namespace QuanLySanBong.GUI
                     Width = rongNhan,
                     Height = caoO,
                     Font = fontTen,
-                    ForeColor = GiaoDien.Chu,
+                    ForeColor = BangMau.Chu,
                     TextAlign = ContentAlignment.MiddleLeft,
                     Margin = new Padding(3)
                 });
@@ -155,23 +155,23 @@ namespace QuanLySanBong.GUI
                 FlatStyle = FlatStyle.Flat,
                 UseVisualStyleBackColor = false,
                 BackColor = MauO(o.TrangThai),
-                ForeColor = o.TrangThai == TrangThaiO.DangDa ? Color.White : GiaoDien.Chu,
+                ForeColor = o.TrangThai == TrangThaiO.DangDa ? Color.White : BangMau.Chu,
                 Text = o.TenKhungGio + Environment.NewLine + MoTa(o),
                 Cursor = Cursors.Hand,
                 Tag = o
             };
             btn.FlatAppearance.BorderSize = 1;
-            btn.FlatAppearance.BorderColor = GiaoDien.Vien;
+            btn.FlatAppearance.BorderColor = BangMau.Vien;
             btn.Click += NutO_Click;
             return btn;
         }
 
         private static Color MauO(TrangThaiO t) => t switch
         {
-            TrangThaiO.Trong => GiaoDien.OTrong,
-            TrangThaiO.DaDat => GiaoDien.ODaDat,
-            TrangThaiO.DangDa => GiaoDien.ODangDa,
-            _ => GiaoDien.OBaoTri
+            TrangThaiO.Trong => BangMau.OTrong,
+            TrangThaiO.DaDat => BangMau.ODaDat,
+            TrangThaiO.DangDa => BangMau.ODangDa,
+            _ => BangMau.OBaoTri
         };
 
         private static string MoTa(OSanDTO o) => o.TrangThai switch
@@ -190,7 +190,7 @@ namespace QuanLySanBong.GUI
             BoVienChon();
             nutDangChon = btn;
             btn.FlatAppearance.BorderSize = 3;
-            btn.FlatAppearance.BorderColor = GiaoDien.ChinhDam;
+            btn.FlatAppearance.BorderColor = BangMau.ChinhDam;
             oDangChon = o;
 
             switch (o.TrangThai)
@@ -214,7 +214,7 @@ namespace QuanLySanBong.GUI
             if (nutDangChon != null && !nutDangChon.IsDisposed)
             {
                 nutDangChon.FlatAppearance.BorderSize = 1;
-                nutDangChon.FlatAppearance.BorderColor = GiaoDien.Vien;
+                nutDangChon.FlatAppearance.BorderColor = BangMau.Vien;
             }
             nutDangChon = null;
         }
@@ -268,7 +268,7 @@ namespace QuanLySanBong.GUI
         {
             try
             {
-                var p = await GiaoDien.TaiAsync(this, () => bus.LayPhieu(o.MaPhieu!.Value));
+                var p = await TienIch.TaiAsync(this, () => bus.LayPhieu(o.MaPhieu!.Value));
                 if (p == null)
                 {
                     ThongBao.CanhBao("Không tìm thấy phiếu đặt (có thể đã bị hủy ở máy khác).");
@@ -322,7 +322,7 @@ namespace QuanLySanBong.GUI
             try
             {
                 string loi = "";
-                bool ok = await GiaoDien.TaiAsync(this, () => bus.DatSan(o, ngay, sdt, ten, tienCoc, ghiChu, out loi));
+                bool ok = await TienIch.TaiAsync(this, () => bus.DatSan(o, ngay, sdt, ten, tienCoc, ghiChu, out loi));
                 if (!ok)
                 {
                     ThongBao.CanhBao(loi);
@@ -347,7 +347,7 @@ namespace QuanLySanBong.GUI
             int maPhieu = oDangChon.MaPhieu.Value;
             try
             {
-                bool daHuy = await GiaoDien.TaiAsync(this, () => bus.HuyPhieu(maPhieu));
+                bool daHuy = await TienIch.TaiAsync(this, () => bus.HuyPhieu(maPhieu));
                 if (daHuy)
                 {
                     ThongBao.ThanhCong("Đã hủy phiếu.");

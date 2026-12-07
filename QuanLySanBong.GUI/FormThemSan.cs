@@ -20,8 +20,8 @@ namespace QuanLySanBong.GUI
         public FormThemSan()
         {
             InitializeComponent();
-            GiaoDien.BatDoubleBuffer(dgvDanhSachSan);
-            GiaoDien.BatDoubleBuffer(dgvDanhSachXoa);
+            TienIch.BatDoubleBuffer(dgvDanhSachSan);
+            TienIch.BatDoubleBuffer(dgvDanhSachXoa);
         }
 
         private async void FormThemSan_Load(object? sender, EventArgs e) => await TaiDuLieu();
@@ -38,7 +38,7 @@ namespace QuanLySanBong.GUI
         {
             try
             {
-                var (dsSan, dsLoai, dsKhung) = await GiaoDien.TaiAsync(this, () =>
+                var (dsSan, dsLoai, dsKhung) = await TienIch.TaiAsync(this, () =>
                     (sanBongBus.LayDanhSachSanKemKhungGio(), loaiSanBus.LayDanhSach(), khungGioBus.LayDanhSach()));
 
                 dangTaiDuLieu = true;
@@ -106,7 +106,7 @@ namespace QuanLySanBong.GUI
             btnLuuThem.Enabled = false;
             try
             {
-                int maSan = await GiaoDien.TaiAsync(this, () => sanBongBus.ThemSan(tenSan, maLoai, dsKhungGio, giaTien));
+                int maSan = await TienIch.TaiAsync(this, () => sanBongBus.ThemSan(tenSan, maLoai, dsKhungGio, giaTien));
                 ThongBao.ThanhCong($"Thêm sân thành công!\nMã sân: {maSan}\nSố khung giờ: {dsKhungGio.Count}");
                 grpThemSan.Visible = false;
                 await TaiDuLieu();
@@ -140,7 +140,7 @@ namespace QuanLySanBong.GUI
         {
             try
             {
-                DataTable data = await GiaoDien.TaiAsync(this, () => sanBongBus.LayDanhSachSan());
+                DataTable data = await TienIch.TaiAsync(this, () => sanBongBus.LayDanhSachSan());
                 dangTaiDuLieu = true;
                 cboXoaKhungGio.DataSource = null;
                 cboXoaSan.DisplayMember = "TenSan";
@@ -161,7 +161,7 @@ namespace QuanLySanBong.GUI
             if (dangTaiDuLieu || cboXoaSan.SelectedValue is not int maSan) return;
             try
             {
-                DataTable data = await GiaoDien.TaiAsync(this, () => sanBongBus.LayKhungGioCuaSan(maSan));
+                DataTable data = await TienIch.TaiAsync(this, () => sanBongBus.LayKhungGioCuaSan(maSan));
                 cboXoaKhungGio.DataSource = null;
                 cboXoaKhungGio.DisplayMember = "TenKhungGio";
                 cboXoaKhungGio.ValueMember = "MaID";     // MaID là khóa của SanBong_KhungGio (KHÔNG phải MaKhungGio)
@@ -201,7 +201,7 @@ namespace QuanLySanBong.GUI
             btnXacNhanXoar.Enabled = false;
             try
             {
-                string ketQua = await GiaoDien.TaiAsync(this, () => sanBongBus.XoaKhungGio(maID, tenSan));
+                string ketQua = await TienIch.TaiAsync(this, () => sanBongBus.XoaKhungGio(maID, tenSan));
                 ThongBao.ThanhCong(ketQua);
                 await TaiDuLieu();
                 await TaiComboXoaSan();

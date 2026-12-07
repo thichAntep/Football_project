@@ -29,7 +29,7 @@ namespace QuanLySanBong.GUI
         public ucDichVu()
         {
             InitializeComponent();
-            GiaoDien.BatDoubleBuffer(dgvPhieu);
+            TienIch.BatDoubleBuffer(dgvPhieu);
             // Quay lại màn hình thì tải lại (hóa đơn có thể đã được thanh toán ở màn Hóa Đơn)
             ParentChanged += async (s, e) => { if (Parent != null && daTaiLanDau && !dangXuLy) await TaiDuLieu(); };
             txtTimKiem.TextChanged += (s, e) => LocDichVu();
@@ -55,7 +55,7 @@ namespace QuanLySanBong.GUI
         {
             try
             {
-                var (dsSan, dsDVT, dsMon) = await GiaoDien.TaiAsync(this, () =>
+                var (dsSan, dsDVT, dsMon) = await TienIch.TaiAsync(this, () =>
                     (bus.LayDanhSachSan(), bus.LayDanhSachDVT(), bus.LayDanhSachDichVu()));
 
                 int? sanCu = MaSanDangChon;
@@ -105,7 +105,7 @@ namespace QuanLySanBong.GUI
 
             if (list.Count == 0)
             {
-                fplDichVu.Controls.Add(new Label { Text = "Không có dịch vụ nào phù hợp.", AutoSize = true, Font = fontO, ForeColor = GiaoDien.ChuPhu, Margin = new Padding(15) });
+                fplDichVu.Controls.Add(new Label { Text = "Không có dịch vụ nào phù hợp.", AutoSize = true, Font = fontO, ForeColor = BangMau.ChuPhu, Margin = new Padding(15) });
                 fplDichVu.ResumeLayout();
                 return;
             }
@@ -121,16 +121,16 @@ namespace QuanLySanBong.GUI
                     Font = fontO,
                     FlatStyle = FlatStyle.Flat,
                     UseVisualStyleBackColor = false,
-                    BackColor = conHang ? GiaoDien.The : GiaoDien.TieuDeLuoi,
-                    ForeColor = conHang ? GiaoDien.Chu : GiaoDien.ChuPhu,
+                    BackColor = conHang ? BangMau.The : BangMau.TieuDeLuoi,
+                    ForeColor = conHang ? BangMau.Chu : BangMau.ChuPhu,
                     Enabled = conHang,
                     Cursor = conHang ? Cursors.Hand : Cursors.No,
                     Text = $"{dv.TenDV}\n\n{dv.DonGia:N0} đ / {dv.DVT}\n" + (conHang ? $"Còn: {dv.SoLuongTon}" : "HẾT HÀNG"),
                     Tag = dv
                 };
                 btn.FlatAppearance.BorderSize = 1;
-                btn.FlatAppearance.BorderColor = conHang ? GiaoDien.Chinh : GiaoDien.Vien;
-                btn.FlatAppearance.MouseOverBackColor = GiaoDien.ChinhNhat;
+                btn.FlatAppearance.BorderColor = conHang ? BangMau.Chinh : BangMau.Vien;
+                btn.FlatAppearance.MouseOverBackColor = BangMau.ChinhNhat;
                 btn.Click += NutDichVu_Click;
                 fplDichVu.Controls.Add(btn);
             }
@@ -152,7 +152,7 @@ namespace QuanLySanBong.GUI
             try
             {
                 string thongBao = "";
-                bool ok = await GiaoDien.TaiAsync(this, () => bus.ThemDichVu(maSan, dv, out thongBao));
+                bool ok = await TienIch.TaiAsync(this, () => bus.ThemDichVu(maSan, dv, out thongBao));
                 if (!ok) ThongBao.CanhBao(thongBao);
                 else
                 {
@@ -186,7 +186,7 @@ namespace QuanLySanBong.GUI
             try
             {
                 int? maHD = null;
-                var ds = await GiaoDien.TaiAsync(dgvPhieu, () => bus.LayChiTiet(maSan, out maHD));
+                var ds = await TienIch.TaiAsync(dgvPhieu, () => bus.LayChiTiet(maSan, out maHD));
                 HienChiTiet(maHD, ds);
             }
             catch (Exception ex)
@@ -224,7 +224,7 @@ namespace QuanLySanBong.GUI
             dangXuLy = true;
             try
             {
-                await GiaoDien.TaiAsync(this, () => bus.XoaDichVu(maHD, item.MaDV, xoaHet));
+                await TienIch.TaiAsync(this, () => bus.XoaDichVu(maHD, item.MaDV, xoaHet));
                 int traLai = xoaHet ? item.SoLuong : 1;
                 var mon = dsDichVuHienTai.FirstOrDefault(x => x.MaDV == item.MaDV);
                 if (mon != null) mon.SoLuongTon += traLai;
@@ -252,18 +252,18 @@ namespace QuanLySanBong.GUI
             try
             {
                 // Tính tiền trước, cho người dùng xem lại rồi mới chốt
-                HoaDonDTO hd = await GiaoDien.TaiAsync(this, () => hoaDonBus.TinhTien(maHD));
+                HoaDonDTO hd = await TienIch.TaiAsync(this, () => hoaDonBus.TinhTien(maHD));
                 string canhBao = HoaDonBUS.CanhBao(hd);
                 if (!ThongBao.XacNhan(InHoaDon.MoTaTien(hd) + (canhBao.Length > 0 ? "\n\n" + canhBao : "") +
                                       "\n\nXác nhận thanh toán?", "Thanh toán"))
                     return;
 
-                hd = await GiaoDien.TaiAsync(this, () => hoaDonBus.ThanhToan(hd));
+                hd = await TienIch.TaiAsync(this, () => hoaDonBus.ThanhToan(hd));
                 bool inLuon = ThongBao.XacNhan($"Đã thanh toán hóa đơn #{hd.MaHD}.\nCòn phải thu: {hd.ConPhaiThu.ToString("N0", vi)} đ\n\nIn hóa đơn?",
                                                "Thanh toán thành công");
                 if (inLuon)
                 {
-                    var chiTiet = await GiaoDien.TaiAsync(this, () => hoaDonBus.GetChiTietDichVu(maHD));
+                    var chiTiet = await TienIch.TaiAsync(this, () => hoaDonBus.GetChiTietDichVu(maHD));
                     InHoaDon.XemTruoc(this, hd, chiTiet);
                 }
                 await TaiDuLieu();
@@ -293,7 +293,7 @@ namespace QuanLySanBong.GUI
             int maHD = maHDDangMo.Value;
             try
             {
-                var (hd, chiTiet) = await GiaoDien.TaiAsync(this, () => (hoaDonBus.GetById(maHD), hoaDonBus.GetChiTietDichVu(maHD)));
+                var (hd, chiTiet) = await TienIch.TaiAsync(this, () => (hoaDonBus.GetById(maHD), hoaDonBus.GetChiTietDichVu(maHD)));
                 if (hd == null) { ThongBao.CanhBao("Không tìm thấy hóa đơn."); return; }
                 InHoaDon.XemTruoc(this, hd, chiTiet);   // hóa đơn chưa thanh toán sẽ in chữ "TẠM TÍNH"
             }

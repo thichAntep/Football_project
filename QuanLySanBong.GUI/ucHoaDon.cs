@@ -19,7 +19,7 @@ namespace QuanLySanBong.GUI
         public ucHoaDon()
         {
             InitializeComponent();
-            GiaoDien.BatDoubleBuffer(dgvHoaDon);
+            TienIch.BatDoubleBuffer(dgvHoaDon);
             // Quay lại màn hình thì tải lại danh sách (có thể vừa thanh toán / gọi món ở màn Dịch Vụ)
             ParentChanged += async (s, e) => { if (Parent != null && cboTrangThai.Items.Count > 0) await LoadHoaDon(); };
             btnTim.Click += async (s, e) => await LoadHoaDon();
@@ -56,7 +56,7 @@ namespace QuanLySanBong.GUI
                 DateTime tu = dtpTuNgay.Value, den = dtpDenNgay.Value;
                 string tuKhoa = txtTim.Text.Trim();
 
-                DataTable dt = await GiaoDien.TaiAsync(dgvHoaDon, () => bus.TimHoaDon(tu, den, tt, tuKhoa));
+                DataTable dt = await TienIch.TaiAsync(dgvHoaDon, () => bus.TimHoaDon(tu, den, tt, tuKhoa));
                 dgvHoaDon.DataSource = dt;
                 if (dt.Rows.Count == 0) XoaChiTiet();
             }
@@ -83,7 +83,7 @@ namespace QuanLySanBong.GUI
 
             try
             {
-                var (hd, chiTiet) = await GiaoDien.TaiAsync(dgvChiTiet, () => (bus.GetById(maHD), bus.GetChiTietDichVu(maHD)));
+                var (hd, chiTiet) = await TienIch.TaiAsync(dgvChiTiet, () => (bus.GetById(maHD), bus.GetChiTietDichVu(maHD)));
                 if (lan != lanChonCuoi) return;      // đã chọn sang dòng khác trong lúc chờ
                 if (hd == null) { XoaChiTiet(); return; }
                 HienChiTiet(hd, chiTiet);
@@ -129,7 +129,7 @@ namespace QuanLySanBong.GUI
             try
             {
                 // Tính tiền trước, cho người dùng xem lại rồi mới chốt
-                HoaDonDTO hd = await GiaoDien.TaiAsync(this, () => bus.TinhTien(maHD));
+                HoaDonDTO hd = await TienIch.TaiAsync(this, () => bus.TinhTien(maHD));
                 string canhBao = HoaDonBUS.CanhBao(hd);
                 if (!ThongBao.XacNhan(InHoaDon.MoTaTien(hd) + (canhBao.Length > 0 ? "\n\n" + canhBao : "") +
                                       "\n\nXác nhận thanh toán?", "Thanh toán"))
@@ -138,7 +138,7 @@ namespace QuanLySanBong.GUI
                     return;
                 }
 
-                hd = await GiaoDien.TaiAsync(this, () => bus.ThanhToan(hd));
+                hd = await TienIch.TaiAsync(this, () => bus.ThanhToan(hd));
                 ThongBao.ThanhCong($"Thanh toán thành công hóa đơn #{hd.MaHD}!\nCòn phải thu: {hd.ConPhaiThu.ToString("N0", vi)} đ");
 
                 // Chỉ cập nhật dòng vừa thanh toán thay vì tải lại toàn bộ danh sách

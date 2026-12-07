@@ -90,3 +90,18 @@ namespace QuanLySanBong.DAL
         }
     }
 }
+/*                DECLARE @Nay date = CAST(@Now AS date), @Gio time = CAST(@Now AS time);
+                SELECT
+                    (SELECT COUNT(*) FROM PHIEUDATSAN
+                     WHERE NgayDat = @Nay AND TrangThai <> @DaHuy) AS LuotDatHomNay,
+                    (SELECT COUNT(*) FROM PHIEUDATSAN
+                     WHERE NgayDat = @Nay AND TrangThai = @DaDat AND GioBatDau > @Gio) AS LuotSapToi,
+                    (SELECT COUNT(*) FROM SanBong) AS TongSoSan,
+                    (SELECT COUNT(*) FROM SanBong s
+                     WHERE ISNULL(s.TrangThai, N'') <> @BaoTri
+                       AND NOT EXISTS (SELECT 1 FROM HoaDon h WHERE h.MaSan = s.MaSan AND h.TrangThai = @ChuaTT)
+                       AND NOT EXISTS (SELECT 1 FROM PHIEUDATSAN p
+                                       WHERE p.MaSan = s.MaSan AND p.NgayDat = @Nay AND p.TrangThai <> @DaHuy
+                                         AND p.GioBatDau <= @Gio AND p.GioKetThuc > @Gio)) AS SanTrongLucNay,
+                    (SELECT ISNULL(SUM(TongTien), 0) FROM HoaDon
+                     WHERE TrangThai = @DaTT AND GioRa >= @Nay AND GioRa < DATEADD(DAY, 1, CAST(@Nay AS datetime))) AS DoanhThuHomNay"; */

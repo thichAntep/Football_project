@@ -20,7 +20,7 @@ namespace QuanLySanBong.GUI
         public ucBaoCao()
         {
             InitializeComponent();
-            GiaoDien.BatDoubleBuffer(dgvBaoCao);
+            TienIch.BatDoubleBuffer(dgvBaoCao);
         }
 
         private async void ucBaoCao_Load(object? sender, EventArgs e)
@@ -36,7 +36,7 @@ namespace QuanLySanBong.GUI
         {
             try
             {
-                DataTable dt = await GiaoDien.TaiAsync(this, () => BaoCaoBUS.Instance.GetDanhSachSanBong());
+                DataTable dt = await TienIch.TaiAsync(this, () => BaoCaoBUS.Instance.GetDanhSachSanBong());
                 DataRow topRow = dt.NewRow();
                 topRow["MaSan"] = 0;
                 topRow["TenSan"] = "-- Tất cả các sân --";
@@ -71,7 +71,7 @@ namespace QuanLySanBong.GUI
                 DateTime tuNgay = dtpTuNgay.Value, denNgay = dtpDenNgay.Value;
                 int maSan = cboSanBong.SelectedValue != null && int.TryParse(cboSanBong.SelectedValue.ToString(), out int v) ? v : 0;
 
-                List<BaoCaoHoaDonDTO> list = await GiaoDien.TaiAsync(dgvBaoCao,
+                List<BaoCaoHoaDonDTO> list = await TienIch.TaiAsync(dgvBaoCao,
                     () => BaoCaoBUS.Instance.GetDanhSachHoaDon(tuNgay, denNgay, maSan));
 
                 dgvBaoCao.DataSource = null;

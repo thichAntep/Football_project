@@ -41,13 +41,15 @@
             pnlLogo = new Panel();
             lblTenPhanMem = new Label();
             pnlContent = new Panel();
+            flowLayoutPanel1 = new FlowLayoutPanel();
             pnlMenu.SuspendLayout();
             tlnMenu.SuspendLayout();
             pnlLogo.SuspendLayout();
+            pnlContent.SuspendLayout();
             SuspendLayout();
-            //
+            // 
             // pnlMenu
-            //
+            // 
             pnlMenu.BackColor = Color.FromArgb(15, 35, 75);
             pnlMenu.Controls.Add(tlnMenu);
             pnlMenu.Controls.Add(btnDangXuat);
@@ -58,18 +60,18 @@
             pnlMenu.Name = "pnlMenu";
             pnlMenu.Size = new Size(452, 991);
             pnlMenu.TabIndex = 0;
-            //
+            // 
             // tlnMenu
-            //
+            // 
             tlnMenu.BackColor = Color.FromArgb(15, 35, 75);
             tlnMenu.ColumnCount = 1;
             tlnMenu.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            tlnMenu.Controls.Add(btnTrangChu, 0, 0);
-            tlnMenu.Controls.Add(btnDatSan, 0, 1);
             tlnMenu.Controls.Add(btnDichVu, 0, 2);
             tlnMenu.Controls.Add(btnHoaDon, 0, 3);
             tlnMenu.Controls.Add(btnBaoCao, 0, 4);
             tlnMenu.Controls.Add(btnThemSan, 0, 5);
+            tlnMenu.Controls.Add(btnTrangChu, 0, 0);
+            tlnMenu.Controls.Add(btnDatSan, 0, 1);
             tlnMenu.Dock = DockStyle.Fill;
             tlnMenu.Location = new Point(0, 284);
             tlnMenu.Name = "tlnMenu";
@@ -84,9 +86,9 @@
             tlnMenu.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             tlnMenu.Size = new Size(452, 591);
             tlnMenu.TabIndex = 3;
-            //
+            // 
             // btnTrangChu
-            //
+            // 
             btnTrangChu.BackColor = Color.FromArgb(15, 35, 75);
             btnTrangChu.Cursor = Cursors.Hand;
             btnTrangChu.Dock = DockStyle.Fill;
@@ -107,9 +109,9 @@
             btnTrangChu.TextAlign = ContentAlignment.MiddleLeft;
             btnTrangChu.UseVisualStyleBackColor = false;
             btnTrangChu.Click += btnTrangChu_Click;
-            //
+            // 
             // btnDatSan
-            //
+            // 
             btnDatSan.BackColor = Color.FromArgb(15, 35, 75);
             btnDatSan.Cursor = Cursors.Hand;
             btnDatSan.Dock = DockStyle.Fill;
@@ -124,15 +126,15 @@
             btnDatSan.Name = "btnDatSan";
             btnDatSan.Padding = new Padding(30, 0, 0, 0);
             btnDatSan.Size = new Size(408, 104);
-            btnDatSan.TabIndex = 1;
+            btnDatSan.TabIndex = 2;
             btnDatSan.TabStop = false;
             btnDatSan.Text = "📅   Đặt sân";
             btnDatSan.TextAlign = ContentAlignment.MiddleLeft;
             btnDatSan.UseVisualStyleBackColor = false;
             btnDatSan.Click += btnDatSan_Click;
-            //
+            // 
             // btnDichVu
-            //
+            // 
             btnDichVu.BackColor = Color.FromArgb(15, 35, 75);
             btnDichVu.Cursor = Cursors.Hand;
             btnDichVu.Dock = DockStyle.Fill;
@@ -147,15 +149,15 @@
             btnDichVu.Name = "btnDichVu";
             btnDichVu.Padding = new Padding(30, 0, 0, 0);
             btnDichVu.Size = new Size(408, 104);
-            btnDichVu.TabIndex = 2;
+            btnDichVu.TabIndex = 1;
             btnDichVu.TabStop = false;
-            btnDichVu.Text = "🥤   Dịch vụ";
+            btnDichVu.Text = "\U0001f964   Dịch vụ";
             btnDichVu.TextAlign = ContentAlignment.MiddleLeft;
             btnDichVu.UseVisualStyleBackColor = false;
             btnDichVu.Click += btnDichVu_Click;
-            //
+            // 
             // btnHoaDon
-            //
+            // 
             btnHoaDon.BackColor = Color.FromArgb(15, 35, 75);
             btnHoaDon.Cursor = Cursors.Hand;
             btnHoaDon.Dock = DockStyle.Fill;
@@ -172,13 +174,13 @@
             btnHoaDon.Size = new Size(408, 104);
             btnHoaDon.TabIndex = 3;
             btnHoaDon.TabStop = false;
-            btnHoaDon.Text = "🧾   Hóa đơn";
+            btnHoaDon.Text = "\U0001f9fe   Hóa đơn";
             btnHoaDon.TextAlign = ContentAlignment.MiddleLeft;
             btnHoaDon.UseVisualStyleBackColor = false;
             btnHoaDon.Click += btnHoaDon_Click;
-            //
+            // 
             // btnBaoCao
-            //
+            // 
             btnBaoCao.BackColor = Color.FromArgb(15, 35, 75);
             btnBaoCao.Cursor = Cursors.Hand;
             btnBaoCao.Dock = DockStyle.Fill;
@@ -199,9 +201,9 @@
             btnBaoCao.TextAlign = ContentAlignment.MiddleLeft;
             btnBaoCao.UseVisualStyleBackColor = false;
             btnBaoCao.Click += btnBaoCao_Click;
-            //
+            // 
             // btnThemSan
-            //
+            // 
             btnThemSan.BackColor = Color.FromArgb(15, 35, 75);
             btnThemSan.Cursor = Cursors.Hand;
             btnThemSan.Dock = DockStyle.Fill;
@@ -222,9 +224,9 @@
             btnThemSan.TextAlign = ContentAlignment.MiddleLeft;
             btnThemSan.UseVisualStyleBackColor = false;
             btnThemSan.Click += btnThemSan_Click;
-            //
+            // 
             // btnDangXuat
-            //
+            // 
             btnDangXuat.BackColor = Color.FromArgb(15, 35, 75);
             btnDangXuat.Cursor = Cursors.Hand;
             btnDangXuat.Dock = DockStyle.Bottom;
@@ -244,9 +246,9 @@
             btnDangXuat.TextAlign = ContentAlignment.MiddleLeft;
             btnDangXuat.UseVisualStyleBackColor = false;
             btnDangXuat.Click += btnDangXuat_Click;
-            //
+            // 
             // lblNguoiDung
-            //
+            // 
             lblNguoiDung.AutoEllipsis = true;
             lblNguoiDung.BackColor = Color.FromArgb(30, 58, 110);
             lblNguoiDung.Dock = DockStyle.Top;
@@ -259,18 +261,18 @@
             lblNguoiDung.TabIndex = 1;
             lblNguoiDung.Text = "👤  Người dùng\r\nNhân viên";
             lblNguoiDung.TextAlign = ContentAlignment.MiddleLeft;
-            //
+            // 
             // pnlLogo
-            //
+            // 
             pnlLogo.Controls.Add(lblTenPhanMem);
             pnlLogo.Dock = DockStyle.Top;
             pnlLogo.Location = new Point(0, 0);
             pnlLogo.Name = "pnlLogo";
             pnlLogo.Size = new Size(452, 172);
             pnlLogo.TabIndex = 0;
-            //
+            // 
             // lblTenPhanMem
-            //
+            // 
             lblTenPhanMem.Dock = DockStyle.Fill;
             lblTenPhanMem.Font = new Font("Segoe UI Semibold", 12.5F, FontStyle.Bold);
             lblTenPhanMem.ForeColor = Color.White;
@@ -280,18 +282,26 @@
             lblTenPhanMem.TabIndex = 0;
             lblTenPhanMem.Text = "⚽  Quản Lý Sân Bóng";
             lblTenPhanMem.TextAlign = ContentAlignment.MiddleCenter;
-            //
+            // 
             // pnlContent
-            //
+            // 
             pnlContent.BackColor = Color.FromArgb(243, 246, 250);
+            pnlContent.Controls.Add(flowLayoutPanel1);
             pnlContent.Dock = DockStyle.Fill;
             pnlContent.Location = new Point(452, 0);
             pnlContent.Name = "pnlContent";
             pnlContent.Size = new Size(1367, 991);
             pnlContent.TabIndex = 1;
-            //
+            // 
+            // flowLayoutPanel1
+            // 
+            flowLayoutPanel1.Location = new Point(400, 603);
+            flowLayoutPanel1.Name = "flowLayoutPanel1";
+            flowLayoutPanel1.Size = new Size(400, 200);
+            flowLayoutPanel1.TabIndex = 0;
+            // 
             // Form_Main
-            //
+            // 
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(243, 246, 250);
@@ -306,6 +316,7 @@
             pnlMenu.ResumeLayout(false);
             tlnMenu.ResumeLayout(false);
             pnlLogo.ResumeLayout(false);
+            pnlContent.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -324,5 +335,6 @@
         private Panel pnlLogo;
         private Label lblTenPhanMem;
         private Panel pnlContent;
+        private FlowLayoutPanel flowLayoutPanel1;
     }
 }
