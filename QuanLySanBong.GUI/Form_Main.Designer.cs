@@ -36,6 +36,7 @@
             btnHoaDon = new Button();
             btnBaoCao = new Button();
             btnThemSan = new Button();
+            btnKhachHang = new Button();
             btnDangXuat = new Button();
             lblNguoiDung = new Label();
             pnlLogo = new Panel();
@@ -68,21 +69,23 @@
             tlnMenu.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
             tlnMenu.Controls.Add(btnDichVu, 0, 2);
             tlnMenu.Controls.Add(btnHoaDon, 0, 3);
-            tlnMenu.Controls.Add(btnBaoCao, 0, 4);
-            tlnMenu.Controls.Add(btnThemSan, 0, 5);
+            tlnMenu.Controls.Add(btnBaoCao, 0, 5);
+            tlnMenu.Controls.Add(btnThemSan, 0, 6);
+            tlnMenu.Controls.Add(btnKhachHang, 0, 4);
             tlnMenu.Controls.Add(btnTrangChu, 0, 0);
             tlnMenu.Controls.Add(btnDatSan, 0, 1);
             tlnMenu.Dock = DockStyle.Fill;
             tlnMenu.Location = new Point(0, 284);
             tlnMenu.Name = "tlnMenu";
             tlnMenu.Padding = new Padding(22, 26, 22, 0);
-            tlnMenu.RowCount = 7;
-            tlnMenu.RowStyles.Add(new RowStyle(SizeType.Absolute, 116F));
-            tlnMenu.RowStyles.Add(new RowStyle(SizeType.Absolute, 116F));
-            tlnMenu.RowStyles.Add(new RowStyle(SizeType.Absolute, 116F));
-            tlnMenu.RowStyles.Add(new RowStyle(SizeType.Absolute, 116F));
-            tlnMenu.RowStyles.Add(new RowStyle(SizeType.Absolute, 116F));
-            tlnMenu.RowStyles.Add(new RowStyle(SizeType.Absolute, 116F));
+            tlnMenu.RowCount = 8;
+            tlnMenu.RowStyles.Add(new RowStyle(SizeType.Absolute, 100F));
+            tlnMenu.RowStyles.Add(new RowStyle(SizeType.Absolute, 100F));
+            tlnMenu.RowStyles.Add(new RowStyle(SizeType.Absolute, 100F));
+            tlnMenu.RowStyles.Add(new RowStyle(SizeType.Absolute, 100F));
+            tlnMenu.RowStyles.Add(new RowStyle(SizeType.Absolute, 100F));
+            tlnMenu.RowStyles.Add(new RowStyle(SizeType.Absolute, 100F));
+            tlnMenu.RowStyles.Add(new RowStyle(SizeType.Absolute, 100F));
             tlnMenu.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             tlnMenu.Size = new Size(452, 591);
             tlnMenu.TabIndex = 3;
@@ -201,6 +204,29 @@
             btnBaoCao.TextAlign = ContentAlignment.MiddleLeft;
             btnBaoCao.UseVisualStyleBackColor = false;
             btnBaoCao.Click += btnBaoCao_Click;
+            // 
+            // btnKhachHang
+            // 
+            btnKhachHang.BackColor = Color.FromArgb(15, 35, 75);
+            btnKhachHang.Cursor = Cursors.Hand;
+            btnKhachHang.Dock = DockStyle.Fill;
+            btnKhachHang.FlatAppearance.BorderSize = 0;
+            btnKhachHang.FlatAppearance.MouseDownBackColor = Color.FromArgb(30, 58, 110);
+            btnKhachHang.FlatAppearance.MouseOverBackColor = Color.FromArgb(30, 58, 110);
+            btnKhachHang.FlatStyle = FlatStyle.Flat;
+            btnKhachHang.Font = new Font("Segoe UI Semibold", 10.5F);
+            btnKhachHang.ForeColor = Color.FromArgb(226, 232, 240);
+            btnKhachHang.Location = new Point(22, 496);
+            btnKhachHang.Margin = new Padding(0, 6, 0, 6);
+            btnKhachHang.Name = "btnKhachHang";
+            btnKhachHang.Padding = new Padding(30, 0, 0, 0);
+            btnKhachHang.Size = new Size(408, 104);
+            btnKhachHang.TabIndex = 6;
+            btnKhachHang.TabStop = false;
+            btnKhachHang.Text = "👥   Khách hàng";
+            btnKhachHang.TextAlign = ContentAlignment.MiddleLeft;
+            btnKhachHang.UseVisualStyleBackColor = false;
+            btnKhachHang.Click += btnKhachHang_Click;
             // 
             // btnThemSan
             // 
@@ -330,6 +356,7 @@
         private Button btnHoaDon;
         private Button btnBaoCao;
         private Button btnThemSan;
+        private Button btnKhachHang;
         private Button btnDangXuat;
         private Label lblNguoiDung;
         private Panel pnlLogo;
