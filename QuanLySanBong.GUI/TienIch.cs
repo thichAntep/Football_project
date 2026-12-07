@@ -1,6 +1,7 @@
 using System;
 using System.Drawing;
 using System.Reflection;
+using System.Runtime.ExceptionServices;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Microsoft.Data.SqlClient;
@@ -26,7 +27,13 @@ namespace QuanLySanBong.GUI
         /// </summary>
         public static async Task<T> TaiAsync<T>(Control vung, Func<T> truyVan)
         {
-            Task<T> viec = Task.Run(truyVan);
+            // Bắt lỗi ngay trong luồng nền rồi ném lại ở luồng giao diện. Nếu để lỗi "thoát" khỏi Task.Run,
+            // Visual Studio sẽ dừng chương trình (user-unhandled) dù nơi gọi đã có catch, vd: nhập trùng tên sân.
+            Task<(T? KetQua, ExceptionDispatchInfo? Loi)> viec = Task.Run<(T?, ExceptionDispatchInfo?)>(() =>
+            {
+                try { return (truyVan(), null); }
+                catch (Exception ex) { return (default, ExceptionDispatchInfo.Capture(ex)); }
+            });
             Label? nhan = null;
 
             if (await Task.WhenAny(viec, Task.Delay(200)) != viec)
@@ -34,7 +41,9 @@ namespace QuanLySanBong.GUI
 
             try
             {
-                return await viec;
+                var (ketQua, loi) = await viec;
+                loi?.Throw();          // giữ nguyên loại lỗi và stack trace cho nơi gọi
+                return ketQua!;
             }
             finally
             {

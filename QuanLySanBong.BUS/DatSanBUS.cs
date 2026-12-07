@@ -79,6 +79,8 @@ namespace QuanLySanBong.BUS
             ten = (ten ?? "").Trim();
             if (!Regex.IsMatch(sdt, @"^\d{9,11}$")) { loi = "Số điện thoại phải gồm 9-11 chữ số."; return false; }
             if (ten.Length == 0) { loi = "Vui lòng nhập tên khách hàng."; return false; }
+            if (ten.Length > 100) { loi = "Tên khách hàng tối đa 100 ký tự."; return false; }
+            if ((ghiChu ?? "").Trim().Length > 200) { loi = "Ghi chú tối đa 200 ký tự."; return false; }
             if (tienCoc < 0 || tienCoc > o.DonGia) { loi = "Tiền cọc phải từ 0 đến đơn giá."; return false; }
 
             if (KetThuc(ngay, o.GioBatDau, o.GioKetThuc) <= DateTime.Now)

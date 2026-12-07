@@ -40,6 +40,7 @@ namespace QuanLySanBong.BUS
             sdt = (sdt ?? "").Trim();
 
             if (ten.Length == 0) throw new ArgumentException("Vui lòng nhập tên khách hàng.");
+            if (ten.Length > 100) throw new ArgumentException("Tên khách hàng tối đa 100 ký tự.");
             if (!Regex.IsMatch(sdt, @"^\d{9,11}$")) throw new ArgumentException("Số điện thoại phải gồm 9-11 chữ số.");
             if (dal.DemTrungSDT(sdt, maKH) > 0)
                 throw new InvalidOperationException("Số điện thoại này đã có khách khác dùng.");

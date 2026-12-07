@@ -40,6 +40,8 @@ namespace QuanLySanBong.BUS
                 throw new ArgumentException("Tên đăng nhập tối đa 50 ký tự, họ tên tối đa 100 ký tự.");
             if (matKhau.Length < 4)
                 throw new ArgumentException("Mật khẩu phải có ít nhất 4 ký tự.");
+            if (matKhau.Length > 100)
+                throw new ArgumentException("Mật khẩu tối đa 100 ký tự.");
             if (matKhau != nhapLai)
                 throw new ArgumentException("Mật khẩu nhập lại không khớp.");
             if (taiKhoanDAL.KiemTraTenDangNhap(tenDangNhap))

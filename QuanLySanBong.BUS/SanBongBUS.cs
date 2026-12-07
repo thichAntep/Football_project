@@ -17,7 +17,10 @@ namespace QuanLySanBong.BUS
         /// <summary>Thêm sân mới cùng các khung giờ. Ném ArgumentException khi dữ liệu không hợp lệ.</summary>
         public int ThemSan(string tenSan, int maLoai, List<int> dsMaKhungGio, decimal giaTien)
         {
-            tenSan = (tenSan ?? "").Trim();
+            // Gộp khoảng trắng thừa và đưa chữ có dấu về cùng một dạng Unicode,
+            // để "Sân  1" hoặc "Sân 1" gõ kiểu tổ hợp vẫn bị coi là trùng với "Sân 1".
+            tenSan = string.Join(" ", (tenSan ?? "").Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries))
+                           .Normalize();
             if (tenSan.Length == 0) throw new ArgumentException("Vui lòng nhập tên sân.");
             if (tenSan.Length > 50) throw new ArgumentException("Tên sân tối đa 50 ký tự.");
             if (maLoai <= 0) throw new ArgumentException("Vui lòng chọn loại sân.");
@@ -25,7 +28,7 @@ namespace QuanLySanBong.BUS
             if (giaTien <= 0) throw new ArgumentException("Giá tiền phải lớn hơn 0.");
 
             int maSan = SanBongDAL.Instance.ThemSanKemKhungGio(tenSan, maLoai, dsMaKhungGio.Distinct().ToList(), giaTien);
-            if (maSan == -1) throw new ArgumentException("Tên sân này đã tồn tại.");
+            if (maSan == -1) throw new ArgumentException($"Tên sân \"{tenSan}\" đã tồn tại. Vui lòng nhập tên khác.");
             return maSan;
         }
 
