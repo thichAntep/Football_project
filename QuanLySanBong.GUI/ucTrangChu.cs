@@ -123,7 +123,9 @@ namespace QuanLySanBong.GUI
             // hôm nay: chỉ giữ vài khung gần nhất
             if (ngay == DateTime.Today && ds.Count > SO_KHUNG_HIEN)
                 ds.RemoveRange(SO_KHUNG_HIEN, ds.Count - SO_KHUNG_HIEN);
-
+            /*// ngày nào cũng chỉ giữ 3 khung đầu
+                if (ds.Count > SO_KHUNG_HIEN)
+                    ds.RemoveRange(SO_KHUNG_HIEN, ds.Count - SO_KHUNG_HIEN);*/
             return ds;
         }
 
@@ -155,7 +157,7 @@ namespace QuanLySanBong.GUI
 
             foreach (DataRow dong in dt.Rows)
             {
-                int maSan = (int)dong["MaSan"];
+                int maSan = (int)dong["MaSan"];           // muốn hiển thị bao nhiêu hàng thì saDaVe.Count == n ) bearak
                 if (sanDaVe.Contains(maSan)) continue;   // sân này vẽ rồi
                 sanDaVe.Add(maSan);
 

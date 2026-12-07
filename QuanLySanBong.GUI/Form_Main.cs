@@ -28,7 +28,8 @@ namespace QuanLySanBong.GUI
                 [btnDatSan] = () => new ucDatSan(),
                 [btnDichVu] = () => new ucDichVu(),
                 [btnHoaDon] = () => new ucHoaDon(),
-                [btnBaoCao] = () => new ucBaoCao()
+                [btnBaoCao] = () => new ucBaoCao(),
+                [btnKhachHang] = () => new ucKhachHang()
             };
 
             // Thông tin phụ thuộc người đăng nhập (không đặt được trong Designer)
@@ -78,6 +79,7 @@ namespace QuanLySanBong.GUI
         private void btnDichVu_Click(object? sender, EventArgs e) => MoManHinh(btnDichVu);
         private void btnHoaDon_Click(object? sender, EventArgs e) => MoManHinh(btnHoaDon);
         private void btnBaoCao_Click(object? sender, EventArgs e) => MoManHinh(btnBaoCao);
+        private void btnKhachHang_Click(object? sender, EventArgs e) => MoManHinh(btnKhachHang);
 
         private void btnThemSan_Click(object? sender, EventArgs e)
         {

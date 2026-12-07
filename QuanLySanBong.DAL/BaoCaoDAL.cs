@@ -55,7 +55,7 @@ namespace QuanLySanBong.DAL
                 DECLARE @Nay date = CAST(@Now AS date), @Gio time = CAST(@Now AS time);
                 SELECT
                     (SELECT COUNT(*) FROM PHIEUDATSAN
-                     WHERE NgayDat = @Nay AND TrangThai <> @DaHuy) AS LuotDatHomNay,
+                        WHERE NgayDat = @Nay AND TrangThai <> @DaHuy) AS LuotDatHomNay,
                     (SELECT COUNT(*) FROM PHIEUDATSAN
                      WHERE NgayDat = @Nay AND TrangThai = @DaDat AND GioBatDau > @Gio) AS LuotSapToi,
                     (SELECT COUNT(*) FROM SanBong) AS TongSoSan,
@@ -65,8 +65,10 @@ namespace QuanLySanBong.DAL
                        AND NOT EXISTS (SELECT 1 FROM PHIEUDATSAN p
                                        WHERE p.MaSan = s.MaSan AND p.NgayDat = @Nay AND p.TrangThai <> @DaHuy
                                          AND p.GioBatDau <= @Gio AND p.GioKetThuc > @Gio)) AS SanTrongLucNay,
-                    (SELECT ISNULL(SUM(TongTien), 0) FROM HoaDon
-                     WHERE TrangThai = @DaTT AND GioRa >= @Nay AND GioRa < DATEADD(DAY, 1, CAST(@Nay AS datetime))) AS DoanhThuHomNay";
+                      (SELECT ISNULL(SUM(TongTien), 0) FROM HoaDon
+                            WHERE TrangThai = @DaTT
+                                AND GioRa >= @Nay
+                                AND GioRa <  DATEADD(DAY,1,CAST(@Nay AS datetime))) AS DoanhThuHomNay";
 
             DataTable dt = DataProvider.Instance.ExecuteQuery(query, new[]
             {
@@ -77,7 +79,13 @@ namespace QuanLySanBong.DAL
                 new SqlParameter("@ChuaTT", SqlDbType.NVarChar, 30) { Value = HangSo.HD_CHUA_THANH_TOAN },
                 new SqlParameter("@DaTT", SqlDbType.NVarChar, 30) { Value = HangSo.HD_DA_THANH_TOAN }
             });
-
+            //Đổi thành đếm cả tháng 
+            /*
+             * SELECT COUNT(*) FORM PHIEUDATSAN
+             * WHERE MONTH(NgayDat) = MONTH(@Ngay)
+             * AND YEAR(NgayDat) = YEAR(@Nay)
+             * AND TrangThai <> @DaHuy) AS LuotDatHomNay, 
+             */
             DataRow r = dt.Rows[0];
             return new ThongKeHomNayDTO
             {
