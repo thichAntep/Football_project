@@ -29,190 +29,294 @@
         private void InitializeComponent()
         {
             pnlMenu = new Panel();
-            panel1 = new Panel();
-            label2 = new Label();
-            label1 = new Label();
             tlnMenu = new TableLayoutPanel();
-            btnThemSan = new Button();
             btnTrangChu = new Button();
             btnDatSan = new Button();
-            btnBaoCao = new Button();
             btnDichVu = new Button();
             btnHoaDon = new Button();
-            helpProvider1 = new HelpProvider();
-            sqlCommandBuilder1 = new Microsoft.Data.SqlClient.SqlCommandBuilder();
+            btnBaoCao = new Button();
+            btnThemSan = new Button();
+            btnDangXuat = new Button();
+            lblNguoiDung = new Label();
+            pnlLogo = new Panel();
+            lblTenPhanMem = new Label();
             pnlContent = new Panel();
+            flowLayoutPanel1 = new FlowLayoutPanel();
             pnlMenu.SuspendLayout();
-            panel1.SuspendLayout();
             tlnMenu.SuspendLayout();
+            pnlLogo.SuspendLayout();
+            pnlContent.SuspendLayout();
             SuspendLayout();
             // 
             // pnlMenu
             // 
-            pnlMenu.BackColor = Color.FromArgb(98, 167, 234);
-            pnlMenu.Controls.Add(panel1);
+            pnlMenu.BackColor = Color.FromArgb(15, 35, 75);
             pnlMenu.Controls.Add(tlnMenu);
+            pnlMenu.Controls.Add(btnDangXuat);
+            pnlMenu.Controls.Add(lblNguoiDung);
+            pnlMenu.Controls.Add(pnlLogo);
             pnlMenu.Dock = DockStyle.Left;
             pnlMenu.Location = new Point(0, 0);
             pnlMenu.Name = "pnlMenu";
-            pnlMenu.Size = new Size(271, 991);
+            pnlMenu.Size = new Size(452, 991);
             pnlMenu.TabIndex = 0;
-            // 
-            // panel1
-            // 
-            panel1.Controls.Add(label2);
-            panel1.Controls.Add(label1);
-            panel1.Location = new Point(3, 21);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(265, 97);
-            panel1.TabIndex = 0;
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Dock = DockStyle.Fill;
-            label2.Font = new Font("Segoe UI Semibold", 10.125F, FontStyle.Bold);
-            label2.Image = Properties.Resources.Sole;
-            label2.ImageAlign = ContentAlignment.BottomLeft;
-            label2.Location = new Point(0, 0);
-            label2.Name = "label2";
-            label2.Size = new Size(295, 74);
-            label2.TabIndex = 2;
-            label2.Text = "      \r\n        Quản Lý Sân Bóng";
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Dock = DockStyle.Fill;
-            label1.Image = Properties.Resources.Sole;
-            label1.ImageAlign = ContentAlignment.TopCenter;
-            label1.Location = new Point(0, 0);
-            label1.Name = "label1";
-            label1.Size = new Size(0, 32);
-            label1.TabIndex = 1;
-            label1.TextAlign = ContentAlignment.BottomCenter;
             // 
             // tlnMenu
             // 
-            tlnMenu.BackColor = Color.FromArgb(98, 167, 234);
+            tlnMenu.BackColor = Color.FromArgb(15, 35, 75);
             tlnMenu.ColumnCount = 1;
-            tlnMenu.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 20F));
-            tlnMenu.Controls.Add(btnThemSan, 0, 4);
+            tlnMenu.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tlnMenu.Controls.Add(btnDichVu, 0, 2);
+            tlnMenu.Controls.Add(btnHoaDon, 0, 3);
+            tlnMenu.Controls.Add(btnBaoCao, 0, 4);
+            tlnMenu.Controls.Add(btnThemSan, 0, 5);
             tlnMenu.Controls.Add(btnTrangChu, 0, 0);
             tlnMenu.Controls.Add(btnDatSan, 0, 1);
-            tlnMenu.Controls.Add(btnBaoCao, 0, 2);
-            tlnMenu.Controls.Add(btnDichVu, 0, 3);
-            tlnMenu.Controls.Add(btnHoaDon, 0, 5);
-            tlnMenu.Location = new Point(21, 143);
+            tlnMenu.Dock = DockStyle.Fill;
+            tlnMenu.Location = new Point(0, 284);
             tlnMenu.Name = "tlnMenu";
-            tlnMenu.RowCount = 6;
-            tlnMenu.RowStyles.Add(new RowStyle(SizeType.Percent, 16.666666F));
-            tlnMenu.RowStyles.Add(new RowStyle(SizeType.Percent, 16.666666F));
-            tlnMenu.RowStyles.Add(new RowStyle(SizeType.Percent, 16.666666F));
-            tlnMenu.RowStyles.Add(new RowStyle(SizeType.Percent, 16.666666F));
-            tlnMenu.RowStyles.Add(new RowStyle(SizeType.Percent, 16.666666F));
-            tlnMenu.RowStyles.Add(new RowStyle(SizeType.Percent, 16.666666F));
-            tlnMenu.Size = new Size(235, 650);
-            tlnMenu.TabIndex = 0;
-            // 
-            // btnThemSan
-            // 
-            btnThemSan.Dock = DockStyle.Fill;
-            btnThemSan.Font = new Font("Segoe UI Semibold", 10.125F, FontStyle.Bold);
-            btnThemSan.Location = new Point(3, 435);
-            btnThemSan.Name = "btnThemSan";
-            btnThemSan.Size = new Size(229, 102);
-            btnThemSan.TabIndex = 1;
-            btnThemSan.Text = "Thêm Sân";
-            btnThemSan.UseVisualStyleBackColor = false;
-            btnThemSan.Click += btnThemSan_Click;
+            tlnMenu.Padding = new Padding(22, 26, 22, 0);
+            tlnMenu.RowCount = 7;
+            tlnMenu.RowStyles.Add(new RowStyle(SizeType.Absolute, 116F));
+            tlnMenu.RowStyles.Add(new RowStyle(SizeType.Absolute, 116F));
+            tlnMenu.RowStyles.Add(new RowStyle(SizeType.Absolute, 116F));
+            tlnMenu.RowStyles.Add(new RowStyle(SizeType.Absolute, 116F));
+            tlnMenu.RowStyles.Add(new RowStyle(SizeType.Absolute, 116F));
+            tlnMenu.RowStyles.Add(new RowStyle(SizeType.Absolute, 116F));
+            tlnMenu.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tlnMenu.Size = new Size(452, 591);
+            tlnMenu.TabIndex = 3;
             // 
             // btnTrangChu
             // 
+            btnTrangChu.BackColor = Color.FromArgb(15, 35, 75);
+            btnTrangChu.Cursor = Cursors.Hand;
             btnTrangChu.Dock = DockStyle.Fill;
-            btnTrangChu.Font = new Font("Segoe UI Semibold", 10.125F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnTrangChu.ForeColor = Color.FromArgb(12, 27, 72);
-            btnTrangChu.Location = new Point(3, 3);
+            btnTrangChu.FlatAppearance.BorderSize = 0;
+            btnTrangChu.FlatAppearance.MouseDownBackColor = Color.FromArgb(30, 58, 110);
+            btnTrangChu.FlatAppearance.MouseOverBackColor = Color.FromArgb(30, 58, 110);
+            btnTrangChu.FlatStyle = FlatStyle.Flat;
+            btnTrangChu.Font = new Font("Segoe UI Semibold", 10.5F);
+            btnTrangChu.ForeColor = Color.FromArgb(226, 232, 240);
+            btnTrangChu.Location = new Point(22, 32);
+            btnTrangChu.Margin = new Padding(0, 6, 0, 6);
             btnTrangChu.Name = "btnTrangChu";
-            btnTrangChu.Size = new Size(229, 102);
-            btnTrangChu.TabIndex = 6;
-            btnTrangChu.Text = "Trang Chủ";
+            btnTrangChu.Padding = new Padding(30, 0, 0, 0);
+            btnTrangChu.Size = new Size(408, 104);
+            btnTrangChu.TabIndex = 0;
+            btnTrangChu.TabStop = false;
+            btnTrangChu.Text = "🏠   Trang chủ";
+            btnTrangChu.TextAlign = ContentAlignment.MiddleLeft;
             btnTrangChu.UseVisualStyleBackColor = false;
             btnTrangChu.Click += btnTrangChu_Click;
             // 
             // btnDatSan
             // 
+            btnDatSan.BackColor = Color.FromArgb(15, 35, 75);
+            btnDatSan.Cursor = Cursors.Hand;
             btnDatSan.Dock = DockStyle.Fill;
-            btnDatSan.Font = new Font("Segoe UI Semibold", 10.125F, FontStyle.Bold);
-            btnDatSan.ForeColor = Color.FromArgb(12, 27, 72);
-            btnDatSan.Location = new Point(3, 111);
+            btnDatSan.FlatAppearance.BorderSize = 0;
+            btnDatSan.FlatAppearance.MouseDownBackColor = Color.FromArgb(30, 58, 110);
+            btnDatSan.FlatAppearance.MouseOverBackColor = Color.FromArgb(30, 58, 110);
+            btnDatSan.FlatStyle = FlatStyle.Flat;
+            btnDatSan.Font = new Font("Segoe UI Semibold", 10.5F);
+            btnDatSan.ForeColor = Color.FromArgb(226, 232, 240);
+            btnDatSan.Location = new Point(22, 148);
+            btnDatSan.Margin = new Padding(0, 6, 0, 6);
             btnDatSan.Name = "btnDatSan";
-            btnDatSan.Size = new Size(229, 102);
-            btnDatSan.TabIndex = 7;
-            btnDatSan.Text = "Đặt Sân";
+            btnDatSan.Padding = new Padding(30, 0, 0, 0);
+            btnDatSan.Size = new Size(408, 104);
+            btnDatSan.TabIndex = 2;
+            btnDatSan.TabStop = false;
+            btnDatSan.Text = "📅   Đặt sân";
+            btnDatSan.TextAlign = ContentAlignment.MiddleLeft;
             btnDatSan.UseVisualStyleBackColor = false;
             btnDatSan.Click += btnDatSan_Click;
             // 
-            // btnBaoCao
-            // 
-            btnBaoCao.Dock = DockStyle.Fill;
-            btnBaoCao.Font = new Font("Segoe UI Semibold", 10.125F, FontStyle.Bold);
-            btnBaoCao.Location = new Point(3, 219);
-            btnBaoCao.Name = "btnBaoCao";
-            btnBaoCao.RightToLeft = RightToLeft.No;
-            btnBaoCao.Size = new Size(229, 102);
-            btnBaoCao.TabIndex = 8;
-            btnBaoCao.Text = "Báo Cáo";
-            btnBaoCao.UseVisualStyleBackColor = false;
-            btnBaoCao.Click += btnBaoCao_Click;
-            // 
             // btnDichVu
             // 
+            btnDichVu.BackColor = Color.FromArgb(15, 35, 75);
+            btnDichVu.Cursor = Cursors.Hand;
             btnDichVu.Dock = DockStyle.Fill;
-            btnDichVu.Font = new Font("Segoe UI Semibold", 10.125F, FontStyle.Bold);
-            btnDichVu.ForeColor = Color.FromArgb(12, 27, 72);
-            btnDichVu.Location = new Point(3, 327);
+            btnDichVu.FlatAppearance.BorderSize = 0;
+            btnDichVu.FlatAppearance.MouseDownBackColor = Color.FromArgb(30, 58, 110);
+            btnDichVu.FlatAppearance.MouseOverBackColor = Color.FromArgb(30, 58, 110);
+            btnDichVu.FlatStyle = FlatStyle.Flat;
+            btnDichVu.Font = new Font("Segoe UI Semibold", 10.5F);
+            btnDichVu.ForeColor = Color.FromArgb(226, 232, 240);
+            btnDichVu.Location = new Point(22, 264);
+            btnDichVu.Margin = new Padding(0, 6, 0, 6);
             btnDichVu.Name = "btnDichVu";
-            btnDichVu.Size = new Size(229, 102);
-            btnDichVu.TabIndex = 9;
-            btnDichVu.Text = "Dịch Vụ";
+            btnDichVu.Padding = new Padding(30, 0, 0, 0);
+            btnDichVu.Size = new Size(408, 104);
+            btnDichVu.TabIndex = 1;
+            btnDichVu.TabStop = false;
+            btnDichVu.Text = "\U0001f964   Dịch vụ";
+            btnDichVu.TextAlign = ContentAlignment.MiddleLeft;
             btnDichVu.UseVisualStyleBackColor = false;
-            btnDichVu.Click += btnDichuVu_Click;
+            btnDichVu.Click += btnDichVu_Click;
             // 
             // btnHoaDon
             // 
+            btnHoaDon.BackColor = Color.FromArgb(15, 35, 75);
+            btnHoaDon.Cursor = Cursors.Hand;
             btnHoaDon.Dock = DockStyle.Fill;
-            btnHoaDon.Font = new Font("Segoe UI Semibold", 10.125F, FontStyle.Bold);
-            btnHoaDon.ForeColor = Color.FromArgb(12, 27, 72);
-            btnHoaDon.Location = new Point(3, 543);
+            btnHoaDon.FlatAppearance.BorderSize = 0;
+            btnHoaDon.FlatAppearance.MouseDownBackColor = Color.FromArgb(30, 58, 110);
+            btnHoaDon.FlatAppearance.MouseOverBackColor = Color.FromArgb(30, 58, 110);
+            btnHoaDon.FlatStyle = FlatStyle.Flat;
+            btnHoaDon.Font = new Font("Segoe UI Semibold", 10.5F);
+            btnHoaDon.ForeColor = Color.FromArgb(226, 232, 240);
+            btnHoaDon.Location = new Point(22, 380);
+            btnHoaDon.Margin = new Padding(0, 6, 0, 6);
             btnHoaDon.Name = "btnHoaDon";
-            btnHoaDon.Size = new Size(229, 104);
-            btnHoaDon.TabIndex = 10;
-            btnHoaDon.Text = "Hóa Đơn";
+            btnHoaDon.Padding = new Padding(30, 0, 0, 0);
+            btnHoaDon.Size = new Size(408, 104);
+            btnHoaDon.TabIndex = 3;
+            btnHoaDon.TabStop = false;
+            btnHoaDon.Text = "\U0001f9fe   Hóa đơn";
+            btnHoaDon.TextAlign = ContentAlignment.MiddleLeft;
             btnHoaDon.UseVisualStyleBackColor = false;
             btnHoaDon.Click += btnHoaDon_Click;
             // 
+            // btnBaoCao
+            // 
+            btnBaoCao.BackColor = Color.FromArgb(15, 35, 75);
+            btnBaoCao.Cursor = Cursors.Hand;
+            btnBaoCao.Dock = DockStyle.Fill;
+            btnBaoCao.FlatAppearance.BorderSize = 0;
+            btnBaoCao.FlatAppearance.MouseDownBackColor = Color.FromArgb(30, 58, 110);
+            btnBaoCao.FlatAppearance.MouseOverBackColor = Color.FromArgb(30, 58, 110);
+            btnBaoCao.FlatStyle = FlatStyle.Flat;
+            btnBaoCao.Font = new Font("Segoe UI Semibold", 10.5F);
+            btnBaoCao.ForeColor = Color.FromArgb(226, 232, 240);
+            btnBaoCao.Location = new Point(22, 496);
+            btnBaoCao.Margin = new Padding(0, 6, 0, 6);
+            btnBaoCao.Name = "btnBaoCao";
+            btnBaoCao.Padding = new Padding(30, 0, 0, 0);
+            btnBaoCao.Size = new Size(408, 104);
+            btnBaoCao.TabIndex = 4;
+            btnBaoCao.TabStop = false;
+            btnBaoCao.Text = "📊   Báo cáo";
+            btnBaoCao.TextAlign = ContentAlignment.MiddleLeft;
+            btnBaoCao.UseVisualStyleBackColor = false;
+            btnBaoCao.Click += btnBaoCao_Click;
+            // 
+            // btnThemSan
+            // 
+            btnThemSan.BackColor = Color.FromArgb(15, 35, 75);
+            btnThemSan.Cursor = Cursors.Hand;
+            btnThemSan.Dock = DockStyle.Fill;
+            btnThemSan.FlatAppearance.BorderSize = 0;
+            btnThemSan.FlatAppearance.MouseDownBackColor = Color.FromArgb(30, 58, 110);
+            btnThemSan.FlatAppearance.MouseOverBackColor = Color.FromArgb(30, 58, 110);
+            btnThemSan.FlatStyle = FlatStyle.Flat;
+            btnThemSan.Font = new Font("Segoe UI Semibold", 10.5F);
+            btnThemSan.ForeColor = Color.FromArgb(226, 232, 240);
+            btnThemSan.Location = new Point(22, 612);
+            btnThemSan.Margin = new Padding(0, 6, 0, 6);
+            btnThemSan.Name = "btnThemSan";
+            btnThemSan.Padding = new Padding(30, 0, 0, 0);
+            btnThemSan.Size = new Size(408, 104);
+            btnThemSan.TabIndex = 5;
+            btnThemSan.TabStop = false;
+            btnThemSan.Text = "⚙   Quản lý sân";
+            btnThemSan.TextAlign = ContentAlignment.MiddleLeft;
+            btnThemSan.UseVisualStyleBackColor = false;
+            btnThemSan.Click += btnThemSan_Click;
+            // 
+            // btnDangXuat
+            // 
+            btnDangXuat.BackColor = Color.FromArgb(15, 35, 75);
+            btnDangXuat.Cursor = Cursors.Hand;
+            btnDangXuat.Dock = DockStyle.Bottom;
+            btnDangXuat.FlatAppearance.BorderSize = 0;
+            btnDangXuat.FlatAppearance.MouseDownBackColor = Color.FromArgb(30, 58, 110);
+            btnDangXuat.FlatAppearance.MouseOverBackColor = Color.FromArgb(30, 58, 110);
+            btnDangXuat.FlatStyle = FlatStyle.Flat;
+            btnDangXuat.Font = new Font("Segoe UI Semibold", 10.5F);
+            btnDangXuat.ForeColor = Color.FromArgb(226, 232, 240);
+            btnDangXuat.Location = new Point(0, 875);
+            btnDangXuat.Name = "btnDangXuat";
+            btnDangXuat.Padding = new Padding(30, 0, 0, 0);
+            btnDangXuat.Size = new Size(452, 116);
+            btnDangXuat.TabIndex = 2;
+            btnDangXuat.TabStop = false;
+            btnDangXuat.Text = "⎋   Đăng xuất";
+            btnDangXuat.TextAlign = ContentAlignment.MiddleLeft;
+            btnDangXuat.UseVisualStyleBackColor = false;
+            btnDangXuat.Click += btnDangXuat_Click;
+            // 
+            // lblNguoiDung
+            // 
+            lblNguoiDung.AutoEllipsis = true;
+            lblNguoiDung.BackColor = Color.FromArgb(30, 58, 110);
+            lblNguoiDung.Dock = DockStyle.Top;
+            lblNguoiDung.Font = new Font("Segoe UI", 9.5F);
+            lblNguoiDung.ForeColor = Color.FromArgb(203, 213, 225);
+            lblNguoiDung.Location = new Point(0, 172);
+            lblNguoiDung.Name = "lblNguoiDung";
+            lblNguoiDung.Padding = new Padding(34, 0, 13, 0);
+            lblNguoiDung.Size = new Size(452, 112);
+            lblNguoiDung.TabIndex = 1;
+            lblNguoiDung.Text = "👤  Người dùng\r\nNhân viên";
+            lblNguoiDung.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // pnlLogo
+            // 
+            pnlLogo.Controls.Add(lblTenPhanMem);
+            pnlLogo.Dock = DockStyle.Top;
+            pnlLogo.Location = new Point(0, 0);
+            pnlLogo.Name = "pnlLogo";
+            pnlLogo.Size = new Size(452, 172);
+            pnlLogo.TabIndex = 0;
+            // 
+            // lblTenPhanMem
+            // 
+            lblTenPhanMem.Dock = DockStyle.Fill;
+            lblTenPhanMem.Font = new Font("Segoe UI Semibold", 12.5F, FontStyle.Bold);
+            lblTenPhanMem.ForeColor = Color.White;
+            lblTenPhanMem.Location = new Point(0, 0);
+            lblTenPhanMem.Name = "lblTenPhanMem";
+            lblTenPhanMem.Size = new Size(452, 172);
+            lblTenPhanMem.TabIndex = 0;
+            lblTenPhanMem.Text = "⚽  Quản Lý Sân Bóng";
+            lblTenPhanMem.TextAlign = ContentAlignment.MiddleCenter;
+            // 
             // pnlContent
             // 
-            pnlContent.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            pnlContent.Location = new Point(275, 0);
+            pnlContent.BackColor = Color.FromArgb(243, 246, 250);
+            pnlContent.Controls.Add(flowLayoutPanel1);
+            pnlContent.Dock = DockStyle.Fill;
+            pnlContent.Location = new Point(452, 0);
             pnlContent.Name = "pnlContent";
-            pnlContent.Size = new Size(1544, 991);
+            pnlContent.Size = new Size(1367, 991);
             pnlContent.TabIndex = 1;
+            // 
+            // flowLayoutPanel1
+            // 
+            flowLayoutPanel1.Location = new Point(400, 603);
+            flowLayoutPanel1.Name = "flowLayoutPanel1";
+            flowLayoutPanel1.Size = new Size(400, 200);
+            flowLayoutPanel1.TabIndex = 0;
             // 
             // Form_Main
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(243, 246, 250);
             ClientSize = new Size(1819, 991);
             Controls.Add(pnlContent);
             Controls.Add(pnlMenu);
             Name = "Form_Main";
-            Text = "Form_Main";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Quản Lý Sân Bóng";
+            WindowState = FormWindowState.Maximized;
+            Load += Form_Main_Load;
             pnlMenu.ResumeLayout(false);
-            panel1.ResumeLayout(false);
-            panel1.PerformLayout();
             tlnMenu.ResumeLayout(false);
+            pnlLogo.ResumeLayout(false);
+            pnlContent.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -220,17 +324,17 @@
 
         private Panel pnlMenu;
         private TableLayoutPanel tlnMenu;
-        private Label label1;
-        private Panel panel1;
-        private Label label2;
-        private HelpProvider helpProvider1;
-        private Button btnThemSan;
         private Button btnTrangChu;
-        private Microsoft.Data.SqlClient.SqlCommandBuilder sqlCommandBuilder1;
-        private Panel pnlContent;
         private Button btnDatSan;
-        private Button btnBaoCao;
         private Button btnDichVu;
         private Button btnHoaDon;
+        private Button btnBaoCao;
+        private Button btnThemSan;
+        private Button btnDangXuat;
+        private Label lblNguoiDung;
+        private Panel pnlLogo;
+        private Label lblTenPhanMem;
+        private Panel pnlContent;
+        private FlowLayoutPanel flowLayoutPanel1;
     }
 }

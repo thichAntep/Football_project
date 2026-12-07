@@ -1,10 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using System.Collections.Generic;
+using QuanLySanBong.DAL;
+using QuanLySanBong.DTO;
 
 namespace QuanLySanBong.BUS
 {
-    internal class LoaiSanBUS
+    public class LoaiSanBUS
     {
+        private readonly LoaiSanDAL dal = new LoaiSanDAL();
+
+        public List<LoaiSanDTO> LayDanhSach() => dal.LayDanhSach();
     }
 }

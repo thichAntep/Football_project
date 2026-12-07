@@ -1,124 +1,111 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Globalization;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using QuanLySanBong.BUS;
 using QuanLySanBong.DTO;
 
 namespace QuanLySanBong.GUI
 {
-    // File này đi cùng ucDichVu.Designer.cs của bạn. Không đổi tên control trong Designer.
+    // Bố cục, màu, các cột của lưới phiếu nằm trong ucDichVu.Designer.cs (kéo thả được).
+    // File này chỉ chứa logic và phần vẽ các thẻ dịch vụ (dữ liệu động từ DB).
     public partial class ucDichVu : UserControl
     {
         private readonly DichVuBUS bus = new DichVuBUS();
-
+        private readonly HoaDonBUS hoaDonBus = new HoaDonBUS();
+        private readonly CultureInfo vi = new CultureInfo("vi-VN");
         private List<DichVuDTO> dsDichVuHienTai = new List<DichVuDTO>();
-        private Font fontO;     // chữ chi tiết món
-        private Font fontTen;   // chữ tên món (đậm)
+        private int? maHDDangMo;        // hóa đơn chưa thanh toán của sân đang chọn
+        private bool dangTaiSan;        // chặn SelectedIndexChanged khi đang gán DataSource
+        private bool dangXuLy;          // chặn bấm liên tục khi đang ghi DB
+        private bool daTaiLanDau;
+
+        private Font? fontO;
+        private Font? fontTen;
 
         public ucDichVu()
         {
             InitializeComponent();
-
-            Load += ucDichVu_Load;
+            TienIch.BatDoubleBuffer(dgvPhieu);
+            // Quay lại màn hình thì tải lại (hóa đơn có thể đã được thanh toán ở màn Hóa Đơn)
+            ParentChanged += async (s, e) => { if (Parent != null && daTaiLanDau && !dangXuLy) await TaiDuLieu(); };
             txtTimKiem.TextChanged += (s, e) => LocDichVu();
             cboLoaiDV.SelectedIndexChanged += (s, e) => LocDichVu();
-            cboSanDangDa.SelectedIndexChanged += cboSanDangDa_SelectedIndexChanged;
-            btnThanhToan.Click += btnThanhToan_Click;
-            btnInHoaDon.Click += btnInHoaDon_Click;
+            cboSanDangDa.SelectedIndexChanged += async (s, e) => { if (!dangTaiSan) await TaiChiTietPhieu(); };
+            Disposed += (s, e) => { fontO?.Dispose(); fontTen?.Dispose(); };
         }
 
+        private int? MaSanDangChon => cboSanDangDa.SelectedValue is int v ? v : null;
+
         // ================== LOAD ==================
-        private void ucDichVu_Load(object sender, EventArgs e)
+
+        private async void ucDichVu_Load(object? sender, EventArgs e)
         {
             if (DesignMode) return;
+            fontO = new Font(Font.FontFamily, Font.SizeInPoints * 0.85f);
+            fontTen = new Font(Font.FontFamily, Font.SizeInPoints * 0.95f, FontStyle.Bold);
+            await TaiDuLieu();
+            daTaiLanDau = true;
+        }
+
+        private async Task TaiDuLieu()
+        {
             try
             {
-                fontO = new Font(Font.FontFamily, Font.SizeInPoints * 0.85f);
-                fontTen = new Font(Font.FontFamily, Font.SizeInPoints * 0.95f, FontStyle.Bold);
+                var (dsSan, dsDVT, dsMon) = await TienIch.TaiAsync(this, () =>
+                    (bus.LayDanhSachSan(), bus.LayDanhSachDVT(), bus.LayDanhSachDichVu()));
 
-                ChinhGiaoDien();
-                TaiDuLieu();
+                int? sanCu = MaSanDangChon;
+                dangTaiSan = true;
+                cboSanDangDa.DisplayMember = nameof(SanDangDaDTO.TenHienThi);
+                cboSanDangDa.ValueMember = nameof(SanDangDaDTO.MaSan);
+                cboSanDangDa.DataSource = dsSan;
+                if (sanCu.HasValue && dsSan.Any(x => x.MaSan == sanCu)) cboSanDangDa.SelectedValue = sanCu.Value;
+                dangTaiSan = false;
+
+                string loaiCu = cboLoaiDV.SelectedIndex > 0 ? cboLoaiDV.Text : "";
+                dsDVT.Insert(0, "-- Tất cả loại dịch vụ --");
+                cboLoaiDV.DataSource = dsDVT;
+                if (loaiCu.Length > 0 && dsDVT.Contains(loaiCu)) cboLoaiDV.SelectedItem = loaiCu;
+
+                dsDichVuHienTai = dsMon;
+                LocDichVu();
+                await TaiChiTietPhieu();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải dữ liệu: " + ex.Message);
+                dangTaiSan = false;
+                ThongBao.Loi(ex, "Không tải được dữ liệu dịch vụ.");
             }
         }
 
-        private void ChinhGiaoDien()
+        // ================== THẺ DỊCH VỤ ==================
+
+        private void LocDichVu()
         {
-            tblMain.Dock = DockStyle.Fill;
-            tblLeft.Dock = DockStyle.Fill;
-            tableLayoutPanel1.Dock = DockStyle.Fill;
-            tableLayoutPanel2.Dock = DockStyle.Fill;
-            tableLayoutPanel3.Dock = DockStyle.Fill;
+            string tuKhoa = (txtTimKiem.Text ?? "").Trim().ToLower();
+            string dvtChon = cboLoaiDV.SelectedIndex > 0 ? cboLoaiDV.SelectedItem!.ToString()! : "";
 
-            txtTimKiem.Anchor = AnchorStyles.Left | AnchorStyles.Right;
-            txtTimKiem.PlaceholderText = "🔍 Nhập tên món/dịch vụ cần tìm...";
+            var dsLoc = dsDichVuHienTai.Where(x =>
+                (dvtChon.Length == 0 || x.DVT == dvtChon) &&
+                (tuKhoa.Length == 0 || x.TenDV.ToLower().Contains(tuKhoa))).ToList();
 
-            cboLoaiDV.Anchor = AnchorStyles.Left | AnchorStyles.Right;
-            cboLoaiDV.DropDownStyle = ComboBoxStyle.DropDownList;
-
-            cboSanDangDa.Anchor = AnchorStyles.Left | AnchorStyles.Right;
-            cboSanDangDa.DropDownStyle = ComboBoxStyle.DropDownList;
-
-            fplDichVu.Dock = DockStyle.Fill;
-            fplDichVu.AutoScroll = true;
-
-            // Bảng hiển thị chi tiết phiếu
-            dgvPhieu.AutoGenerateColumns = false;
-            dgvPhieu.AllowUserToAddRows = false;
-            dgvPhieu.RowHeadersVisible = false;
-            dgvPhieu.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvPhieu.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvPhieu.Columns.Clear();
-
-            dgvPhieu.Columns.Add(new DataGridViewTextBoxColumn { Name = "colMaDV", DataPropertyName = "MaDV", Visible = false });
-            dgvPhieu.Columns.Add(new DataGridViewTextBoxColumn { Name = "colTenDV", HeaderText = "Tên Dịch Vụ", DataPropertyName = "TenDV", FillWeight = 42, ReadOnly = true });
-            dgvPhieu.Columns.Add(new DataGridViewTextBoxColumn { Name = "colSoLuong", HeaderText = "SL", DataPropertyName = "SoLuong", FillWeight = 15, DefaultCellStyle = new DataGridViewCellStyle { Alignment = DataGridViewContentAlignment.MiddleCenter }, ReadOnly = true });
-            dgvPhieu.Columns.Add(new DataGridViewTextBoxColumn { Name = "colDonGia", HeaderText = "Đơn Giá", DataPropertyName = "DonGia", FillWeight = 20, DefaultCellStyle = new DataGridViewCellStyle { Alignment = DataGridViewContentAlignment.MiddleRight, Format = "N0" }, ReadOnly = true });
-            dgvPhieu.Columns.Add(new DataGridViewTextBoxColumn { Name = "colThanhTien", HeaderText = "T.Tiền", DataPropertyName = "ThanhTien", FillWeight = 23, DefaultCellStyle = new DataGridViewCellStyle { Alignment = DataGridViewContentAlignment.MiddleRight, Format = "N0" }, ReadOnly = true });
-            dgvPhieu.Columns.Add(new DataGridViewButtonColumn { Name = "colXoa", HeaderText = "Xóa", Text = "✕", UseColumnTextForButtonValue = true, FillWeight = 12 });
+            HienThiDichVu(dsLoc);
         }
 
-        private void TaiDuLieu()
-        {
-            // 1. Tải danh sách sân đang đá
-            var dsSan = bus.LayDanhSachSan();
-            cboSanDangDa.DisplayMember = "TenSan";
-            cboSanDangDa.ValueMember = "MaSan";
-            cboSanDangDa.DataSource = dsSan;
-
-            // 2. Tải danh mục đơn vị tính (Loại)
-            var dsDVT = bus.LayDanhSachDVT();
-            dsDVT.Insert(0, "-- Tất cả loại dịch vụ --");
-            cboLoaiDV.DataSource = dsDVT;
-
-            // 3. Tải danh sách dịch vụ
-            TaiDanhSachMon();
-
-            // 4. Tải chi tiết phiếu của sân đang chọn
-            if (cboSanDangDa.SelectedValue is int maSan)
-                TaiChiTietPhieu(maSan);
-        }
-
-        private void TaiDanhSachMon()
-        {
-            dsDichVuHienTai = bus.LayDanhSachDichVu();
-            LocDichVu();
-        }
-
-        // ================== HIỂN THỊ THẺ DỊCH VỤ ==================
-        private void HienThiSoDoDichVu(List<DichVuDTO> list)
+        private void HienThiDichVu(List<DichVuDTO> list)
         {
             fplDichVu.SuspendLayout();
+            foreach (Control c in fplDichVu.Controls.Cast<Control>().ToList())
+                c.Dispose();
             fplDichVu.Controls.Clear();
 
             if (list.Count == 0)
             {
-                fplDichVu.Controls.Add(new Label { Text = "Không có dịch vụ nào phù hợp.", AutoSize = true, Font = fontO, ForeColor = Color.Gray, Margin = new Padding(15) });
+                fplDichVu.Controls.Add(new Label { Text = "Không có dịch vụ nào phù hợp.", AutoSize = true, Font = fontO, ForeColor = BangMau.ChuPhu, Margin = new Padding(15) });
                 fplDichVu.ResumeLayout();
                 return;
             }
@@ -128,148 +115,192 @@ namespace QuanLySanBong.GUI
                 bool conHang = dv.SoLuongTon > 0;
                 var btn = new Button
                 {
-                    Width = 180,
-                    Height = 110,
-                    Margin = new Padding(6),
+                    Width = LogicalToDeviceUnits(170),
+                    Height = LogicalToDeviceUnits(100),
+                    Margin = new Padding(LogicalToDeviceUnits(6)),
                     Font = fontO,
                     FlatStyle = FlatStyle.Flat,
                     UseVisualStyleBackColor = false,
-                    BackColor = conHang ? Color.White : Color.FromArgb(240, 240, 240),
-                    ForeColor = conHang ? Color.Black : Color.DimGray,
+                    BackColor = conHang ? BangMau.The : BangMau.TieuDeLuoi,
+                    ForeColor = conHang ? BangMau.Chu : BangMau.ChuPhu,
                     Enabled = conHang,
                     Cursor = conHang ? Cursors.Hand : Cursors.No,
-                    Text = $"{dv.TenDV}\n\n{dv.DonGia:N0} đ / {dv.DVT}\n" + (conHang ? $"(Còn: {dv.SoLuongTon})" : "HẾT HÀNG"),
+                    Text = $"{dv.TenDV}\n\n{dv.DonGia:N0} đ / {dv.DVT}\n" + (conHang ? $"Còn: {dv.SoLuongTon}" : "HẾT HÀNG"),
                     Tag = dv
                 };
-
                 btn.FlatAppearance.BorderSize = 1;
-                btn.FlatAppearance.BorderColor = conHang ? Color.FromArgb(0, 150, 136) : Color.LightGray;
+                btn.FlatAppearance.BorderColor = conHang ? BangMau.Chinh : BangMau.Vien;
+                btn.FlatAppearance.MouseOverBackColor = BangMau.ChinhNhat;
                 btn.Click += NutDichVu_Click;
                 fplDichVu.Controls.Add(btn);
             }
-
             fplDichVu.ResumeLayout();
         }
 
-        private void NutDichVu_Click(object sender, EventArgs e)
+        private async void NutDichVu_Click(object? sender, EventArgs e)
         {
-            if (cboSanDangDa.SelectedValue == null)
+            if (dangXuLy) return;
+            if (MaSanDangChon is not int maSan)
             {
-                MessageBox.Show("Vui lòng chọn sân đang đá trước khi gọi dịch vụ!");
+                ThongBao.CanhBao("Vui lòng chọn sân trước khi gọi dịch vụ!");
                 return;
             }
 
-            int maSan = (int)cboSanDangDa.SelectedValue;
-            var dv = (DichVuDTO)((Button)sender).Tag;
-
-            if (!bus.ThemDichVu(maSan, dv, out string thongBao))
+            var btn = (Button)sender!;
+            var dv = (DichVuDTO)btn.Tag!;
+            dangXuLy = true;
+            try
             {
-                MessageBox.Show(thongBao);
-                return;
-            }
+                string thongBao = "";
+                bool ok = await TienIch.TaiAsync(this, () => bus.ThemDichVu(maSan, dv, out thongBao));
+                if (!ok) ThongBao.CanhBao(thongBao);
+                else
+                {
+                    // Cập nhật tồn kho ngay trên thẻ, không cần tải lại cả danh sách món
+                    dv.SoLuongTon--;
+                    if (dv.SoLuongTon <= 0) LocDichVu();
+                    else btn.Text = $"{dv.TenDV}\n\n{dv.DonGia:N0} đ / {dv.DVT}\nCòn: {dv.SoLuongTon}";
+                }
 
-            TaiChiTietPhieu(maSan);
-            TaiDanhSachMon();
+                bool laMonDauTien = !maHDDangMo.HasValue;
+                await TaiChiTietPhieu();
+                if (laMonDauTien && maHDDangMo.HasValue) await TaiDuLieu();   // sân vừa mở hóa đơn -> cập nhật tên trong ComboBox
+            }
+            catch (Exception ex)
+            {
+                ThongBao.Loi(ex, "Không thêm được dịch vụ.");
+            }
+            finally
+            {
+                dangXuLy = false;
+            }
         }
 
-        private void TaiChiTietPhieu(int maSan)
+        private async Task TaiChiTietPhieu()
         {
-            var ds = bus.LayChiTiet(maSan, out _);
+            if (MaSanDangChon is not int maSan)
+            {
+                HienChiTiet(null, new List<ChiTietDichVuDTO>());
+                return;
+            }
+            try
+            {
+                int? maHD = null;
+                var ds = await TienIch.TaiAsync(dgvPhieu, () => bus.LayChiTiet(maSan, out maHD));
+                HienChiTiet(maHD, ds);
+            }
+            catch (Exception ex)
+            {
+                ThongBao.Loi(ex, "Không tải được chi tiết hóa đơn.");
+            }
+        }
+
+        private void HienChiTiet(int? maHD, List<ChiTietDichVuDTO> ds)
+        {
+            maHDDangMo = maHD;
             dgvPhieu.DataSource = ds;
-
             decimal tong = ds.Sum(x => x.ThanhTien);
-            btnThanhToan.Text = tong > 0 ? $"Thanh Toán ({tong:N0} đ)" : "Thanh Toán";
+            btnThanhToan.Text = maHD.HasValue ? $"Thanh toán HĐ #{maHD}  ({tong:N0} đ DV)" : "Thanh toán";
+            btnThanhToan.Enabled = maHD.HasValue;
+            btnInHoaDon.Enabled = maHD.HasValue;
         }
 
-        // ================== CÁC SỰ KIỆN GIAO DIỆN ==================
-        private void dgvPhieu_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        // ================== XÓA / GIẢM MÓN ==================
+
+        private async void dgvPhieu_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0 && dgvPhieu.Columns[e.ColumnIndex].Name == "colXoa")
+            if (dangXuLy || e.RowIndex < 0 || dgvPhieu.Columns[e.ColumnIndex].Name != "colXoa") return;
+            if (!maHDDangMo.HasValue) return;
+
+            var item = (ChiTietDichVuDTO)dgvPhieu.Rows[e.RowIndex].DataBoundItem;
+            DialogResult chon = item.SoLuong > 1
+                ? MessageBox.Show($"Món '{item.TenDV}' (SL: {item.SoLuong})\n\n• Yes: Giảm 1 phần\n• No: Xóa hẳn món khỏi hóa đơn",
+                                  "Bớt món", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question)
+                : (ThongBao.XacNhan($"Xóa món '{item.TenDV}' khỏi hóa đơn?") ? DialogResult.No : DialogResult.Cancel);
+            if (chon == DialogResult.Cancel) return;
+
+            int maHD = maHDDangMo.Value;
+            bool xoaHet = chon == DialogResult.No;
+            dangXuLy = true;
+            try
             {
-                if (cboSanDangDa.SelectedValue == null) return;
-                int maSan = (int)cboSanDangDa.SelectedValue;
-
-                var item = (ChiTietDichVuDTO)dgvPhieu.Rows[e.RowIndex].DataBoundItem;
-                var res = MessageBox.Show(
-                    $"Bạn muốn làm gì với món '{item.TenDV}'?\n- YES: Giảm 1 số lượng (hoàn kho)\n- NO: Xóa bỏ hẳn món khỏi phiếu",
-                    "Thao tác món", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
-
-                if (res == DialogResult.Yes)
-                {
-                    bus.XoaDichVu(maSan, item.MaDV, item.SoLuong, item.DonGia, true);
-                }
-                else if (res == DialogResult.No)
-                {
-                    bus.XoaDichVu(maSan, item.MaDV, item.SoLuong, item.DonGia, false);
-                }
-
-                if (res != DialogResult.Cancel)
-                {
-                    TaiChiTietPhieu(maSan);
-                    TaiDanhSachMon();
-                }
+                await TienIch.TaiAsync(this, () => bus.XoaDichVu(maHD, item.MaDV, xoaHet));
+                int traLai = xoaHet ? item.SoLuong : 1;
+                var mon = dsDichVuHienTai.FirstOrDefault(x => x.MaDV == item.MaDV);
+                if (mon != null) mon.SoLuongTon += traLai;
+                LocDichVu();
+                await TaiChiTietPhieu();
             }
-        }
-
-        private void label2_Click(object sender, EventArgs e) { }
-
-        private void LocDichVu()
-        {
-            string tuKhoa = (txtTimKiem.Text ?? "").Trim().ToLower();
-            string dvtChon = cboLoaiDV.SelectedIndex > 0 ? cboLoaiDV.SelectedItem.ToString() : "";
-
-            var dsLoc = dsDichVuHienTai.Where(x =>
-                (string.IsNullOrEmpty(dvtChon) || x.DVT == dvtChon) &&
-                (string.IsNullOrEmpty(tuKhoa) || x.TenDV.ToLower().Contains(tuKhoa))
-            ).ToList();
-
-            HienThiSoDoDichVu(dsLoc);
-        }
-
-        private void cboSanDangDa_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (cboSanDangDa.SelectedValue is int maSan)
+            catch (Exception ex)
             {
-                TaiChiTietPhieu(maSan);
+                ThongBao.Loi(ex, "Không bớt được món.");
+            }
+            finally
+            {
+                dangXuLy = false;
             }
         }
 
         // ================== THANH TOÁN & IN ==================
-        private void btnThanhToan_Click(object sender, EventArgs e)
+
+        private async void btnThanhToan_Click(object? sender, EventArgs e)
         {
-            if (cboSanDangDa.SelectedValue == null)
+            if (dangXuLy || !maHDDangMo.HasValue) return;
+            int maHD = maHDDangMo.Value;
+
+            dangXuLy = true;
+            try
             {
-                MessageBox.Show("Vui lòng chọn sân cần thanh toán!");
-                return;
+                // Tính tiền trước, cho người dùng xem lại rồi mới chốt
+                HoaDonDTO hd = await TienIch.TaiAsync(this, () => hoaDonBus.TinhTien(maHD));
+                string canhBao = HoaDonBUS.CanhBao(hd);
+                if (!ThongBao.XacNhan(InHoaDon.MoTaTien(hd) + (canhBao.Length > 0 ? "\n\n" + canhBao : "") +
+                                      "\n\nXác nhận thanh toán?", "Thanh toán"))
+                    return;
+
+                hd = await TienIch.TaiAsync(this, () => hoaDonBus.ThanhToan(hd));
+                bool inLuon = ThongBao.XacNhan($"Đã thanh toán hóa đơn #{hd.MaHD}.\nCòn phải thu: {hd.ConPhaiThu.ToString("N0", vi)} đ\n\nIn hóa đơn?",
+                                               "Thanh toán thành công");
+                if (inLuon)
+                {
+                    var chiTiet = await TienIch.TaiAsync(this, () => hoaDonBus.GetChiTietDichVu(maHD));
+                    InHoaDon.XemTruoc(this, hd, chiTiet);
+                }
+                await TaiDuLieu();
             }
-
-            int maSan = (int)cboSanDangDa.SelectedValue;
-            string tenSan = cboSanDangDa.Text;
-
-            if (MessageBox.Show($"Xác nhận thanh toán cho sân [{tenSan}]?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            catch (InvalidOperationException ex)
             {
-                if (bus.ThanhToan(maSan, out decimal tongTien, out string loi))
-                {
-                    MessageBox.Show($"Thanh toán thành công cho [{tenSan}]!\nTổng tiền: {tongTien:N0} đ");
-                    TaiDuLieu();
-                    dgvPhieu.DataSource = null;
-                    btnThanhToan.Text = "Thanh Toán";
-                }
-                else
-                {
-                    MessageBox.Show("Lỗi: " + loi);
-                }
+                ThongBao.CanhBao(ex.Message);
+                await TaiDuLieu();
+            }
+            catch (Exception ex)
+            {
+                ThongBao.Loi(ex, "Không thanh toán được.");
+            }
+            finally
+            {
+                dangXuLy = false;
             }
         }
 
-        private void btnInHoaDon_Click(object sender, EventArgs e)
+        private async void btnInHoaDon_Click(object? sender, EventArgs e)
         {
-            if (dgvPhieu.Rows.Count == 0)
+            if (!maHDDangMo.HasValue)
             {
-                MessageBox.Show("Phiếu hiện tại chưa có dịch vụ nào để in!");
+                ThongBao.CanhBao("Sân này chưa có hóa đơn để in.");
                 return;
             }
-            MessageBox.Show($"Đang gửi lệnh in hóa đơn cho [{cboSanDangDa.Text}]...");
+            int maHD = maHDDangMo.Value;
+            try
+            {
+                var (hd, chiTiet) = await TienIch.TaiAsync(this, () => (hoaDonBus.GetById(maHD), hoaDonBus.GetChiTietDichVu(maHD)));
+                if (hd == null) { ThongBao.CanhBao("Không tìm thấy hóa đơn."); return; }
+                InHoaDon.XemTruoc(this, hd, chiTiet);   // hóa đơn chưa thanh toán sẽ in chữ "TẠM TÍNH"
+            }
+            catch (Exception ex)
+            {
+                ThongBao.Loi(ex, "Không in được hóa đơn.");
+            }
         }
     }
 }

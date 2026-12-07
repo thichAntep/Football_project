@@ -1,13 +1,14 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace QuanLySanBong.DTO
 {
-    internal class KhungGioDTO
+    public class KhungGioDTO
     {
         public int MaKhungGio { get; set; }
-        public DateTime GioBatDau { get; set; }
-        public DateTime GioKetThuc { get; set; }
+        public TimeSpan GioBatDau { get; set; }
+        public TimeSpan GioKetThuc { get; set; }
+
+        public string TenKhungGio => GioBatDau.ToString(@"hh\:mm") + " - " + GioKetThuc.ToString(@"hh\:mm");
+        public override string ToString() => TenKhungGio;
     }
 }

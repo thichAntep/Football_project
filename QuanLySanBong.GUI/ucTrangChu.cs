@@ -1,207 +1,247 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
 using System.Drawing;
-using System.Text;
+using System.Globalization;
+using System.Threading.Tasks;
 using System.Windows.Forms;
-using Timer = System.Windows.Forms.Timer;
 using QuanLySanBong.BUS;
-namespace QuanLySanBong.GUI
+using QuanLySanBong.DTO;
+using Timer = System.Windows.Forms.Timer;
 
+namespace QuanLySanBong.GUI
 {
     public partial class ucTrangChu : UserControl
     {
+        private const int SO_KHUNG_HIEN = 5;   // hôm nay: chỉ hiện tối đa 5 khung giờ sắp tới
+
+        private readonly LichSanBUS lichBus = new LichSanBUS();
+        private readonly Timer timerLamMoi = new Timer { Interval = 60000 };
+        private readonly CultureInfo vi = new CultureInfo("vi-VN");
+        private Font? fontDam;
+        private bool daTaiLanDau;
+        private bool dangTai;
+
         public ucTrangChu()
         {
             InitializeComponent();
-            this.Load += ucTrangChu_Load;
-            CauHinhLuoi();
-            dtpNgay.ValueChanged += (s, e) => LoadLichSan();
-            LoadLichSan();
-        }
-        private const int SO_KHUNG_HIEN = 5;   // hôm nay: hiện tối đa 3 khung gần nhất
-        private Timer timerLich;
-        private void lblNgay_Click(object sender, EventArgs e)
-        {
+            TienIch.BatDoubleBuffer(dgvLich);
+            fontDam = new Font(dgvLich.Font, FontStyle.Bold);
+            btnThemSan.Visible = PhienDangNhap.LaAdmin;     // chỉ Admin được quản lý sân
 
-        }
-        private void btnThemSan_Click(object sender, EventArgs e)
-        {
-            using (FormThemSan f = new FormThemSan())
+            Load += async (s, e) => { if (!DesignMode) await TaiDuLieu(false); };
+            dtpNgay.ValueChanged += async (s, e) => await TaiDuLieu(false);
+            timerLamMoi.Tick += async (s, e) => await TaiDuLieu(true);
+
+            // Chỉ tự làm mới khi màn hình đang hiển thị; quay lại màn hình thì tải số liệu mới
+            ParentChanged += async (s, e) =>
             {
-                f.ShowDialog();
+                timerLamMoi.Enabled = Parent != null;
+                if (Parent != null && daTaiLanDau) await TaiDuLieu(false);
+            };
+            Disposed += (s, e) => { timerLamMoi.Dispose(); fontDam?.Dispose(); };
+        }
+
+        // ================== TẢI DỮ LIỆU ==================
+
+        /// <param name="tuDong">true khi do timer gọi: lỗi thì tắt timer, không làm phiền liên tục.</param>
+        private async Task TaiDuLieu(bool tuDong)
+        {
+            if (dangTai) return;
+            dangTai = true;
+            try
+            {
+                DateTime ngay = dtpNgay.Value.Date;
+                var (thongKe, lich) = await TienIch.TaiAsync(this, () =>
+                    (BaoCaoBUS.Instance.LayThongKeHomNay(), lichBus.GetLichTheoNgay(ngay)));
+
+                HienThongKe(thongKe);
+                VeLich(lich, ngay);
+                daTaiLanDau = true;
             }
-
-            // code chạy sau khi FormB đóng (ví dụ load lại dữ liệu)
+            catch (Exception ex)
+            {
+                timerLamMoi.Enabled = false;
+                ThongBao.Loi(ex, tuDong ? "Tự động làm mới trang chủ thất bại." : "Không tải được dữ liệu trang chủ.");
+            }
+            finally
+            {
+                dangTai = false;
+            }
         }
 
-        private void tnlMenu_Paint(object sender, PaintEventArgs e)
+        private void HienThongKe(ThongKeHomNayDTO tk)
         {
-
-        }
-        private void ucTrangChu_Load(object sender, EventArgs e)
-        {
-            LoadThongKe();
-            LoadKhachHangDangCho();
-            LoadSoSanTrong();
-
-        }
-        private void LoadSoSanTrong()
-        {
-            int soSan = new SanBongBUS().SoSanBongTrong();
-            lblSanTrong.Text = $"Sân Trống :{soSan}";
-        }
-        private void LoadThongKe() //Số Sân Đặt Hôm Nay
-        {
-            int soSan = new PhieuDatSanBUS().LaySoSanDaDatHomNay();
-            lblSanDaDat.Text = $"Số Sân Đã Đặt Hôm Nay : {soSan}";
-        }
-        private void LoadKhachHangDangCho()
-        {
-            int khachCho = new KhachHangBUS().LaySoKhachHangCho();
-            lblKhachMoi.Text = $"Khách Đang Chờ : {khachCho}";
+            lblSanDaDat.Text = tk.LuotDatHomNay.ToString();
+            lblDoanhThu.Text = tk.DoanhThuHomNay.ToString("N0", vi) + " đ";
+            lblKhachMoi.Text = tk.LuotSapToi.ToString();
+            lblSanTrong.Text = $"{tk.SanTrongLucNay} / {tk.TongSoSan}";
         }
 
+        // ================== VẼ LỊCH SÂN ==================
 
-        private void label1_Click(object sender, EventArgs e)
+        /// <summary>Vẽ lưới lịch: mỗi hàng 1 sân, mỗi cột 1 khung giờ.</summary>
+        private void VeLich(DataTable dt, DateTime ngay)
         {
-
-        }
-
-        private void label2_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void tableLayoutPanel2_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-        private void CauHinhLuoi()
-        {
-            dgvLich.AllowUserToAddRows = false;
-            dgvLich.ReadOnly = true;
-            dgvLich.RowHeadersVisible = false;
-            dgvLich.SelectionMode = DataGridViewSelectionMode.CellSelect;
-            dgvLich.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvLich.RowTemplate.Height = 70;
-            dgvLich.DefaultCellStyle.WrapMode = DataGridViewTriState.True;
-            dgvLich.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dgvLich.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dgvLich.EnableHeadersVisualStyles = false;
-
-            // tự làm mới mỗi phút để trạng thái "Đang sử dụng" cập nhật theo giờ
-            timerLich = new Timer { Interval = 60000 };
-            timerLich.Tick += (s, e) => LoadLichSan();
-            timerLich.Start();
-        }
-
-        public void LoadLichSan()
-        {
-            DataTable dt = new LichSanBUS().GetLichTheoNgay(dtpNgay.Value)/* gọi BUS: GetLichTheoNgay(dtpNgay.Value) */;
-            DateTime ngay = dtpNgay.Value.Date;
-            bool laHomNay = ngay == DateTime.Today;
-            TimeSpan now = DateTime.Now.TimeOfDay;
-
-            // danh sách khung giờ (cột)
-            var khungGio = dt.AsEnumerable()
-                .Select(r => new
-                {
-                    Ma = r.Field<int>("MaKhungGio"),
-                    Bd = r.Field<TimeSpan>("GioBatDau"),
-                    Kt = r.Field<TimeSpan>("GioKetThuc")
-                })
-                .Distinct()
-                .OrderBy(x => x.Bd)
-                .ToList();
-
-            // hôm nay: bỏ khung đã qua, chỉ lấy vài khung gần nhất
-            if (laHomNay)
-                khungGio = khungGio.Where(x => x.Kt > now).Take(SO_KHUNG_HIEN).ToList();
-
+            dgvLich.SuspendLayout();   // tạm ngừng vẽ cho đỡ nháy
             dgvLich.Rows.Clear();
             dgvLich.Columns.Clear();
-            dgvLich.Columns.Add("colSan", "Sân");
-            foreach (var kg in khungGio)
+
+            TaoCacCot(LayKhungGioCanHien(dt, ngay), ngay);
+            TaoCacHang(dt, ngay);
+
+            dgvLich.ResumeLayout();
+            dgvLich.ClearSelection();
+        }
+
+        /// <summary>Các khung giờ sẽ làm cột: không trùng nhau, xếp từ sớm đến muộn.</summary>
+        private List<KhungGioDTO> LayKhungGioCanHien(DataTable dt, DateTime ngay)
+        {
+            var ds = new List<KhungGioDTO>();
+            var daCo = new List<int>();
+
+            foreach (DataRow dong in dt.Rows)
             {
-                int i = dgvLich.Columns.Add("kg" + kg.Ma,
-                    kg.Bd.ToString(@"hh\:mm") + " - " + kg.Kt.ToString(@"hh\:mm"));
-                dgvLich.Columns[i].Tag = kg.Ma;
+                var khung = new KhungGioDTO
+                {
+                    MaKhungGio = (int)dong["MaKhungGio"],
+                    GioBatDau = (TimeSpan)dong["GioBatDau"],
+                    GioKetThuc = (TimeSpan)dong["GioKetThuc"]
+                };
+
+                if (daCo.Contains(khung.MaKhungGio)) continue;   // khung này lấy rồi
+                daCo.Add(khung.MaKhungGio);
+
+                // hôm nay thì bỏ khung đã đá xong
+                if (ngay == DateTime.Today && khung.GioKetThuc <= DateTime.Now.TimeOfDay) continue;
+
+                ds.Add(khung);
             }
 
-            // khung giờ gần nhất (đang diễn ra hoặc sắp tới) → tô đậm tiêu đề cột
-            if (laHomNay && khungGio.Count > 0)
-                dgvLich.Columns[1].HeaderCell.Style.BackColor = Color.Gold;
+            ds.Sort((x, y) => x.GioBatDau.CompareTo(y.GioBatDau));
 
-            // tra nhanh theo (MaSan, MaKhungGio)
-            var tra = dt.AsEnumerable().ToDictionary(
-                r => (r.Field<int>("MaSan"), r.Field<int>("MaKhungGio")));
+            // hôm nay: chỉ giữ vài khung gần nhất
+            if (ngay == DateTime.Today && ds.Count > SO_KHUNG_HIEN)
+                ds.RemoveRange(SO_KHUNG_HIEN, ds.Count - SO_KHUNG_HIEN);
 
-            var dsSan = dt.AsEnumerable()
-                .GroupBy(r => r.Field<int>("MaSan"))
-                .OrderBy(g => g.Key);
+            return ds;
+        }
 
-            foreach (var san in dsSan)
+        /// <summary>Cột đầu là tên sân, sau đó mỗi khung giờ một cột.</summary>
+        private void TaoCacCot(List<KhungGioDTO> dsKhungGio, DateTime ngay)
+        {
+            dgvLich.Columns.Add("colSan", "Sân");
+            dgvLich.Columns[0].FillWeight = 70;
+
+            foreach (KhungGioDTO khung in dsKhungGio)
             {
-                int idx = dgvLich.Rows.Add();
-                var row = dgvLich.Rows[idx];
-                row.Cells[0].Value = san.First().Field<string>("TenSan");
-                row.Cells[0].Style.Font = new Font(dgvLich.Font, FontStyle.Bold);
+                int i = dgvLich.Columns.Add("kg" + khung.MaKhungGio, khung.TenKhungGio);
+                dgvLich.Columns[i].Tag = khung.MaKhungGio;   // nhớ cột này là khung giờ nào
+                dgvLich.Columns[i].SortMode = DataGridViewColumnSortMode.NotSortable;
+            }
 
-                for (int c = 1; c < dgvLich.Columns.Count; c++)
+            // hôm nay: tô xanh tiêu đề của khung giờ gần nhất
+            if (ngay == DateTime.Today && dsKhungGio.Count > 0)
+            {
+                dgvLich.Columns[1].HeaderCell.Style.BackColor = BangMau.Chinh;
+                dgvLich.Columns[1].HeaderCell.Style.ForeColor = Color.White;
+            }
+        }
+
+        /// <summary>Mỗi sân một hàng. dt đã được SQL sắp theo mã sân.</summary>
+        private void TaoCacHang(DataTable dt, DateTime ngay)
+        {
+            var sanDaVe = new List<int>();
+
+            foreach (DataRow dong in dt.Rows)
+            {
+                int maSan = (int)dong["MaSan"];
+                if (sanDaVe.Contains(maSan)) continue;   // sân này vẽ rồi
+                sanDaVe.Add(maSan);
+
+                bool baoTri = string.Equals(dong["TrangThaiSan"] as string, HangSo.SAN_BAO_TRI,
+                                            StringComparison.OrdinalIgnoreCase);
+
+                DataGridViewRow hang = dgvLich.Rows[dgvLich.Rows.Add()];
+                hang.Cells[0].Value = dong["TenSan"].ToString();
+                hang.Cells[0].Style.Font = fontDam;
+
+                for (int cot = 1; cot < dgvLich.Columns.Count; cot++)
                 {
-                    int maKG = (int)dgvLich.Columns[c].Tag;
-                    var cell = row.Cells[c];
-
-                    if (!tra.TryGetValue((san.Key, maKG), out var r))
-                    {
-                        cell.Value = "—";               // sân này không có khung giờ đó
-                        cell.Style.BackColor = Color.WhiteSmoke;
-                        continue;
-                    }
-
-                    TimeSpan bd = r.Field<TimeSpan>("GioBatDau");
-                    TimeSpan kt = r.Field<TimeSpan>("GioKetThuc");
-                    bool coPhieu = !r.IsNull("TrangThai");
-                    bool dangDienRa = laHomNay && now >= bd && now < kt;
-                    bool daQua = (laHomNay && now >= kt) || ngay < DateTime.Today;
-
-                    if (!coPhieu)
-                    {
-                        cell.Value = daQua ? "—" : "Trống";
-                        cell.Style.BackColor = daQua ? Color.Gainsboro : Color.Honeydew;
-                        cell.Style.ForeColor = Color.DarkGreen;
-                    }
-                    else
-                    {
-                        string ten = r.Field<string>("TenKH");
-                        string sdt = r.Field<string>("SoDienThoai");
-
-                        if (daQua)
-                        {
-                            cell.Value = $"{ten}\n{sdt}\nĐã kết thúc";
-                            cell.Style.BackColor = Color.Gainsboro;
-                        }
-                        else if (dangDienRa)
-                        {
-                            cell.Value = $"{ten}\n{sdt}\nĐang sử dụng";
-                            cell.Style.BackColor = Color.LightSkyBlue;
-                        }
-                        else
-                        {
-                            cell.Value = $"{ten}\n{sdt}\nĐã đặt";
-                            cell.Style.BackColor = Color.PeachPuff;
-                        }
-                        cell.Style.ForeColor = Color.Black;
-                    }
+                    int maKhungGio = (int)dgvLich.Columns[cot].Tag!;
+                    ToO(hang.Cells[cot], TimDong(dt, maSan, maKhungGio), baoTri, ngay);
                 }
             }
         }
 
-        private void dateTimePicker1_ValueChanged(object sender, EventArgs e)
+        /// <summary>Tìm dòng dữ liệu của một sân trong một khung giờ (null = sân không có khung đó).</summary>
+        private static DataRow? TimDong(DataTable dt, int maSan, int maKhungGio)
         {
+            foreach (DataRow dong in dt.Rows)
+            {
+                if ((int)dong["MaSan"] == maSan && (int)dong["MaKhungGio"] == maKhungGio)
+                    return dong;
+            }
+            return null;
+        }
 
+        /// <summary>Ghi chữ và tô màu cho một ô.</summary>
+        private static void ToO(DataGridViewCell cell, DataRow? r, bool baoTri, DateTime ngay)
+        {
+            cell.Style.ForeColor = BangMau.Chu;
+
+            if (r == null)
+            {
+                cell.Value = "—";                     // sân này không có khung giờ đó
+                cell.Style.BackColor = BangMau.ODaQua;
+                return;
+            }
+            if (baoTri)
+            {
+                cell.Value = "Bảo trì";
+                cell.Style.BackColor = BangMau.OBaoTri;
+                return;
+            }
+
+            bool laHomNay = ngay == DateTime.Today;
+            TimeSpan now = DateTime.Now.TimeOfDay;
+            TimeSpan bd = r.Field<TimeSpan>("GioBatDau");
+            TimeSpan kt = r.Field<TimeSpan>("GioKetThuc");
+            bool coPhieu = !r.IsNull("TrangThai");
+            bool dangDienRa = laHomNay && now >= bd && now < kt;
+            bool daQua = (laHomNay && now >= kt) || ngay < DateTime.Today;
+
+            if (!coPhieu)
+            {
+                cell.Value = daQua ? "—" : "Trống";
+                cell.Style.BackColor = daQua ? BangMau.ODaQua : BangMau.OTrong;
+                return;
+            }
+
+            string khach = $"{r.Field<string>("TenKH")}\n{r.Field<string>("SoDienThoai")}";
+            if (daQua)
+            {
+                cell.Value = khach + "\nĐã kết thúc";
+                cell.Style.BackColor = BangMau.ODaQua;
+            }
+            else if (dangDienRa)
+            {
+                cell.Value = khach + "\nĐang sử dụng";
+                cell.Style.BackColor = BangMau.ODangDa;
+                cell.Style.ForeColor = Color.White;
+            }
+            else
+            {
+                cell.Value = khach + "\nĐã đặt";
+                cell.Style.BackColor = BangMau.ODaDat;
+            }
+        }
+
+        private async void btnThemSan_Click(object sender, EventArgs e)
+        {
+            using (FormThemSan f = new FormThemSan())
+                f.ShowDialog(this);
+            await TaiDuLieu(false);
         }
     }
 }

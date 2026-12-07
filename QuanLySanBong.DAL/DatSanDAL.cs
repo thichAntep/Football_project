@@ -8,41 +8,21 @@ namespace QuanLySanBong.DAL
 {
     public class DatSanDAL
     {
-        public List<LoaiSanDTO> LayDanhSachLoaiSan()
-        {
-            DataTable dt = DataProvider.Instance.ExecuteQuery(
-                "SELECT MaLoai, TenLoai, DonGiaGio FROM LoaiSan ORDER BY MaLoai");
-
-            var ds = new List<LoaiSanDTO>();
-            foreach (DataRow r in dt.Rows)
-            {
-                ds.Add(new LoaiSanDTO
-                {
-                    MaLoai = Convert.ToInt32(r["MaLoai"]),
-                    TenLoai = r["TenLoai"].ToString(),
-                    DonGiaGio = r["DonGiaGio"] == DBNull.Value ? 0 : Convert.ToDecimal(r["DonGiaGio"])
-                });
-            }
-            return ds;
-        }
-
         /// <summary>
-        /// Sơ đồ: mọi (sân x khung giờ) của loại sân đã chọn (maLoai = 0 => tất cả),
-        /// kèm phiếu đặt (nếu có) trong ngày đó. PHIEUDATSAN lưu giờ trực tiếp nên
-        /// khớp theo GioBatDau của khung giờ.
+        /// Sơ đồ: các khung giờ mà từng sân thực sự có (bảng SanBong_KhungGio) của loại sân
+        /// đã chọn (maLoai = 0 => tất cả), kèm phiếu đặt (nếu có) trong ngày đó.
+        /// Các khung giờ không chồng nhau nên khớp phiếu theo GioBatDau là đủ.
         /// </summary>
         public List<OSanDTO> LaySoDo(DateTime ngay, int maLoai)
         {
             const string sql = @"
                 SELECT s.MaSan, s.TenSan, s.TrangThai AS TrangThaiSan,
                        k.MaKhungGio, k.GioBatDau, k.GioKetThuc,
-                       ISNULL(sk.GiaTien, ISNULL(lo.DonGiaGio, 0) * 1.5) AS GiaTien,
+                       sk.GiaTien,
                        p.MaPhieu, kh.TenKH
                 FROM SanBong s
-                LEFT JOIN LoaiSan lo ON lo.MaLoai = s.MaLoai
-                CROSS JOIN KhungGio k
-                LEFT JOIN SanBong_KhungGio sk
-                       ON sk.MaSan = s.MaSan AND sk.MaKhungGio = k.MaKhungGio
+                INNER JOIN SanBong_KhungGio sk ON sk.MaSan = s.MaSan
+                INNER JOIN KhungGio k ON k.MaKhungGio = sk.MaKhungGio
                 LEFT JOIN PHIEUDATSAN p
                        ON p.MaSan = s.MaSan
                       AND p.NgayDat = @Ngay
@@ -109,21 +89,33 @@ namespace QuanLySanBong.DAL
             return Convert.ToInt32(kq);
         }
 
-        /// <summary>Thêm phiếu. Trả về MaPhieu mới; trả 0 nếu khung giờ đó đã có người đặt (kiểm tra + thêm trong 1 câu lệnh).</summary>
+        /// <summary>
+        /// Thêm phiếu. Trả về MaPhieu mới; trả 0 nếu khung giờ đó đã có người đặt.
+        /// UPDLOCK + HOLDLOCK giữ khóa trên khoảng (sân, ngày, giờ) tới hết transaction,
+        /// nên 2 máy bấm "Đặt" cùng lúc thì máy sau phải chờ và sẽ thấy phiếu của máy trước.
+        /// </summary>
         public int ThemPhieu(PhieuDatSanDTO p)
         {
             const string sql = @"
-                IF EXISTS (SELECT 1 FROM PHIEUDATSAN
+                SET XACT_ABORT ON;
+                BEGIN TRANSACTION;
+
+                IF EXISTS (SELECT 1 FROM PHIEUDATSAN WITH (UPDLOCK, HOLDLOCK)
                            WHERE MaSan = @MaSan AND NgayDat = @NgayDat
                              AND GioBatDau = @GioBatDau AND TrangThai <> @DaHuy)
+                BEGIN
+                    COMMIT TRANSACTION;
                     SELECT 0;
+                END
                 ELSE
                 BEGIN
                     INSERT INTO PHIEUDATSAN
                         (MaKH, MaSan, MaTK, NgayDat, GioBatDau, GioKetThuc, NgayLap, DonGia, TienCoc, TrangThai, GhiChu)
                     VALUES
-                        (@MaKH, @MaSan, @MaTK, @NgayDat, @GioBatDau, @GioKetThuc, GETDATE(), @DonGia, @TienCoc, @TrangThai, @GhiChu);
-                    SELECT CAST(SCOPE_IDENTITY() AS int);
+                        (@MaKH, @MaSan, @MaTK, @NgayDat, @GioBatDau, @GioKetThuc, @Now, @DonGia, @TienCoc, @TrangThai, @GhiChu);
+                    DECLARE @MaMoi int = CAST(SCOPE_IDENTITY() AS int);
+                    COMMIT TRANSACTION;
+                    SELECT @MaMoi;
                 END";
 
             var pr = new SqlParameter[]
@@ -138,6 +130,7 @@ namespace QuanLySanBong.DAL
                 new SqlParameter("@TienCoc", SqlDbType.Decimal) { Precision = 18, Scale = 0, Value = p.TienCoc },
                 new SqlParameter("@TrangThai", SqlDbType.NVarChar, 20) { Value = p.TrangThai },
                 new SqlParameter("@GhiChu", SqlDbType.NVarChar, 200) { Value = (object)p.GhiChu ?? DBNull.Value },
+                new SqlParameter("@Now", SqlDbType.DateTime) { Value = DateTime.Now },
                 new SqlParameter("@DaHuy", SqlDbType.NVarChar, 20) { Value = HangSo.PHIEU_DA_HUY }
             };
 

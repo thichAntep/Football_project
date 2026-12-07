@@ -28,156 +28,160 @@
         /// </summary>
         private void InitializeComponent()
         {
-            txtTenDangNhap = new TextBox();
-            txtMatKhau = new TextBox();
-            txtNhapLaiMatKhau = new TextBox();
+            lblHoTen = new Label();
             txtHoTen = new TextBox();
-            lebael1 = new Label();
-            label2 = new Label();
-            label3 = new Label();
-            label4 = new Label();
-            label1 = new Label();
+            lblTenDangNhap = new Label();
+            txtTenDangNhap = new TextBox();
+            lblMatKhau = new Label();
+            txtMatKhau = new TextBox();
+            lblNhapLaiMatKhau = new Label();
+            txtNhapLaiMatKhau = new TextBox();
             btnDangKy = new Button();
             btnQuaylai = new Button();
             SuspendLayout();
-            // 
-            // txtTenDangNhap
-            // 
-            txtTenDangNhap.Location = new Point(401, 154);
-            txtTenDangNhap.Name = "txtTenDangNhap";
-            txtTenDangNhap.Size = new Size(372, 39);
-            txtTenDangNhap.TabIndex = 0;
-            txtTenDangNhap.TextChanged += txtTenDangNhap_TextChanged;
-            // 
-            // txtMatKhau
-            // 
-            txtMatKhau.Location = new Point(401, 213);
-            txtMatKhau.Name = "txtMatKhau";
-            txtMatKhau.Size = new Size(372, 39);
-            txtMatKhau.TabIndex = 1;
-            // 
-            // txtNhapLaiMatKhau
-            // 
-            txtNhapLaiMatKhau.BackColor = SystemColors.HighlightText;
-            txtNhapLaiMatKhau.Location = new Point(401, 275);
-            txtNhapLaiMatKhau.Name = "txtNhapLaiMatKhau";
-            txtNhapLaiMatKhau.Size = new Size(372, 39);
-            txtNhapLaiMatKhau.TabIndex = 2;
-            txtNhapLaiMatKhau.TextChanged += txtNhapLaiMatKhau_TextChanged;
-            // 
+            //
+            // lblHoTen
+            //
+            lblHoTen.AutoSize = true;
+            lblHoTen.ForeColor = Color.FromArgb(30, 41, 59);
+            lblHoTen.Location = new Point(194, 98);
+            lblHoTen.Name = "lblHoTen";
+            lblHoTen.Size = new Size(95, 32);
+            lblHoTen.TabIndex = 8;
+            lblHoTen.Text = "Họ Tên:";
+            //
             // txtHoTen
-            // 
+            //
             txtHoTen.Location = new Point(401, 91);
             txtHoTen.Name = "txtHoTen";
             txtHoTen.Size = new Size(372, 39);
-            txtHoTen.TabIndex = 10;
-            txtHoTen.TextChanged += txtHoTen_TextChanged;
-            // 
-            // lebael1
-            // 
-            lebael1.AutoSize = true;
-            lebael1.Location = new Point(142, 161);
-            lebael1.Name = "lebael1";
-            lebael1.Size = new Size(193, 32);
-            lebael1.TabIndex = 6;
-            lebael1.Text = "Tên Đăng Nhập: ";
-            lebael1.Click += lebael1_Click;
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Location = new Point(172, 220);
-            label2.Name = "label2";
-            label2.Size = new Size(129, 32);
-            label2.TabIndex = 7;
-            label2.Text = "Mật Khẩu: ";
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Location = new Point(108, 282);
-            label3.Name = "label3";
-            label3.Size = new Size(230, 32);
-            label3.TabIndex = 8;
-            label3.Text = "Nhập Lại Mật Khẩu: ";
-            // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.Location = new Point(131, 317);
-            label4.Name = "label4";
-            label4.Size = new Size(0, 32);
-            label4.TabIndex = 9;
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Location = new Point(194, 98);
-            label1.Name = "label1";
-            label1.Size = new Size(95, 32);
-            label1.TabIndex = 11;
-            label1.Text = "Họ Tên:";
-            label1.Click += label1_Click;
-            // 
+            txtHoTen.TabIndex = 0;
+            //
+            // lblTenDangNhap
+            //
+            lblTenDangNhap.AutoSize = true;
+            lblTenDangNhap.ForeColor = Color.FromArgb(30, 41, 59);
+            lblTenDangNhap.Location = new Point(142, 161);
+            lblTenDangNhap.Name = "lblTenDangNhap";
+            lblTenDangNhap.Size = new Size(193, 32);
+            lblTenDangNhap.TabIndex = 9;
+            lblTenDangNhap.Text = "Tên Đăng Nhập: ";
+            //
+            // txtTenDangNhap
+            //
+            txtTenDangNhap.Location = new Point(401, 154);
+            txtTenDangNhap.Name = "txtTenDangNhap";
+            txtTenDangNhap.Size = new Size(372, 39);
+            txtTenDangNhap.TabIndex = 1;
+            //
+            // lblMatKhau
+            //
+            lblMatKhau.AutoSize = true;
+            lblMatKhau.ForeColor = Color.FromArgb(30, 41, 59);
+            lblMatKhau.Location = new Point(172, 220);
+            lblMatKhau.Name = "lblMatKhau";
+            lblMatKhau.Size = new Size(129, 32);
+            lblMatKhau.TabIndex = 10;
+            lblMatKhau.Text = "Mật Khẩu: ";
+            //
+            // txtMatKhau
+            //
+            txtMatKhau.Location = new Point(401, 213);
+            txtMatKhau.Name = "txtMatKhau";
+            txtMatKhau.Size = new Size(372, 39);
+            txtMatKhau.TabIndex = 2;
+            txtMatKhau.UseSystemPasswordChar = true;
+            //
+            // lblNhapLaiMatKhau
+            //
+            lblNhapLaiMatKhau.AutoSize = true;
+            lblNhapLaiMatKhau.ForeColor = Color.FromArgb(30, 41, 59);
+            lblNhapLaiMatKhau.Location = new Point(108, 282);
+            lblNhapLaiMatKhau.Name = "lblNhapLaiMatKhau";
+            lblNhapLaiMatKhau.Size = new Size(230, 32);
+            lblNhapLaiMatKhau.TabIndex = 11;
+            lblNhapLaiMatKhau.Text = "Nhập Lại Mật Khẩu: ";
+            //
+            // txtNhapLaiMatKhau
+            //
+            txtNhapLaiMatKhau.Location = new Point(401, 275);
+            txtNhapLaiMatKhau.Name = "txtNhapLaiMatKhau";
+            txtNhapLaiMatKhau.Size = new Size(372, 39);
+            txtNhapLaiMatKhau.TabIndex = 3;
+            txtNhapLaiMatKhau.UseSystemPasswordChar = true;
+            //
             // btnDangKy
-            // 
+            //
+            btnDangKy.BackColor = Color.FromArgb(37, 99, 235);
+            btnDangKy.Cursor = Cursors.Hand;
+            btnDangKy.FlatAppearance.BorderSize = 0;
+            btnDangKy.FlatAppearance.MouseDownBackColor = Color.FromArgb(29, 78, 216);
+            btnDangKy.FlatAppearance.MouseOverBackColor = Color.FromArgb(29, 78, 216);
+            btnDangKy.FlatStyle = FlatStyle.Flat;
+            btnDangKy.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnDangKy.ForeColor = Color.White;
             btnDangKy.Location = new Point(272, 345);
             btnDangKy.Name = "btnDangKy";
             btnDangKy.Size = new Size(150, 46);
-            btnDangKy.TabIndex = 12;
+            btnDangKy.TabIndex = 4;
             btnDangKy.Text = "Đăng Ký";
-            btnDangKy.UseVisualStyleBackColor = true;
+            btnDangKy.UseVisualStyleBackColor = false;
             btnDangKy.Click += btnDangKy_Click;
-            // 
+            //
             // btnQuaylai
-            // 
+            //
+            btnQuaylai.BackColor = Color.White;
+            btnQuaylai.Cursor = Cursors.Hand;
+            btnQuaylai.FlatAppearance.BorderColor = Color.FromArgb(226, 232, 240);
+            btnQuaylai.FlatAppearance.MouseDownBackColor = Color.FromArgb(226, 232, 240);
+            btnQuaylai.FlatAppearance.MouseOverBackColor = Color.FromArgb(241, 245, 249);
+            btnQuaylai.FlatStyle = FlatStyle.Flat;
+            btnQuaylai.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnQuaylai.ForeColor = Color.FromArgb(30, 41, 59);
             btnQuaylai.Location = new Point(736, 345);
             btnQuaylai.Name = "btnQuaylai";
             btnQuaylai.Size = new Size(150, 46);
-            btnQuaylai.TabIndex = 13;
+            btnQuaylai.TabIndex = 5;
             btnQuaylai.Text = "Quay Lại";
-            btnQuaylai.UseVisualStyleBackColor = true;
+            btnQuaylai.UseVisualStyleBackColor = false;
             btnQuaylai.Click += btnQuayLai_Click;
-            // 
+            //
             // FormDangKy
-            // 
+            //
+            AcceptButton = btnDangKy;
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(243, 246, 250);
+            CancelButton = btnQuaylai;
             ClientSize = new Size(1106, 450);
             Controls.Add(btnQuaylai);
             Controls.Add(btnDangKy);
-            Controls.Add(label1);
-            Controls.Add(txtHoTen);
-            Controls.Add(label4);
-            Controls.Add(label3);
-            Controls.Add(label2);
-            Controls.Add(lebael1);
             Controls.Add(txtNhapLaiMatKhau);
+            Controls.Add(lblNhapLaiMatKhau);
             Controls.Add(txtMatKhau);
+            Controls.Add(lblMatKhau);
             Controls.Add(txtTenDangNhap);
+            Controls.Add(lblTenDangNhap);
+            Controls.Add(txtHoTen);
+            Controls.Add(lblHoTen);
             Name = "FormDangKy";
-            Text = "DangKy";
-            Load += FormDangKy_Load;
+            StartPosition = FormStartPosition.CenterParent;
+            Text = "Đăng ký tài khoản nhân viên";
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
-        private TextBox txtTenDangNhap;
-        private TextBox txtMatKhau;
-        private TextBox txtNhapLaiMatKhau;
-        private TextBox textBox4;
-        private Button button1;
-        private Label lebael1;
-        private Label label2;
-        private Label label3;
-        private Label label4;
+        private Label lblHoTen;
         private TextBox txtHoTen;
-        private Label label1;
-        private System.Windows.Forms.Button btnQuayLai;
+        private Label lblTenDangNhap;
+        private TextBox txtTenDangNhap;
+        private Label lblMatKhau;
+        private TextBox txtMatKhau;
+        private Label lblNhapLaiMatKhau;
+        private TextBox txtNhapLaiMatKhau;
         private Button btnDangKy;
         private Button btnQuaylai;
-
     }
 }

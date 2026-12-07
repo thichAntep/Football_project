@@ -1,560 +1,222 @@
-﻿//using System;
-//using System.Collections.Generic;
-//using System.ComponentModel;
-//using System.Data;
-//using System.Drawing;
-//using System.Text;
-//using System.Windows.Forms;
-
-//namespace QuanLySanBong.GUI
-//{
-//    public partial class FormThemSan : Form
-//    {
-//        public FormThemSan()
-//        {
-//            InitializeComponent();
-//        }
-
-//        private void label2_Click(object sender, EventArgs e)
-//        {
-
-//        }
-
-//        private void dateTimePicker2_ValueChanged(object sender, EventArgs e)
-//        {
-
-//        }
-
-//        private void btnXoaSan_Click(object sender, EventArgs e)
-//        {
-
-//        }
-
-//        private void lblGiaTien_Click(object sender, EventArgs e)
-//        {
-
-//        }
-
-//        private void lblLoaiSanXoa_Click(object sender, EventArgs e)
-//        {
-
-//        }
-
-//        private void btnHuy_Click(object sender, EventArgs e)
-//        {
-
-//        }
-
-//        private void cboXoaSan_SelectedIndexChanged(object sender, EventArgs e)
-//        {
-
-//        }
-
-//        private void cboXoaKhungGio_SelectedIndexChanged(object sender, EventArgs e)
-//        {
-
-//        }
-
-//        private void lblThongTinLoai_Click(object sender, EventArgs e)
-//        {
-
-//        }
-
-//        private void btnXacNhanXoar_Click(object sender, EventArgs e)
-//        {
-
-//        }
-
-//        private void lblTenSan_Click(object sender, EventArgs e)
-//        {
-
-//        }
-
-//        private void txtTenSan_TextChanged(object sender, EventArgs e)
-//        {
-
-//        }
-
-//        private void clbKhungGio_SelectedIndexChanged(object sender, EventArgs e)
-//        {
-
-//        }
-//    }
-//}
-
-using System;
-using System.Data;
+﻿using System;
 using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Forms;
-using QuanLySanBong.DAL;
+using QuanLySanBong.BUS;
+using QuanLySanBong.DTO;
 
 namespace QuanLySanBong.GUI
 {
+    /// <summary>Quản lý sân (chỉ Admin): thêm sân kèm khung giờ, xóa khung giờ của sân.</summary>
     public partial class FormThemSan : Form
     {
-        private bool dangTaiDuLieu = false;
+        private readonly SanBongBUS sanBongBus = new SanBongBUS();
+        private readonly LoaiSanBUS loaiSanBus = new LoaiSanBUS();
+        private readonly KhungGioBUS khungGioBus = new KhungGioBUS();
+        private bool dangTaiDuLieu;
 
         public FormThemSan()
         {
             InitializeComponent();
-
-            // Gắn sự kiện
-            btnThemSan.Click += btnThemSan_Click;
-            btnXoaSan.Click += btnXoaSan_Click;
-
-            btnLuuThem.Click += btnLuuThem_Click;
-            btnHuy.Click += btnHuy_Click;
-
-            btnXacNhanXoar.Click += btnXacNhanXoar_Click;
-            btnHuyXoa.Click += btnHuyXoa_Click;
-
-            cboLoaiSan.SelectedIndexChanged += cboLoaiSan_SelectedIndexChanged;
-            cboXoaSan.SelectedIndexChanged += cboXoaSan_SelectedIndexChanged;
-            cboXoaKhungGio.SelectedIndexChanged += cboXoaKhungGio_SelectedIndexChanged;
-
-            // Ẩn vùng nhập liệu lúc đầu
-            grpThemSan.Visible = false;
-            grpXoaSan.Visible = false;
-
-            LoadData();
+            TienIch.BatDoubleBuffer(dgvDanhSachSan);
+            TienIch.BatDoubleBuffer(dgvDanhSachXoa);
         }
 
-        // ==========================================
-        // 1. TẢI DỮ LIỆU
-        // ==========================================
+        private async void FormThemSan_Load(object? sender, EventArgs e) => await TaiDuLieu();
 
-        private void LoadData()
+        private void btnHuy_Click(object? sender, EventArgs e) => grpThemSan.Visible = false;
+
+        private void btnHuyXoa_Click(object? sender, EventArgs e) => grpXoaSan.Visible = false;
+
+        private async void cboXoaSan_SelectedIndexChanged(object? sender, EventArgs e) => await TaiKhungGioCuaSan();
+
+        // ================== TẢI DỮ LIỆU ==================
+
+        private async Task TaiDuLieu()
         {
             try
             {
+                var (dsSan, dsLoai, dsKhung) = await TienIch.TaiAsync(this, () =>
+                    (sanBongBus.LayDanhSachSanKemKhungGio(), loaiSanBus.LayDanhSach(), khungGioBus.LayDanhSach()));
+
                 dangTaiDuLieu = true;
+                HienDanhSachSan(dsSan);
 
-                LoadDanhSachSan();
-                LoadLoaiSan();
-                LoadKhungGio();
+                cboLoaiSan.DisplayMember = nameof(LoaiSanDTO.TenLoai);
+                cboLoaiSan.ValueMember = nameof(LoaiSanDTO.MaLoai);
+                cboLoaiSan.DataSource = dsLoai;
 
-                dangTaiDuLieu = false;
+                clbKhungGio.Items.Clear();
+                foreach (var kg in dsKhung)
+                    clbKhungGio.Items.Add(kg);      // KhungGioDTO.ToString() = "06:00 - 07:30"
             }
             catch (Exception ex)
             {
+                ThongBao.Loi(ex, "Không tải được dữ liệu sân.");
+            }
+            finally
+            {
                 dangTaiDuLieu = false;
-                MessageBox.Show(
-                    "Lỗi tải dữ liệu: " + ex.Message,
-                    "Lỗi",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
             }
         }
 
-        private void LoadDanhSachSan()
+        private void HienDanhSachSan(DataTable data)
         {
-            DataTable data = SanBongDAL.Instance.GetAllWithKhungGio();
-
             dgvDanhSachSan.DataSource = data;
             dgvDanhSachXoa.DataSource = data.Copy();
-
-            CauHinhDataGridView(dgvDanhSachSan);
-            CauHinhDataGridView(dgvDanhSachXoa);
         }
 
-        private void CauHinhDataGridView(DataGridView dgv)
-        {
-            dgv.ReadOnly = true;
-            dgv.AllowUserToAddRows = false;
-            dgv.AllowUserToDeleteRows = false;
-            dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgv.MultiSelect = false;
-            dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgv.RowHeadersVisible = false;
+        // ================== THÊM SÂN ==================
 
-            if (dgv.Columns.Contains("MaSan"))
-                dgv.Columns["MaSan"].Visible = false;
-
-            if (dgv.Columns.Contains("MaLoai"))
-                dgv.Columns["MaLoai"].Visible = false;
-
-            if (dgv.Columns.Contains("MaKhungGio"))
-                dgv.Columns["MaKhungGio"].Visible = false;
-        }
-
-        private void LoadLoaiSan()
-        {
-            string query = @"
-                SELECT MaLoai, TenLoai
-                FROM LoaiSan
-                ORDER BY MaLoai";
-
-            DataTable data = DataProvider.Instance.ExecuteQuery(query);
-
-            cboLoaiSan.DataSource = data;
-            cboLoaiSan.DisplayMember = "TenLoai";
-            cboLoaiSan.ValueMember = "MaLoai";
-            cboLoaiSan.DropDownStyle = ComboBoxStyle.DropDownList;
-        }
-
-        private void LoadKhungGio()
-        {
-            DataTable data = LichSanDAL.Instance.GetAllKhungGio();
-
-            clbKhungGio.Items.Clear();
-
-            foreach (DataRow row in data.Rows)
-            {
-                int maKhungGio = Convert.ToInt32(row["MaKhungGio"]);
-
-                TimeSpan batDau = (TimeSpan)row["GioBatDau"];
-                TimeSpan ketThuc = (TimeSpan)row["GioKetThuc"];
-
-                string tenKhungGio = batDau.ToString(@"hh\:mm") + " - " + ketThuc.ToString(@"hh\:mm");
-
-                clbKhungGio.Items.Add(
-                    new KhungGioItem(maKhungGio, tenKhungGio));
-            }
-        }
-
-        // ==========================================
-        // 2. MỞ VÙNG THÊM SÂN
-        // ==========================================
-
-        private void btnThemSan_Click(object sender, EventArgs e)
+        private void btnThemSan_Click(object? sender, EventArgs e)
         {
             grpThemSan.Visible = true;
             grpXoaSan.Visible = false;
-
             txtTenSan.Clear();
-
             for (int i = 0; i < clbKhungGio.Items.Count; i++)
                 clbKhungGio.SetItemChecked(i, false);
-
             if (cboLoaiSan.Items.Count > 0)
+            {
                 cboLoaiSan.SelectedIndex = 0;
-
+                cboLoaiSan_SelectedIndexChanged(null, EventArgs.Empty);
+            }
             txtTenSan.Focus();
         }
 
-        // ==========================================
-        // 3. CHỌN LOẠI SÂN -> TỰ ĐỘNG LẤY GIÁ
-        // ==========================================
-
-        private void cboLoaiSan_SelectedIndexChanged(
-            object sender, EventArgs e)
+        // Chọn loại sân -> điền giá mặc định theo đơn giá giờ của loại (đã có sẵn, không cần gọi DB)
+        private void cboLoaiSan_SelectedIndexChanged(object? sender, EventArgs e)
         {
-            if (dangTaiDuLieu || cboLoaiSan.SelectedValue == null)
+            if (dangTaiDuLieu || cboLoaiSan.SelectedItem is not LoaiSanDTO loai) return;
+            nudGiaTien.Value = Math.Min(nudGiaTien.Maximum, Math.Max(nudGiaTien.Minimum, loai.DonGiaGio));
+        }
+
+        private async void btnLuuThem_Click(object? sender, EventArgs e)
+        {
+            string tenSan = txtTenSan.Text.Trim();
+            int maLoai = cboLoaiSan.SelectedValue is int v ? v : 0;
+            List<int> dsKhungGio = clbKhungGio.CheckedItems.OfType<KhungGioDTO>().Select(k => k.MaKhungGio).ToList();
+            decimal giaTien = nudGiaTien.Value;
+
+            if (tenSan.Length > 0 && dsKhungGio.Count > 0 &&
+                !ThongBao.XacNhan($"Thêm sân \"{tenSan}\" với {dsKhungGio.Count} khung giờ, giá {giaTien:N0} đ?", "Xác nhận thêm sân"))
                 return;
 
+            btnLuuThem.Enabled = false;
             try
             {
-                int maLoai = Convert.ToInt32(cboLoaiSan.SelectedValue);
-
-                decimal gia = SanBongDAL.Instance.GetDefaultPrice(maLoai);
-
-                nudGiaTien.Value = Math.Min(
-                    nudGiaTien.Maximum,
-                    Math.Max(nudGiaTien.Minimum, gia));
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Không lấy được giá sân: " + ex.Message);
-            }
-        }
-
-        // ==========================================
-        // 4. LƯU SÂN MỚI
-        // ==========================================
-
-        private void btnLuuThem_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                string tenSan = txtTenSan.Text.Trim();
-
-                if (tenSan == "")
-                {
-                    MessageBox.Show("Bạn chưa nhập tên sân.");
-                    txtTenSan.Focus();
-                    return;
-                }
-
-                if (cboLoaiSan.SelectedValue == null)
-                {
-                    MessageBox.Show("Bạn chưa chọn loại sân.");
-                    return;
-                }
-
-                List<int> danhSachKhungGio = new List<int>();
-
-                foreach (object item in clbKhungGio.CheckedItems)
-                {
-                    KhungGioItem khung = item as KhungGioItem;
-
-                    if (khung != null)
-                        danhSachKhungGio.Add(khung.MaKhungGio);
-                }
-
-                if (danhSachKhungGio.Count == 0)
-                {
-                    MessageBox.Show("Bạn phải chọn ít nhất một khung giờ.");
-                    return;
-                }
-
-                if (SanBongDAL.Instance.ExistsName(tenSan))
-                {
-                    MessageBox.Show("Tên sân này đã tồn tại.");
-                    return;
-                }
-
-                int maLoai = Convert.ToInt32(cboLoaiSan.SelectedValue);
-                decimal giaTien = nudGiaTien.Value;
-
-                DialogResult xacNhan = MessageBox.Show(
-                    "Bạn có chắc chắn muốn thêm sân " + tenSan + "?",
-                    "Xác nhận thêm sân",
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Question);
-
-                if (xacNhan != DialogResult.Yes)
-                    return;
-
-                // Thêm sân trước
-                int maSan = SanBongDAL.Instance.Insert(
-                    tenSan,
-                    maLoai,
-                    "Trống");
-
-                try
-                {
-                    // Thêm các khung giờ cho sân
-                    int soLuong = LichSanDAL.Instance.InsertMany(
-                        maSan,
-                        danhSachKhungGio,
-                        giaTien);
-
-                    MessageBox.Show(
-                        "Thêm sân thành công!\n" +
-                        "Mã sân: " + maSan +
-                        "\nSố khung giờ mới: " + soLuong,
-                        "Thành công",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Information);
-                }
-                catch
-                {
-                    // Nếu thêm khung giờ thất bại,
-                    // xóa sân vừa tạo để tránh sân rỗng.
-                    SanBongDAL.Instance.DeleteIfNoKhungGio(maSan);
-                    throw;
-                }
-
-                LoadDanhSachSan();
-
+                int maSan = await TienIch.TaiAsync(this, () => sanBongBus.ThemSan(tenSan, maLoai, dsKhungGio, giaTien));
+                ThongBao.ThanhCong($"Thêm sân thành công!\nMã sân: {maSan}\nSố khung giờ: {dsKhungGio.Count}");
                 grpThemSan.Visible = false;
+                await TaiDuLieu();
+            }
+            catch (ArgumentException ex)
+            {
+                ThongBao.CanhBao(ex.Message);
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    "Không thể thêm sân: " + ex.Message,
-                    "Lỗi",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
+                ThongBao.Loi(ex, "Không thể thêm sân.");
+            }
+            finally
+            {
+                btnLuuThem.Enabled = true;
             }
         }
 
-        // ==========================================
-        // 5. HỦY THÊM SÂN
-        // ==========================================
+        // ================== XÓA KHUNG GIỜ ==================
 
-        private void btnHuy_Click(object sender, EventArgs e)
-        {
-            grpThemSan.Visible = false;
-        }
-
-        // ==========================================
-        // 6. MỞ VÙNG XÓA SÂN
-        // ==========================================
-
-        private void btnXoaSan_Click(object sender, EventArgs e)
+        private async void btnXoaSan_Click(object? sender, EventArgs e)
         {
             grpXoaSan.Visible = true;
             grpThemSan.Visible = false;
-
-            LoadComboXoaSan();
-
             lblLoaiSanXoa.Text = "Chưa chọn";
             lblGiaTienXoa.Text = "Chưa chọn";
+            await TaiComboXoaSan();
         }
 
-        private void LoadComboXoaSan()
+        private async Task TaiComboXoaSan()
         {
-            DataTable data = SanBongDAL.Instance.GetAll();
-
-            cboXoaSan.DataSource = data;
-            cboXoaSan.DisplayMember = "TenSan";
-            cboXoaSan.ValueMember = "MaSan";
-            cboXoaSan.DropDownStyle = ComboBoxStyle.DropDownList;
-
-            cboXoaKhungGio.DataSource = null;
-        }
-
-        // ==========================================
-        // 7. CHỌN SÂN -> TẢI KHUNG GIỜ
-        // ==========================================
-
-        private void cboXoaSan_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (dangTaiDuLieu || cboXoaSan.SelectedValue == null)
-                return;
-
             try
             {
-                if (!int.TryParse(cboXoaSan.SelectedValue.ToString(), out int maSan))
-                    return;
+                DataTable data = await TienIch.TaiAsync(this, () => sanBongBus.LayDanhSachSan());
+                dangTaiDuLieu = true;
+                cboXoaKhungGio.DataSource = null;
+                cboXoaSan.DisplayMember = "TenSan";
+                cboXoaSan.ValueMember = "MaSan";
+                cboXoaSan.DataSource = data;
+                dangTaiDuLieu = false;
+                await TaiKhungGioCuaSan();
+            }
+            catch (Exception ex)
+            {
+                dangTaiDuLieu = false;
+                ThongBao.Loi(ex, "Không tải được danh sách sân.");
+            }
+        }
 
-                DataTable data = LichSanDAL.Instance.GetByMaSan(maSan);
-
-                if (!data.Columns.Contains("TenKhungGio"))
-                    data.Columns.Add("TenKhungGio", typeof(string));
-
-                foreach (DataRow row in data.Rows)
-                {
-                    TimeSpan batDau = (TimeSpan)row["GioBatDau"];
-                    TimeSpan ketThuc = (TimeSpan)row["GioKetThuc"];
-
-                    row["TenKhungGio"] =
-                        $"{batDau:hh\\:mm} - {ketThuc:hh\\:mm}";
-                }
-
+        private async Task TaiKhungGioCuaSan()
+        {
+            if (dangTaiDuLieu || cboXoaSan.SelectedValue is not int maSan) return;
+            try
+            {
+                DataTable data = await TienIch.TaiAsync(this, () => sanBongBus.LayKhungGioCuaSan(maSan));
                 cboXoaKhungGio.DataSource = null;
                 cboXoaKhungGio.DisplayMember = "TenKhungGio";
-                cboXoaKhungGio.ValueMember = "MaKhungGio";
+                cboXoaKhungGio.ValueMember = "MaID";     // MaID là khóa của SanBong_KhungGio (KHÔNG phải MaKhungGio)
                 cboXoaKhungGio.DataSource = data;
-
-                lblLoaiSanXoa.Text = "Chưa chọn";
-                lblGiaTienXoa.Text = "Chưa chọn";
+                if (data.Rows.Count == 0)
+                {
+                    lblLoaiSanXoa.Text = "Sân chưa có khung giờ";
+                    lblGiaTienXoa.Text = "--";
+                }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi tải khung giờ: " + ex.Message);
+                ThongBao.Loi(ex, "Không tải được khung giờ của sân.");
             }
         }
 
-        // ==========================================
-        // 8. CHỌN KHUNG GIỜ -> HIỂN THỊ THÔNG TIN
-        // ==========================================
-
-        private void cboXoaKhungGio_SelectedIndexChanged(
-            object sender, EventArgs e)
+        private void cboXoaKhungGio_SelectedIndexChanged(object? sender, EventArgs e)
         {
-            if (cboXoaKhungGio.SelectedItem == null)
-                return;
-
-            DataRowView row = cboXoaKhungGio.SelectedItem as DataRowView;
-
-            if (row == null)
-                return;
-
+            if (cboXoaKhungGio.SelectedItem is not DataRowView row) return;
             lblLoaiSanXoa.Text = row["TenLoai"].ToString();
-
-            decimal gia = Convert.ToDecimal(row["GiaTien"]);
-
-            lblGiaTienXoa.Text = gia.ToString("N0") + " VNĐ";
+            lblGiaTienXoa.Text = Convert.ToDecimal(row["GiaTien"]).ToString("N0") + " đ";
         }
 
-        // ==========================================
-        // 9. XÁC NHẬN XÓA KHUNG GIỜ
-        // ==========================================
-
-        private void btnXacNhanXoar_Click(object sender, EventArgs e)
+        private async void btnXacNhanXoar_Click(object? sender, EventArgs e)
         {
+            if (cboXoaKhungGio.SelectedValue is not int maID)
+            {
+                ThongBao.CanhBao("Bạn chưa chọn khung giờ cần xóa.");
+                return;
+            }
+            string tenSan = cboXoaSan.Text;
+            if (!ThongBao.XacNhan($"Xóa khung giờ {cboXoaKhungGio.Text} của {tenSan}?\n\n" +
+                                  "Nếu đây là khung giờ cuối cùng và sân chưa từng có lịch đặt/hóa đơn, sân sẽ bị xóa.",
+                                  "Xác nhận xóa"))
+                return;
+
+            btnXacNhanXoar.Enabled = false;
             try
             {
-                if (cboXoaKhungGio.SelectedValue == null)
-                {
-                    MessageBox.Show("Bạn chưa chọn khung giờ cần xóa.");
-                    return;
-                }
-
-                int maID = Convert.ToInt32(
-                    cboXoaKhungGio.SelectedValue);
-
-                string tenSan = cboXoaSan.Text;
-                string khungGio = cboXoaKhungGio.Text;
-
-                DialogResult xacNhan = MessageBox.Show(
-                    "Bạn muốn xóa khung giờ " + khungGio +
-                    " của " + tenSan + "?\n\n" +
-                    "Nếu đây là khung giờ cuối cùng, sân sẽ bị xóa.",
-                    "Xác nhận xóa",
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Warning);
-
-                if (xacNhan != DialogResult.Yes)
-                    return;
-
-                DataTable result =
-                    LichSanDAL.Instance.DeleteAndCheckSan(maID);
-
-                if (result.Rows.Count > 0)
-                {
-                    bool daXoaSan = Convert.ToBoolean(
-                        result.Rows[0]["DaXoaSan"]);
-
-                    if (daXoaSan)
-                    {
-                        MessageBox.Show(
-                            "Đã xóa khung giờ cuối cùng và xóa luôn sân " +
-                            tenSan + ".");
-                    }
-                    else
-                    {
-                        MessageBox.Show("Đã xóa khung giờ thành công.");
-                    }
-                }
-
-                LoadDanhSachSan();
-                LoadComboXoaSan();
-
-                lblLoaiSanXoa.Text = "Chưa chọn";
-                lblGiaTienXoa.Text = "Chưa chọn";
+                string ketQua = await TienIch.TaiAsync(this, () => sanBongBus.XoaKhungGio(maID, tenSan));
+                ThongBao.ThanhCong(ketQua);
+                await TaiDuLieu();
+                await TaiComboXoaSan();
+            }
+            catch (InvalidOperationException ex)
+            {
+                ThongBao.CanhBao(ex.Message);
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    "Không thể xóa: " + ex.Message +
-                    "\nCó thể sân đang được sử dụng hoặc có dữ liệu liên quan.",
-                    "Lỗi",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
+                ThongBao.Loi(ex, "Không thể xóa khung giờ.");
             }
-        }
-
-        // ==========================================
-        // 10. HỦY XÓA
-        // ==========================================
-
-        private void btnHuyXoa_Click(object sender, EventArgs e)
-        {
-            grpXoaSan.Visible = false;
-        }
-
-        // ==========================================
-        // 11. CLASS HIỂN THỊ KHUNG GIỜ
-        // ==========================================
-
-        private class KhungGioItem
-        {
-            public int MaKhungGio { get; set; }
-
-            public string TenKhungGio { get; set; }
-
-            public KhungGioItem(int ma, string ten)
+            finally
             {
-                MaKhungGio = ma;
-                TenKhungGio = ten;
-            }
-
-            public override string ToString()
-            {
-                return TenKhungGio;
+                btnXacNhanXoar.Enabled = true;
             }
         }
     }

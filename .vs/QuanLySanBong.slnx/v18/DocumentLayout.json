@@ -1,0 +1,721 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{25A23EE7-D641-D7A6-C1AD-5BA6B5070B88}|QuanLySanBong.DAL\\QuanLySanBong.DAL.csproj|d:\\dfl\\project\\.net\\quanly\\football_project\\quanlysanbong.dal\\dataprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A23EE7-D641-D7A6-C1AD-5BA6B5070B88}|QuanLySanBong.DAL\\QuanLySanBong.DAL.csproj|solutionrelative:quanlysanbong.dal\\dataprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F07EBC38-A1DA-6219-99DB-9B0556350E68}|QuanLySanBong.GUI\\QuanLySanBong.GUI.csproj|d:\\dfl\\project\\.net\\quanly\\football_project\\quanlysanbong.gui\\uctrangchu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F07EBC38-A1DA-6219-99DB-9B0556350E68}|QuanLySanBong.GUI\\QuanLySanBong.GUI.csproj|solutionrelative:quanlysanbong.gui\\uctrangchu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F07EBC38-A1DA-6219-99DB-9B0556350E68}|QuanLySanBong.GUI\\QuanLySanBong.GUI.csproj|d:\\dfl\\project\\.net\\quanly\\football_project\\quanlysanbong.gui\\inhoadon.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F07EBC38-A1DA-6219-99DB-9B0556350E68}|QuanLySanBong.GUI\\QuanLySanBong.GUI.csproj|solutionrelative:quanlysanbong.gui\\inhoadon.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F07EBC38-A1DA-6219-99DB-9B0556350E68}|QuanLySanBong.GUI\\QuanLySanBong.GUI.csproj|d:\\dfl\\project\\.net\\quanly\\football_project\\quanlysanbong.gui\\giaodien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F07EBC38-A1DA-6219-99DB-9B0556350E68}|QuanLySanBong.GUI\\QuanLySanBong.GUI.csproj|solutionrelative:quanlysanbong.gui\\giaodien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F07EBC38-A1DA-6219-99DB-9B0556350E68}|QuanLySanBong.GUI\\QuanLySanBong.GUI.csproj|D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\quanlysanbong.gui\\uctrangchu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{F07EBC38-A1DA-6219-99DB-9B0556350E68}|QuanLySanBong.GUI\\QuanLySanBong.GUI.csproj|solutionrelative:quanlysanbong.gui\\uctrangchu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F07EBC38-A1DA-6219-99DB-9B0556350E68}|QuanLySanBong.GUI\\QuanLySanBong.GUI.csproj|D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\quanlysanbong.gui\\ucbaocao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{F07EBC38-A1DA-6219-99DB-9B0556350E68}|QuanLySanBong.GUI\\QuanLySanBong.GUI.csproj|solutionrelative:quanlysanbong.gui\\ucbaocao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A23EE7-D641-D7A6-C1AD-5BA6B5070B88}|QuanLySanBong.DAL\\QuanLySanBong.DAL.csproj|d:\\dfl\\project\\.net\\quanly\\football_project\\quanlysanbong.dal\\chitietdichvudal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A23EE7-D641-D7A6-C1AD-5BA6B5070B88}|QuanLySanBong.DAL\\QuanLySanBong.DAL.csproj|solutionrelative:quanlysanbong.dal\\chitietdichvudal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{42D0D8DE-5B3D-5753-C75D-161CB8C3AF05}|QuanLySanBong.BUS\\QuanLySanBong.BUS.csproj|d:\\dfl\\project\\.net\\quanly\\football_project\\quanlysanbong.bus\\sanbongbus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{42D0D8DE-5B3D-5753-C75D-161CB8C3AF05}|QuanLySanBong.BUS\\QuanLySanBong.BUS.csproj|solutionrelative:quanlysanbong.bus\\sanbongbus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A23EE7-D641-D7A6-C1AD-5BA6B5070B88}|QuanLySanBong.DAL\\QuanLySanBong.DAL.csproj|d:\\dfl\\project\\.net\\quanly\\football_project\\quanlysanbong.dal\\sanbongdal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A23EE7-D641-D7A6-C1AD-5BA6B5070B88}|QuanLySanBong.DAL\\QuanLySanBong.DAL.csproj|solutionrelative:quanlysanbong.dal\\sanbongdal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{42D0D8DE-5B3D-5753-C75D-161CB8C3AF05}|QuanLySanBong.BUS\\QuanLySanBong.BUS.csproj|d:\\dfl\\project\\.net\\quanly\\football_project\\quanlysanbong.bus\\hoadonbus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{42D0D8DE-5B3D-5753-C75D-161CB8C3AF05}|QuanLySanBong.BUS\\QuanLySanBong.BUS.csproj|solutionrelative:quanlysanbong.bus\\hoadonbus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{42D0D8DE-5B3D-5753-C75D-161CB8C3AF05}|QuanLySanBong.BUS\\QuanLySanBong.BUS.csproj|d:\\dfl\\project\\.net\\quanly\\football_project\\quanlysanbong.bus\\datsanbus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{42D0D8DE-5B3D-5753-C75D-161CB8C3AF05}|QuanLySanBong.BUS\\QuanLySanBong.BUS.csproj|solutionrelative:quanlysanbong.bus\\datsanbus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{42D0D8DE-5B3D-5753-C75D-161CB8C3AF05}|QuanLySanBong.BUS\\QuanLySanBong.BUS.csproj|d:\\dfl\\project\\.net\\quanly\\football_project\\quanlysanbong.bus\\baocaobus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{42D0D8DE-5B3D-5753-C75D-161CB8C3AF05}|QuanLySanBong.BUS\\QuanLySanBong.BUS.csproj|solutionrelative:quanlysanbong.bus\\baocaobus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A23EE7-D641-D7A6-C1AD-5BA6B5070B88}|QuanLySanBong.DAL\\QuanLySanBong.DAL.csproj|d:\\dfl\\project\\.net\\quanly\\football_project\\quanlysanbong.dal\\taikhoandal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A23EE7-D641-D7A6-C1AD-5BA6B5070B88}|QuanLySanBong.DAL\\QuanLySanBong.DAL.csproj|solutionrelative:quanlysanbong.dal\\taikhoandal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A23EE7-D641-D7A6-C1AD-5BA6B5070B88}|QuanLySanBong.DAL\\QuanLySanBong.DAL.csproj|d:\\dfl\\project\\.net\\quanly\\football_project\\quanlysanbong.dal\\lichsandal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A23EE7-D641-D7A6-C1AD-5BA6B5070B88}|QuanLySanBong.DAL\\QuanLySanBong.DAL.csproj|solutionrelative:quanlysanbong.dal\\lichsandal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A23EE7-D641-D7A6-C1AD-5BA6B5070B88}|QuanLySanBong.DAL\\QuanLySanBong.DAL.csproj|d:\\dfl\\project\\.net\\quanly\\football_project\\quanlysanbong.dal\\loaisandal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A23EE7-D641-D7A6-C1AD-5BA6B5070B88}|QuanLySanBong.DAL\\QuanLySanBong.DAL.csproj|solutionrelative:quanlysanbong.dal\\loaisandal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F07EBC38-A1DA-6219-99DB-9B0556350E68}|QuanLySanBong.GUI\\QuanLySanBong.GUI.csproj|d:\\dfl\\project\\.net\\quanly\\football_project\\quanlysanbong.gui\\form_main.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F07EBC38-A1DA-6219-99DB-9B0556350E68}|QuanLySanBong.GUI\\QuanLySanBong.GUI.csproj|solutionrelative:quanlysanbong.gui\\form_main.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F07EBC38-A1DA-6219-99DB-9B0556350E68}|QuanLySanBong.GUI\\QuanLySanBong.GUI.csproj|d:\\dfl\\project\\.net\\quanly\\football_project\\quanlysanbong.gui\\form_main.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F07EBC38-A1DA-6219-99DB-9B0556350E68}|QuanLySanBong.GUI\\QuanLySanBong.GUI.csproj|solutionrelative:quanlysanbong.gui\\form_main.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A23EE7-D641-D7A6-C1AD-5BA6B5070B88}|QuanLySanBong.DAL\\QuanLySanBong.DAL.csproj|d:\\dfl\\project\\.net\\quanly\\football_project\\quanlysanbong.dal\\baocaodal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A23EE7-D641-D7A6-C1AD-5BA6B5070B88}|QuanLySanBong.DAL\\QuanLySanBong.DAL.csproj|solutionrelative:quanlysanbong.dal\\baocaodal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24720A31-B35D-858B-D123-D392706B690C}|QuanLySanBong.DTO\\QuanLySanBong.DTO.csproj|d:\\dfl\\project\\.net\\quanly\\football_project\\quanlysanbong.dto\\khachhangdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24720A31-B35D-858B-D123-D392706B690C}|QuanLySanBong.DTO\\QuanLySanBong.DTO.csproj|solutionrelative:quanlysanbong.dto\\khachhangdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24720A31-B35D-858B-D123-D392706B690C}|QuanLySanBong.DTO\\QuanLySanBong.DTO.csproj|d:\\dfl\\project\\.net\\quanly\\football_project\\quanlysanbong.dto\\hoadondto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24720A31-B35D-858B-D123-D392706B690C}|QuanLySanBong.DTO\\QuanLySanBong.DTO.csproj|solutionrelative:quanlysanbong.dto\\hoadondto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24720A31-B35D-858B-D123-D392706B690C}|QuanLySanBong.DTO\\QuanLySanBong.DTO.csproj|d:\\dfl\\project\\.net\\quanly\\football_project\\quanlysanbong.dto\\hangsovaphien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24720A31-B35D-858B-D123-D392706B690C}|QuanLySanBong.DTO\\QuanLySanBong.DTO.csproj|solutionrelative:quanlysanbong.dto\\hangsovaphien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24720A31-B35D-858B-D123-D392706B690C}|QuanLySanBong.DTO\\QuanLySanBong.DTO.csproj|d:\\dfl\\project\\.net\\quanly\\football_project\\quanlysanbong.dto\\dichvudto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24720A31-B35D-858B-D123-D392706B690C}|QuanLySanBong.DTO\\QuanLySanBong.DTO.csproj|solutionrelative:quanlysanbong.dto\\dichvudto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24720A31-B35D-858B-D123-D392706B690C}|QuanLySanBong.DTO\\QuanLySanBong.DTO.csproj|d:\\dfl\\project\\.net\\quanly\\football_project\\quanlysanbong.dto\\chitietdichvudto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24720A31-B35D-858B-D123-D392706B690C}|QuanLySanBong.DTO\\QuanLySanBong.DTO.csproj|solutionrelative:quanlysanbong.dto\\chitietdichvudto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{24720A31-B35D-858B-D123-D392706B690C}|QuanLySanBong.DTO\\QuanLySanBong.DTO.csproj|d:\\dfl\\project\\.net\\quanly\\football_project\\quanlysanbong.dto\\baocaohoadon.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{24720A31-B35D-858B-D123-D392706B690C}|QuanLySanBong.DTO\\QuanLySanBong.DTO.csproj|solutionrelative:quanlysanbong.dto\\baocaohoadon.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F07EBC38-A1DA-6219-99DB-9B0556350E68}|QuanLySanBong.GUI\\QuanLySanBong.GUI.csproj|d:\\dfl\\project\\.net\\quanly\\football_project\\quanlysanbong.gui\\ucdatsan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F07EBC38-A1DA-6219-99DB-9B0556350E68}|QuanLySanBong.GUI\\QuanLySanBong.GUI.csproj|solutionrelative:quanlysanbong.gui\\ucdatsan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F07EBC38-A1DA-6219-99DB-9B0556350E68}|QuanLySanBong.GUI\\QuanLySanBong.GUI.csproj|d:\\dfl\\project\\.net\\quanly\\football_project\\quanlysanbong.gui\\ucdatsan.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F07EBC38-A1DA-6219-99DB-9B0556350E68}|QuanLySanBong.GUI\\QuanLySanBong.GUI.csproj|solutionrelative:quanlysanbong.gui\\ucdatsan.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F07EBC38-A1DA-6219-99DB-9B0556350E68}|QuanLySanBong.GUI\\QuanLySanBong.GUI.csproj|D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\quanlysanbong.gui\\form_main.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{F07EBC38-A1DA-6219-99DB-9B0556350E68}|QuanLySanBong.GUI\\QuanLySanBong.GUI.csproj|solutionrelative:quanlysanbong.gui\\form_main.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F07EBC38-A1DA-6219-99DB-9B0556350E68}|QuanLySanBong.GUI\\QuanLySanBong.GUI.csproj|D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\quanlysanbong.gui\\ucdatsan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{F07EBC38-A1DA-6219-99DB-9B0556350E68}|QuanLySanBong.GUI\\QuanLySanBong.GUI.csproj|solutionrelative:quanlysanbong.gui\\ucdatsan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F07EBC38-A1DA-6219-99DB-9B0556350E68}|QuanLySanBong.GUI\\QuanLySanBong.GUI.csproj|d:\\dfl\\project\\.net\\quanly\\football_project\\quanlysanbong.gui\\ucbaocao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F07EBC38-A1DA-6219-99DB-9B0556350E68}|QuanLySanBong.GUI\\QuanLySanBong.GUI.csproj|solutionrelative:quanlysanbong.gui\\ucbaocao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F07EBC38-A1DA-6219-99DB-9B0556350E68}|QuanLySanBong.GUI\\QuanLySanBong.GUI.csproj|d:\\dfl\\project\\.net\\quanly\\football_project\\quanlysanbong.gui\\ucbaocao.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F07EBC38-A1DA-6219-99DB-9B0556350E68}|QuanLySanBong.GUI\\QuanLySanBong.GUI.csproj|solutionrelative:quanlysanbong.gui\\ucbaocao.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A23EE7-D641-D7A6-C1AD-5BA6B5070B88}|QuanLySanBong.DAL\\QuanLySanBong.DAL.csproj|d:\\dfl\\project\\.net\\quanly\\football_project\\quanlysanbong.dal\\hoadondal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25A23EE7-D641-D7A6-C1AD-5BA6B5070B88}|QuanLySanBong.DAL\\QuanLySanBong.DAL.csproj|solutionrelative:quanlysanbong.dal\\hoadondal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F07EBC38-A1DA-6219-99DB-9B0556350E68}|QuanLySanBong.GUI\\QuanLySanBong.GUI.csproj|D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\quanlysanbong.gui\\formdangky.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{F07EBC38-A1DA-6219-99DB-9B0556350E68}|QuanLySanBong.GUI\\QuanLySanBong.GUI.csproj|solutionrelative:quanlysanbong.gui\\formdangky.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{42D0D8DE-5B3D-5753-C75D-161CB8C3AF05}|QuanLySanBong.BUS\\QuanLySanBong.BUS.csproj|d:\\dfl\\project\\.net\\quanly\\football_project\\quanlysanbong.bus\\quanlysanbong.bus.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{42D0D8DE-5B3D-5753-C75D-161CB8C3AF05}|QuanLySanBong.BUS\\QuanLySanBong.BUS.csproj|solutionrelative:quanlysanbong.bus\\quanlysanbong.bus.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25A23EE7-D641-D7A6-C1AD-5BA6B5070B88}|QuanLySanBong.DAL\\QuanLySanBong.DAL.csproj|d:\\dfl\\project\\.net\\quanly\\football_project\\quanlysanbong.dal\\quanlysanbong.dal.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{25A23EE7-D641-D7A6-C1AD-5BA6B5070B88}|QuanLySanBong.DAL\\QuanLySanBong.DAL.csproj|solutionrelative:quanlysanbong.dal\\quanlysanbong.dal.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{42D0D8DE-5B3D-5753-C75D-161CB8C3AF05}|QuanLySanBong.BUS\\QuanLySanBong.BUS.csproj|d:\\dfl\\project\\.net\\quanly\\football_project\\quanlysanbong.bus\\dichvubus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{42D0D8DE-5B3D-5753-C75D-161CB8C3AF05}|QuanLySanBong.BUS\\QuanLySanBong.BUS.csproj|solutionrelative:quanlysanbong.bus\\dichvubus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Admin\\AppData\\Local\\SourceServer\\8099f3381f06c5e2bdd3f6e31f62d8e7d8322e24161570829a208539b9aea3bc\\QuanLySanBong.DAL\\HoaDonDAL.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F07EBC38-A1DA-6219-99DB-9B0556350E68}|QuanLySanBong.GUI\\QuanLySanBong.GUI.csproj|D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\quanlysanbong.gui\\uchoadon.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{F07EBC38-A1DA-6219-99DB-9B0556350E68}|QuanLySanBong.GUI\\QuanLySanBong.GUI.csproj|solutionrelative:quanlysanbong.gui\\uchoadon.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F07EBC38-A1DA-6219-99DB-9B0556350E68}|QuanLySanBong.GUI\\QuanLySanBong.GUI.csproj|d:\\dfl\\project\\.net\\quanly\\football_project\\quanlysanbong.gui\\uctrangchu.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F07EBC38-A1DA-6219-99DB-9B0556350E68}|QuanLySanBong.GUI\\QuanLySanBong.GUI.csproj|solutionrelative:quanlysanbong.gui\\uctrangchu.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F07EBC38-A1DA-6219-99DB-9B0556350E68}|QuanLySanBong.GUI\\QuanLySanBong.GUI.csproj|d:\\dfl\\project\\.net\\quanly\\football_project\\quanlysanbong.gui\\uchoadon.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F07EBC38-A1DA-6219-99DB-9B0556350E68}|QuanLySanBong.GUI\\QuanLySanBong.GUI.csproj|solutionrelative:quanlysanbong.gui\\uchoadon.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Admin\\AppData\\Local\\SourceServer\\643489f4c93d32ce377cd133fe129db223f675f24b058df5da3bbb30ad81d852\\QuanLySanBong.BUS\\HoaDonBUS.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\quanlysanbong.gui\\test.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:quanlysanbong.gui\\test.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 660,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "DataProvider.cs",
+              "DocumentMoniker": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.DAL\\DataProvider.cs",
+              "RelativeDocumentMoniker": "QuanLySanBong.DAL\\DataProvider.cs",
+              "ToolTip": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.DAL\\DataProvider.cs",
+              "RelativeToolTip": "QuanLySanBong.DAL\\DataProvider.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAADwvyQAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T09:20:19.334Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ucTrangChu.cs",
+              "DocumentMoniker": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.GUI\\ucTrangChu.cs",
+              "RelativeDocumentMoniker": "QuanLySanBong.GUI\\ucTrangChu.cs",
+              "ToolTip": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.GUI\\ucTrangChu.cs",
+              "RelativeToolTip": "QuanLySanBong.GUI\\ucTrangChu.cs",
+              "ViewState": "AgIAAJAAAAAAAAAAAAAmwDEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-20T08:10:26.879Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            }
+          ]
+        },
+        {
+          "DockedWidth": 472,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "ucBaoCao.cs",
+              "DocumentMoniker": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.GUI\\ucBaoCao.cs",
+              "RelativeDocumentMoniker": "QuanLySanBong.GUI\\ucBaoCao.cs",
+              "ToolTip": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.GUI\\ucBaoCao.cs",
+              "RelativeToolTip": "QuanLySanBong.GUI\\ucBaoCao.cs",
+              "ViewState": "AgIAAOUAAAAAAAAAAAAuwA4AAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-20T09:38:03.022Z",
+              "IsPinned": true,
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "InHoaDon.cs",
+              "DocumentMoniker": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.GUI\\InHoaDon.cs",
+              "RelativeDocumentMoniker": "QuanLySanBong.GUI\\InHoaDon.cs",
+              "ToolTip": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.GUI\\InHoaDon.cs",
+              "RelativeToolTip": "QuanLySanBong.GUI\\InHoaDon.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T10:07:44.142Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "GiaoDien.cs",
+              "DocumentMoniker": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.GUI\\GiaoDien.cs",
+              "RelativeDocumentMoniker": "QuanLySanBong.GUI\\GiaoDien.cs",
+              "ToolTip": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.GUI\\GiaoDien.cs",
+              "RelativeToolTip": "QuanLySanBong.GUI\\GiaoDien.cs",
+              "ViewState": "AgIAAOMAAAAAAAAAAAAswIYAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T10:07:35.806Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ucTrangChu.cs [Design]",
+              "DocumentMoniker": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.GUI\\ucTrangChu.cs",
+              "RelativeDocumentMoniker": "QuanLySanBong.GUI\\ucTrangChu.cs",
+              "ToolTip": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.GUI\\ucTrangChu.cs [Design]",
+              "RelativeToolTip": "QuanLySanBong.GUI\\ucTrangChu.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-20T08:07:27.209Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ucBaoCao.cs [Design]",
+              "DocumentMoniker": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.GUI\\ucBaoCao.cs",
+              "RelativeDocumentMoniker": "QuanLySanBong.GUI\\ucBaoCao.cs",
+              "ToolTip": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.GUI\\ucBaoCao.cs [Design]",
+              "RelativeToolTip": "QuanLySanBong.GUI\\ucBaoCao.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T10:06:12.535Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ChiTietDichVuDAL.cs",
+              "DocumentMoniker": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.DAL\\ChiTietDichVuDAL.cs",
+              "RelativeDocumentMoniker": "QuanLySanBong.DAL\\ChiTietDichVuDAL.cs",
+              "ToolTip": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.DAL\\ChiTietDichVuDAL.cs",
+              "RelativeToolTip": "QuanLySanBong.DAL\\ChiTietDichVuDAL.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T10:07:06.868Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "SanBongBUS.cs",
+              "DocumentMoniker": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.BUS\\SanBongBUS.cs",
+              "RelativeDocumentMoniker": "QuanLySanBong.BUS\\SanBongBUS.cs",
+              "ToolTip": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.BUS\\SanBongBUS.cs",
+              "RelativeToolTip": "QuanLySanBong.BUS\\SanBongBUS.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAAkwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T09:47:19.015Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "SanBongDAL.cs",
+              "DocumentMoniker": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.DAL\\SanBongDAL.cs",
+              "RelativeDocumentMoniker": "QuanLySanBong.DAL\\SanBongDAL.cs",
+              "ToolTip": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.DAL\\SanBongDAL.cs",
+              "RelativeToolTip": "QuanLySanBong.DAL\\SanBongDAL.cs",
+              "ViewState": "AgIAAHIAAAAAAAAAAAAgwI4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T09:14:28.547Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "HoaDonBUS.cs",
+              "DocumentMoniker": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.BUS\\HoaDonBUS.cs",
+              "RelativeDocumentMoniker": "QuanLySanBong.BUS\\HoaDonBUS.cs",
+              "ToolTip": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.BUS\\HoaDonBUS.cs",
+              "RelativeToolTip": "QuanLySanBong.BUS\\HoaDonBUS.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-20T07:21:16.378Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "DatSanBUS.cs",
+              "DocumentMoniker": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.BUS\\DatSanBUS.cs",
+              "RelativeDocumentMoniker": "QuanLySanBong.BUS\\DatSanBUS.cs",
+              "ToolTip": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.BUS\\DatSanBUS.cs",
+              "RelativeToolTip": "QuanLySanBong.BUS\\DatSanBUS.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADgAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T09:15:38.66Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "TaiKhoanDAL.cs",
+              "DocumentMoniker": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.DAL\\TaiKhoanDAL.cs",
+              "RelativeDocumentMoniker": "QuanLySanBong.DAL\\TaiKhoanDAL.cs",
+              "ToolTip": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.DAL\\TaiKhoanDAL.cs",
+              "RelativeToolTip": "QuanLySanBong.DAL\\TaiKhoanDAL.cs",
+              "ViewState": "AgIAABkAAAAAAAAAAAAQwCcAAAA9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T09:14:52.089Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "BaoCaoBUS.cs",
+              "DocumentMoniker": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.BUS\\BaoCaoBUS.cs",
+              "RelativeDocumentMoniker": "QuanLySanBong.BUS\\BaoCaoBUS.cs",
+              "ToolTip": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.BUS\\BaoCaoBUS.cs",
+              "RelativeToolTip": "QuanLySanBong.BUS\\BaoCaoBUS.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-20T09:36:00.533Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "LichSanDAL.cs",
+              "DocumentMoniker": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.DAL\\LichSanDAL.cs",
+              "RelativeDocumentMoniker": "QuanLySanBong.DAL\\LichSanDAL.cs",
+              "ToolTip": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.DAL\\LichSanDAL.cs",
+              "RelativeToolTip": "QuanLySanBong.DAL\\LichSanDAL.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T09:14:13.103Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "LoaiSanDAL.cs",
+              "DocumentMoniker": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.DAL\\LoaiSanDAL.cs",
+              "RelativeDocumentMoniker": "QuanLySanBong.DAL\\LoaiSanDAL.cs",
+              "ToolTip": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.DAL\\LoaiSanDAL.cs",
+              "RelativeToolTip": "QuanLySanBong.DAL\\LoaiSanDAL.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T09:14:10.357Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "BaoCaoDAL.cs",
+              "DocumentMoniker": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.DAL\\BaoCaoDAL.cs",
+              "RelativeDocumentMoniker": "QuanLySanBong.DAL\\BaoCaoDAL.cs",
+              "ToolTip": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.DAL\\BaoCaoDAL.cs",
+              "RelativeToolTip": "QuanLySanBong.DAL\\BaoCaoDAL.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACEAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-20T09:35:43.466Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Form_Main.cs",
+              "DocumentMoniker": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.GUI\\Form_Main.cs",
+              "RelativeDocumentMoniker": "QuanLySanBong.GUI\\Form_Main.cs",
+              "ToolTip": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.GUI\\Form_Main.cs",
+              "RelativeToolTip": "QuanLySanBong.GUI\\Form_Main.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwAgAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-20T07:21:44.835Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Form_Main.Designer.cs",
+              "DocumentMoniker": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.GUI\\Form_Main.Designer.cs",
+              "RelativeDocumentMoniker": "QuanLySanBong.GUI\\Form_Main.Designer.cs",
+              "ToolTip": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.GUI\\Form_Main.Designer.cs",
+              "RelativeToolTip": "QuanLySanBong.GUI\\Form_Main.Designer.cs",
+              "ViewState": "AgIAAIMAAAAAAAAAAAAgwJkAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-20T07:43:00.108Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "KhachHangDTO.cs",
+              "DocumentMoniker": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.DTO\\KhachHangDTO.cs",
+              "RelativeDocumentMoniker": "QuanLySanBong.DTO\\KhachHangDTO.cs",
+              "ToolTip": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.DTO\\KhachHangDTO.cs",
+              "RelativeToolTip": "QuanLySanBong.DTO\\KhachHangDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T09:01:38.861Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "HoaDonDTO.cs",
+              "DocumentMoniker": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.DTO\\HoaDonDTO.cs",
+              "RelativeDocumentMoniker": "QuanLySanBong.DTO\\HoaDonDTO.cs",
+              "ToolTip": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.DTO\\HoaDonDTO.cs",
+              "RelativeToolTip": "QuanLySanBong.DTO\\HoaDonDTO.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAwwAsAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-20T07:20:35.847Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "HangSoVaPhien.cs",
+              "DocumentMoniker": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.DTO\\HangSoVaPhien.cs",
+              "RelativeDocumentMoniker": "QuanLySanBong.DTO\\HangSoVaPhien.cs",
+              "ToolTip": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.DTO\\HangSoVaPhien.cs",
+              "RelativeToolTip": "QuanLySanBong.DTO\\HangSoVaPhien.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAAowA0AAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T09:01:31.518Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "DichVuDTO.cs",
+              "DocumentMoniker": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.DTO\\DichVuDTO.cs",
+              "RelativeDocumentMoniker": "QuanLySanBong.DTO\\DichVuDTO.cs",
+              "ToolTip": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.DTO\\DichVuDTO.cs",
+              "RelativeToolTip": "QuanLySanBong.DTO\\DichVuDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T09:01:30.036Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "ChiTietDichVuDTO.cs",
+              "DocumentMoniker": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.DTO\\ChiTietDichVuDTO.cs",
+              "RelativeDocumentMoniker": "QuanLySanBong.DTO\\ChiTietDichVuDTO.cs",
+              "ToolTip": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.DTO\\ChiTietDichVuDTO.cs",
+              "RelativeToolTip": "QuanLySanBong.DTO\\ChiTietDichVuDTO.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAkwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T09:01:27.543Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "BaoCaoHoaDon.cs",
+              "DocumentMoniker": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.DTO\\BaoCaoHoaDon.cs",
+              "RelativeDocumentMoniker": "QuanLySanBong.DTO\\BaoCaoHoaDon.cs",
+              "ToolTip": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.DTO\\BaoCaoHoaDon.cs",
+              "RelativeToolTip": "QuanLySanBong.DTO\\BaoCaoHoaDon.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAA5wBYAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-20T09:35:13.611Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "ucDatSan.cs",
+              "DocumentMoniker": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.GUI\\ucDatSan.cs",
+              "RelativeDocumentMoniker": "QuanLySanBong.GUI\\ucDatSan.cs",
+              "ToolTip": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.GUI\\ucDatSan.cs",
+              "RelativeToolTip": "QuanLySanBong.GUI\\ucDatSan.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAQwBIAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T10:07:52.526Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "ucDatSan.Designer.cs",
+              "DocumentMoniker": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.GUI\\ucDatSan.Designer.cs",
+              "RelativeDocumentMoniker": "QuanLySanBong.GUI\\ucDatSan.Designer.cs",
+              "ToolTip": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.GUI\\ucDatSan.Designer.cs",
+              "RelativeToolTip": "QuanLySanBong.GUI\\ucDatSan.Designer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T10:07:51.721Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "Form_Main.cs [Design]",
+              "DocumentMoniker": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.GUI\\Form_Main.cs",
+              "RelativeDocumentMoniker": "QuanLySanBong.GUI\\Form_Main.cs",
+              "ToolTip": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.GUI\\Form_Main.cs [Design]",
+              "RelativeToolTip": "QuanLySanBong.GUI\\Form_Main.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-20T07:48:24.75Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "ucDatSan.cs [Design]",
+              "DocumentMoniker": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.GUI\\ucDatSan.cs",
+              "RelativeDocumentMoniker": "QuanLySanBong.GUI\\ucDatSan.cs",
+              "ToolTip": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.GUI\\ucDatSan.cs [Design]",
+              "RelativeToolTip": "QuanLySanBong.GUI\\ucDatSan.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T10:07:48.078Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "HoaDonDAL.cs",
+              "DocumentMoniker": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.DAL\\HoaDonDAL.cs",
+              "RelativeDocumentMoniker": "QuanLySanBong.DAL\\HoaDonDAL.cs",
+              "ToolTip": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.DAL\\HoaDonDAL.cs",
+              "RelativeToolTip": "QuanLySanBong.DAL\\HoaDonDAL.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEgAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-20T07:21:03.773Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "ucBaoCao.Designer.cs",
+              "DocumentMoniker": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.GUI\\ucBaoCao.Designer.cs",
+              "RelativeDocumentMoniker": "QuanLySanBong.GUI\\ucBaoCao.Designer.cs",
+              "ToolTip": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.GUI\\ucBaoCao.Designer.cs",
+              "RelativeToolTip": "QuanLySanBong.GUI\\ucBaoCao.Designer.cs",
+              "ViewState": "AgIAAMAAAAAAAAAAAAAMwJEAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-20T09:36:53.999Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "QuanLySanBong.BUS",
+              "DocumentMoniker": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.BUS\\QuanLySanBong.BUS.csproj",
+              "RelativeDocumentMoniker": "QuanLySanBong.BUS\\QuanLySanBong.BUS.csproj",
+              "ToolTip": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.BUS\\QuanLySanBong.BUS.csproj",
+              "RelativeToolTip": "QuanLySanBong.BUS\\QuanLySanBong.BUS.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-11-20T16:11:43.736Z",
+              "OwnerCaption": "QuanLySanBong.BUS"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "FormDangKy.cs [Design]",
+              "DocumentMoniker": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.GUI\\FormDangKy.cs",
+              "RelativeDocumentMoniker": "QuanLySanBong.GUI\\FormDangKy.cs",
+              "ToolTip": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.GUI\\FormDangKy.cs [Design]",
+              "RelativeToolTip": "QuanLySanBong.GUI\\FormDangKy.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-26T10:06:00.546Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "QuanLySanBong.DAL",
+              "DocumentMoniker": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.DAL\\QuanLySanBong.DAL.csproj",
+              "RelativeDocumentMoniker": "QuanLySanBong.DAL\\QuanLySanBong.DAL.csproj",
+              "ToolTip": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.DAL\\QuanLySanBong.DAL.csproj",
+              "RelativeToolTip": "QuanLySanBong.DAL\\QuanLySanBong.DAL.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-11-20T07:28:42.311Z",
+              "OwnerCaption": "QuanLySanBong.DAL"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "Test.cs [Design]",
+              "DocumentMoniker": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.GUI\\Test.cs",
+              "RelativeDocumentMoniker": "QuanLySanBong.GUI\\Test.cs",
+              "ToolTip": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.GUI\\Test.cs [Design]",
+              "RelativeToolTip": "QuanLySanBong.GUI\\Test.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-20T09:37:11.625Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "DichVuBUS.cs",
+              "DocumentMoniker": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.BUS\\DichVuBUS.cs",
+              "RelativeDocumentMoniker": "QuanLySanBong.BUS\\DichVuBUS.cs",
+              "ToolTip": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.BUS\\DichVuBUS.cs",
+              "RelativeToolTip": "QuanLySanBong.BUS\\DichVuBUS.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAkwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-20T07:21:15.907Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "ucTrangChu.Designer.cs",
+              "DocumentMoniker": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.GUI\\ucTrangChu.Designer.cs",
+              "RelativeDocumentMoniker": "QuanLySanBong.GUI\\ucTrangChu.Designer.cs",
+              "ToolTip": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.GUI\\ucTrangChu.Designer.cs",
+              "RelativeToolTip": "QuanLySanBong.GUI\\ucTrangChu.Designer.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAAAgwBYAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-20T08:10:46.389Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "ucHoaDon.cs [Design]",
+              "DocumentMoniker": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.GUI\\ucHoaDon.cs",
+              "RelativeDocumentMoniker": "QuanLySanBong.GUI\\ucHoaDon.cs",
+              "ToolTip": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.GUI\\ucHoaDon.cs [Design]",
+              "RelativeToolTip": "QuanLySanBong.GUI\\ucHoaDon.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-20T06:55:52.715Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "ucHoaDon.Designer.cs",
+              "DocumentMoniker": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.GUI\\ucHoaDon.Designer.cs",
+              "RelativeDocumentMoniker": "QuanLySanBong.GUI\\ucHoaDon.Designer.cs",
+              "ToolTip": "D:\\DFL\\Project\\.NET\\QuanLy\\Football_project\\QuanLySanBong.GUI\\ucHoaDon.Designer.cs",
+              "RelativeToolTip": "QuanLySanBong.GUI\\ucHoaDon.Designer.cs",
+              "ViewState": "AgIAACYAAAAAAAAAAAAgwDEAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-20T07:30:32.202Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "HoaDonBUS.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\AppData\\Local\\SourceServer\\643489f4c93d32ce377cd133fe129db223f675f24b058df5da3bbb30ad81d852\\QuanLySanBong.BUS\\HoaDonBUS.cs",
+              "ToolTip": "C:\\Users\\Admin\\AppData\\Local\\SourceServer\\643489f4c93d32ce377cd133fe129db223f675f24b058df5da3bbb30ad81d852\\QuanLySanBong.BUS\\HoaDonBUS.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAA4AAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-20T07:24:34.391Z",
+              "OwnerCaption": "HoaDonBUS.cs"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "HoaDonDAL.cs",
+              "DocumentMoniker": "C:\\Users\\Admin\\AppData\\Local\\SourceServer\\8099f3381f06c5e2bdd3f6e31f62d8e7d8322e24161570829a208539b9aea3bc\\QuanLySanBong.DAL\\HoaDonDAL.cs",
+              "ToolTip": "C:\\Users\\Admin\\AppData\\Local\\SourceServer\\8099f3381f06c5e2bdd3f6e31f62d8e7d8322e24161570829a208539b9aea3bc\\QuanLySanBong.DAL\\HoaDonDAL.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAAAAACwAAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-20T07:22:11.527Z",
+              "OwnerCaption": "HoaDonDAL.cs"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

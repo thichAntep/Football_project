@@ -7,52 +7,32 @@ namespace QuanLySanBong.BUS
     public class DichVuBUS
     {
         private readonly DichVuDAL dal = new DichVuDAL();
+        private readonly HoaDonDAL hoaDonDal = new HoaDonDAL();
 
-        public List<SanDangDaDTO> LayDanhSachSan() => dal.LayDSSanDangDa();
-
+        public List<SanDangDaDTO> LayDanhSachSan() => dal.LayDSSan();
         public List<string> LayDanhSachDVT() => dal.LayDSDonViTinh();
-
         public List<DichVuDTO> LayDanhSachDichVu() => dal.LayTatCaDichVu();
 
-        public List<ChiTietDichVuDTO> LayChiTiet(int maSan, out int maHD)
+        /// <summary>Chi tiết hóa đơn đang mở của sân. Chỉ đọc, KHÔNG tạo hóa đơn mới.</summary>
+        public List<ChiTietDichVuDTO> LayChiTiet(int maSan, out int? maHD)
         {
-            maHD = dal.LayHoacTaoHoaDon(maSan);
-            return dal.LayChiTietDichVu(maHD);
+            maHD = hoaDonDal.LayHoaDonDangMo(maSan);
+            return maHD.HasValue ? dal.LayChiTietDichVu(maHD.Value) : new List<ChiTietDichVuDTO>();
         }
 
+        /// <summary>Gọi thêm 1 món. Hóa đơn của sân được mở tự động ở món đầu tiên.</summary>
         public bool ThemDichVu(int maSan, DichVuDTO dv, out string thongBao)
         {
             thongBao = "";
-            if (dv.SoLuongTon <= 0)
+            if (dv.SoLuongTon <= 0 || dal.ThemMon(maSan, dv.MaDV, PhienDangNhap.MaTK) < 0)
             {
                 thongBao = $"Dịch vụ '{dv.TenDV}' đã hết hàng trong kho!";
                 return false;
             }
-
-            int maHD = dal.LayHoacTaoHoaDon(maSan);
-            dal.ThemChiTietDichVu(maHD, dv.MaDV, dv.DonGia);
             return true;
         }
 
-        public void XoaDichVu(int maSan, int maDV, int soLuongHienTai, decimal donGia, bool giamMot)
-        {
-            int maHD = dal.LayHoacTaoHoaDon(maSan);
-            dal.XoaChiTietDichVu(maHD, maDV, soLuongHienTai, donGia, giamMot);
-        }
-
-        public bool ThanhToan(int maSan, out decimal tongTien, out string thongBao)
-        {
-            thongBao = "";
-            tongTien = 0;
-            int maHD = dal.LayHoacTaoHoaDon(maSan);
-
-            bool ketQua = dal.ThanhToan(maSan, maHD, out tongTien);
-            if (!ketQua)
-            {
-                thongBao = "Không tìm thấy hóa đơn cần thanh toán!";
-                return false;
-            }
-            return true;
-        }
+        /// <summary>Giảm 1 hoặc xóa hẳn món khỏi hóa đơn, hoàn lại kho.</summary>
+        public bool XoaDichVu(int maHD, int maDV, bool xoaHet) => dal.GiamMon(maHD, maDV, xoaHet);
     }
 }

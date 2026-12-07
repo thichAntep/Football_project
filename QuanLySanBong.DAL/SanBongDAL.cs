@@ -1,304 +1,142 @@
-﻿//using System.Data;
-//using Microsoft.Data.SqlClient;
-//using QuanLySanBong.DTO;
-
-//namespace QuanLySanBong.DAL
-//{
-//    public class SanBongDAL
-//    {
-//        private static SanBongDAL instance;
-
-//        public static SanBongDAL Instance
-//        {
-//            get
-//            {
-//                if (instance == null)
-//                {
-//                    instance = new SanBongDAL();
-//                }
-
-//                return instance;
-//            }
-//        }
-
-//        private SanBongDAL()
-//        {
-//        }
-
-//        public DataTable GetAll()
-//        {
-//            string query = @"
-//                SELECT
-//                    s.ID,
-//                    s.TenSan,
-//                    s.LoaiSanID,
-//                    l.TenLoaiSan,
-//                    s.GiaThue,
-//                    s.TrangThai
-//                FROM SanBong s
-//                INNER JOIN LoaiSan l
-//                    ON s.LoaiSanID = l.ID
-//                ORDER BY s.ID";
-
-//            return DataProvider.Instance.ExecuteQuery(query);
-//        }
-
-//        public int Insert(SanBongDTO sanBong)
-//        {
-//            string query = @"
-//                INSERT INTO SanBong
-//                    (TenSan, LoaiSanID, GiaThue, TrangThai)
-//                VALUES
-//                    (@TenSan, @LoaiSanID, @GiaThue, @TrangThai)";
-
-//            SqlParameter[] parameters =
-//            {
-//                new SqlParameter("@TenSan", sanBong.TenSan),
-//                new SqlParameter("@LoaiSanID", sanBong.LoaiSanID),
-//                new SqlParameter("@GiaThue", sanBong.GiaThue),
-//                new SqlParameter("@TrangThai", sanBong.TrangThai)
-//            };
-
-//            return DataProvider.Instance.ExecuteNonQuery(
-//                query,
-//                parameters);
-//        }
-
-//        public int Delete(int id)
-//        {
-//            string query = @"
-//                DELETE FROM SanBong
-//                WHERE ID = @ID";
-
-//            SqlParameter[] parameters =
-//            {
-//                new SqlParameter("@ID", id)
-//            };
-
-//            return DataProvider.Instance.ExecuteNonQuery(
-//                query,
-//                parameters);
-//        }
-//    }
-//}
-
-using System;
+﻿using System;
+using System.Collections.Generic;
 using System.Data;
 using Microsoft.Data.SqlClient;
+using QuanLySanBong.DTO;
 
 namespace QuanLySanBong.DAL
 {
     public class SanBongDAL
     {
-        public static SanBongDAL instance;
+        private static readonly SanBongDAL instance = new SanBongDAL();
+        public static SanBongDAL Instance => instance;
 
-        public static SanBongDAL Instance
-        {
-            get
-            {
-                if (instance == null)
-                    instance = new SanBongDAL();
+        private SanBongDAL() { }
 
-                return instance;
-            }
-        }
-
-        public SanBongDAL()
-        {
-        }
-
-        // 1. Lấy danh sách sân và loại sân
+        // 1. Danh sách sân + loại sân
         public DataTable GetAll()
         {
-            string query = @"
-                SELECT
-                    s.MaSan,
-                    s.TenSan,
-                    s.MaLoai,
-                    l.TenLoai,
-                    s.TrangThai
+            return DataProvider.Instance.ExecuteQuery(@"
+                SELECT s.MaSan, s.TenSan, s.MaLoai, l.TenLoai, s.TrangThai
                 FROM SanBong s
-                INNER JOIN LoaiSan l
-                    ON s.MaLoai = l.MaLoai
-                ORDER BY s.MaSan";
-
-            return DataProvider.Instance.ExecuteQuery(query);
+                INNER JOIN LoaiSan l ON s.MaLoai = l.MaLoai
+                ORDER BY s.MaSan");
         }
 
-        // 2. Lấy danh sách sân kèm các khung giờ và giá tiền
+        // 2. Danh sách sân kèm các khung giờ và giá tiền (hiển thị trong FormThemSan)
         public DataTable GetAllWithKhungGio()
         {
-            string query = @"
-                SELECT
-                    s.MaSan,
-                    s.TenSan,
-                    s.MaLoai,
-                    l.TenLoai,
-                    s.TrangThai,
-                    kg.MaKhungGio,
-                    CONVERT(VARCHAR(5), kg.GioBatDau, 108)
-                    + ' - ' +
-                    CONVERT(VARCHAR(5), kg.GioKetThuc, 108)
-                    AS KhungGio,
-                    sbk.GiaTien
+            return DataProvider.Instance.ExecuteQuery(@"
+                SELECT s.MaSan, s.TenSan AS [Tên sân], s.MaLoai, l.TenLoai AS [Loại sân],
+                       s.TrangThai AS [Trạng thái], kg.MaKhungGio,
+                       CONVERT(VARCHAR(5), kg.GioBatDau, 108) + ' - ' + CONVERT(VARCHAR(5), kg.GioKetThuc, 108) AS [Khung giờ],
+                       sbk.GiaTien AS [Giá tiền]
                 FROM SanBong s
-
-                INNER JOIN LoaiSan l
-                    ON s.MaLoai = l.MaLoai
-
-                LEFT JOIN SanBong_KhungGio sbk
-                    ON s.MaSan = sbk.MaSan
-
-                LEFT JOIN KhungGio kg
-                    ON sbk.MaKhungGio = kg.MaKhungGio
-
-                ORDER BY s.MaSan, kg.GioBatDau";
-
-            return DataProvider.Instance.ExecuteQuery(query);
+                INNER JOIN LoaiSan l ON s.MaLoai = l.MaLoai
+                LEFT JOIN SanBong_KhungGio sbk ON s.MaSan = sbk.MaSan
+                LEFT JOIN KhungGio kg ON sbk.MaKhungGio = kg.MaKhungGio
+                ORDER BY s.MaSan, kg.GioBatDau");
         }
 
-        // 3. Kiểm tra tên sân đã tồn tại chưa
-        public bool ExistsName(string tenSan)
+        /// <summary>
+        /// Thêm sân và các khung giờ của sân trong 1 transaction.
+        /// Trả về MaSan mới; -1 nếu tên sân đã tồn tại.
+        /// </summary>
+        public int ThemSanKemKhungGio(string tenSan, int maLoai, List<int> dsMaKhungGio, decimal giaTien)
         {
-            string query = @"
-                SELECT COUNT(*)
-                FROM SanBong
-                WHERE TenSan = @TenSan";
+            const string query = @"
+                SET XACT_ABORT ON;
+                BEGIN TRANSACTION;
 
-            SqlParameter[] parameters =
+                IF EXISTS (SELECT 1 FROM SanBong WITH (UPDLOCK, HOLDLOCK) WHERE TenSan = @TenSan)
+                BEGIN
+                    COMMIT TRANSACTION;   -- chưa ghi gì nên COMMIT = không đổi dữ liệu
+                    SELECT -1;
+                    RETURN;
+                END
+
+                INSERT INTO SanBong (TenSan, MaLoai, TrangThai) VALUES (@TenSan, @MaLoai, @TrangThai);
+                DECLARE @MaSan int = CAST(SCOPE_IDENTITY() AS int);
+
+                INSERT INTO SanBong_KhungGio (MaSan, MaKhungGio, GiaTien)
+                SELECT @MaSan, k.MaKhungGio, @GiaTien
+                FROM KhungGio k
+                WHERE k.MaKhungGio IN (SELECT TRY_CAST(value AS int) FROM STRING_SPLIT(@DsKhungGio, ','));
+
+                COMMIT TRANSACTION;
+                SELECT @MaSan;";
+
+            object? kq = DataProvider.Instance.ExecuteScalar(query, new[]
             {
-                new SqlParameter("@TenSan", tenSan)
-            };
-
-            DataTable data = DataProvider.Instance.ExecuteQuery(
-                query, parameters);
-
-            return Convert.ToInt32(data.Rows[0][0]) > 0;
+                new SqlParameter("@TenSan", SqlDbType.NVarChar, 50) { Value = tenSan },
+                new SqlParameter("@MaLoai", SqlDbType.Int) { Value = maLoai },
+                new SqlParameter("@TrangThai", SqlDbType.NVarChar, 30) { Value = HangSo.SAN_TRONG },
+                new SqlParameter("@DsKhungGio", SqlDbType.VarChar, 1000) { Value = string.Join(",", dsMaKhungGio) },
+                new SqlParameter("@GiaTien", SqlDbType.Decimal) { Precision = 18, Scale = 0, Value = giaTien }
+            });
+            return Convert.ToInt32(kq);
         }
 
-        // 4. Thêm sân và trả về MaSan vừa tạo
-        public int Insert(string tenSan, int maLoai, string trangThai)
+        /// <summary>
+        /// Xóa 1 dòng SanBong_KhungGio (theo MaID). Nếu đó là khung giờ cuối cùng và sân chưa có
+        /// lịch sử đặt / hóa đơn thì xóa luôn sân.
+        /// Kết quả: 0 = đã xóa khung giờ, 1 = xóa luôn sân, 2 = sân hết khung giờ nhưng được giữ lại
+        /// vì có lịch sử, -1 = không tìm thấy, -2 = khung giờ còn phiếu đặt sắp tới.
+        /// </summary>
+        public int XoaKhungGio(int maID)
         {
-            string query = @"
-                INSERT INTO SanBong
-                    (TenSan, MaLoai, TrangThai)
-                OUTPUT INSERTED.MaSan
-                VALUES
-                    (@TenSan, @MaLoai, @TrangThai)";
+            const string query = @"
+                SET XACT_ABORT ON;
+                BEGIN TRANSACTION;
 
-            SqlParameter[] parameters =
+                DECLARE @MaSan int, @GioBatDau time;
+                SELECT @MaSan = sbk.MaSan, @GioBatDau = kg.GioBatDau
+                FROM SanBong_KhungGio sbk WITH (UPDLOCK)
+                JOIN KhungGio kg ON kg.MaKhungGio = sbk.MaKhungGio
+                WHERE sbk.MaID = @MaID;
+
+                IF @MaSan IS NULL
+                BEGIN
+                    COMMIT TRANSACTION;   -- chưa ghi gì nên COMMIT = không đổi dữ liệu
+                    SELECT -1;
+                    RETURN;
+                END
+
+                IF EXISTS (SELECT 1 FROM PHIEUDATSAN
+                           WHERE MaSan = @MaSan AND GioBatDau = @GioBatDau
+                             AND NgayDat >= CAST(@Now AS date) AND TrangThai = @DaDat)
+                BEGIN
+                    COMMIT TRANSACTION;   -- chưa ghi gì nên COMMIT = không đổi dữ liệu
+                    SELECT -2;
+                    RETURN;
+                END
+
+                DELETE FROM SanBong_KhungGio WHERE MaID = @MaID;
+
+                DECLARE @KetQua int = 0;
+                IF NOT EXISTS (SELECT 1 FROM SanBong_KhungGio WHERE MaSan = @MaSan)
+                BEGIN
+                    IF NOT EXISTS (SELECT 1 FROM PHIEUDATSAN WHERE MaSan = @MaSan)
+                       AND NOT EXISTS (SELECT 1 FROM HoaDon WHERE MaSan = @MaSan)
+                       AND NOT EXISTS (SELECT 1 FROM DatSan WHERE SanBongID = @MaSan)
+                    BEGIN
+                        DELETE FROM SanBong WHERE MaSan = @MaSan;
+                        SET @KetQua = 1;
+                    END
+                    ELSE
+                        SET @KetQua = 2;
+                END
+
+                COMMIT TRANSACTION;
+                SELECT @KetQua;";
+
+            object? kq = DataProvider.Instance.ExecuteScalar(query, new[]
             {
-                new SqlParameter("@TenSan", tenSan),
-                new SqlParameter("@MaLoai", maLoai),
-                new SqlParameter("@TrangThai", trangThai)
-            };
-
-            DataTable data = DataProvider.Instance.ExecuteQuery(
-                query, parameters);
-
-            if (data.Rows.Count == 0)
-                throw new Exception("Không lấy được mã sân vừa tạo.");
-
-            return Convert.ToInt32(data.Rows[0]["MaSan"]);
+                new SqlParameter("@MaID", SqlDbType.Int) { Value = maID },
+                new SqlParameter("@Now", SqlDbType.DateTime) { Value = DateTime.Now },
+                new SqlParameter("@DaDat", SqlDbType.NVarChar, 20) { Value = HangSo.PHIEU_DA_DAT }
+            });
+            return Convert.ToInt32(kq);
         }
-
-        // 5. Lấy giá mặc định theo loại sân
-        public decimal GetDefaultPrice(int maLoai)
-        {
-            string query = @"
-                SELECT DonGiaGio
-                FROM LoaiSan
-                WHERE MaLoai = @MaLoai";
-
-            SqlParameter[] parameters =
-            {
-                new SqlParameter("@MaLoai", maLoai)
-            };
-
-            DataTable data = DataProvider.Instance.ExecuteQuery(
-                query, parameters);
-
-            if (data.Rows.Count == 0)
-                throw new Exception("Không tìm thấy loại sân.");
-
-            return Convert.ToDecimal(data.Rows[0]["DonGiaGio"]);
-        }
-
-        // 6. Tìm sân theo tên
-        public DataTable GetByName(string tenSan)
-        {
-            string query = @"
-                SELECT
-                    s.MaSan,
-                    s.TenSan,
-                    s.MaLoai,
-                    l.TenLoai,
-                    s.TrangThai
-                FROM SanBong s
-                INNER JOIN LoaiSan l
-                    ON s.MaLoai = l.MaLoai
-                WHERE s.TenSan = @TenSan";
-
-            SqlParameter[] parameters =
-            {
-                new SqlParameter("@TenSan", tenSan)
-            };
-
-            return DataProvider.Instance.ExecuteQuery(
-                query, parameters);
-        }
-
-        // 7. Chỉ xóa sân khi không còn khung giờ liên kết
-        public int DeleteIfNoKhungGio(int maSan)
-        {
-            string query = @"
-                DELETE FROM SanBong
-                WHERE MaSan = @MaSan
-                AND NOT EXISTS
-                (
-                    SELECT 1
-                    FROM SanBong_KhungGio
-                    WHERE MaSan = @MaSan
-                )";
-
-            SqlParameter[] parameters =
-            {
-                new SqlParameter("@MaSan", maSan)
-            };
-
-            return DataProvider.Instance.ExecuteNonQuery(
-                query, parameters);
-        }
-        // Lấy Danh Sách Sân Bóng Đang trống
-        public int LaySanBongDangTrong()
-        {
-            string sql = @"SELECT COUNT(*)
-                           FROM SANBONG
-                           WHERE TrangThai = N'Trống'";
-            int soLuong = Convert.ToInt32(DataProvider.Instance.ExecuteScalar(sql));
-            return soLuong;
-        }
-        // Lấy Lịch Theo Ngày 
-        public DataTable GetDanhSachSan(int MaLoai)
-        {
-            string query = @" 
-            SELECT
-                        sb.MaSan,
-                        sb.TenSan,
-                        ls.TenLoai,
-                        ls.DonGiaGio,
-                        sb.TrangThai
-            FROM SanBong sb
-            INNER JOIN LoaiSan ls
-                ON sb.MaLoai = ls.MaLoai
-            WHERE sb.MaLoai = ls.MaLoai
-            ORDER BY sb.MaSan;";
-            SqlParameter[] parameters =
-            {
-                new SqlParameter("@Maloai",MaLoai)
-            };
-            return DataProvider.Instance.ExecuteQuery(query,parameters);
-        }
-        
     }
 }

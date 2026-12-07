@@ -1,0 +1,77 @@
+@startuml TuanTu_DatSanTrucTuyen
+title Biểu đồ tuần tự chức năng Đặt sân trực tuyến
+autonumber
+
+actor "Khách hàng" as KH
+boundary ":GDDatSan" as GD
+control ":DKDatSan" as DK
+entity ":San" as San
+entity ":BangGia" as BG
+entity ":ChiTietDatSan" as CT
+entity ":DatSan" as DS
+boundary ":GDCongThanhToan" as TT
+boundary ":GDThongBao" as TB
+actor "VNPay" as VNP
+
+KH -> GD : chonDatSan()
+activate GD
+GD --> KH : hienThiForm()
+KH -> GD : timSanTrong(ngay, loaiSan)
+GD -> DK : timSanTrong(ngay, loaiSan)
+activate DK
+DK -> San : layDanhSach(loaiSan)
+San --> DK : dsSan
+DK -> CT : layLichDaDat(ngay)
+CT --> DK : dsDaDat
+DK -> BG : layGia(loaiSan, ngay)
+BG --> DK : bangGia
+DK -> DK : ghepLuoiLich(dsSan, dsDaDat, bangGia)
+DK --> GD : danhSachO
+deactivate DK
+GD -> GD : hienThiLuoiLich(danhSachO)
+
+KH -> GD : datSan(dsO, ghiChu)
+GD -> DK : taoDatSan(maKH, dsO, ghiChu)
+activate DK
+note right of DK : Bước kiểm tra trùng + tạo phiếu\nchạy trong 1 transaction (khóa UPDLOCK)
+DK -> CT : kiemTraTrung(dsO)
+CT --> DK : biTrung
+
+alt biTrung = true
+  DK --> GD : loi("Sân đã được đặt")
+  GD --> KH : thongBao(), taiLaiLuoiLich()
+else biTrung = false
+  DK -> DK : tinhTien(dsO) : tongTien, tienCoc
+  DK -> DS : tao(maKH, tongTien, tienCoc, ghiChu)\n[CHO_THANH_TOAN]
+  DS --> DK : maDatSan
+  loop mỗi ô trong dsO
+    DK -> CT : themChiTiet(maDatSan, maSan, ngay, khungGio, donGia)
+  end
+  DK -> TT : taoYeuCauThanhToan(maDatSan, tienCoc)
+  TT --> DK : urlThanhToan
+  DK --> GD : urlThanhToan
+  GD --> KH : chuyenHuongVNPay(urlThanhToan)
+end
+deactivate DK
+deactivate GD
+
+== Khách hàng thanh toán trên VNPay ==
+
+KH -> VNP : thanhToan(tienCoc)
+VNP -> TT : IPN(maDatSan, ketQua)
+activate TT
+TT -> DK : xacNhanCoc(maDatSan, ketQua)
+activate DK
+alt ketQua = thành công
+  DK -> DS : capNhatTrangThai(DA_XAC_NHAN)
+  DK -> TB : guiMaDatSan(maKH, maDatSan)
+  TB --> KH : email/SMS mã đặt sân
+else ketQua = thất bại
+  DK -> DS : capNhatTrangThai(DA_HUY)
+  DK -> CT : giaiPhongO(maDatSan)
+end
+DK --> TT : daXuLy
+deactivate DK
+TT --> VNP : phanHoiIPN(RspCode)
+deactivate TT
+@enduml

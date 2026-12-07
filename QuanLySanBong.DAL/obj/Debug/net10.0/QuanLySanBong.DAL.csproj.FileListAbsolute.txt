@@ -1,0 +1,16 @@
+D:\DFL\Project\.NET\QuanLy\Football_project\QuanLySanBong.DAL\bin\Debug\net10.0\QuanLySanBong.DAL.deps.json
+D:\DFL\Project\.NET\QuanLy\Football_project\QuanLySanBong.DAL\bin\Debug\net10.0\QuanLySanBong.DAL.dll
+D:\DFL\Project\.NET\QuanLy\Football_project\QuanLySanBong.DAL\bin\Debug\net10.0\QuanLySanBong.DAL.pdb
+D:\DFL\Project\.NET\QuanLy\Football_project\QuanLySanBong.DAL\bin\Debug\net10.0\QuanLySanBong.DTO.dll
+D:\DFL\Project\.NET\QuanLy\Football_project\QuanLySanBong.DAL\bin\Debug\net10.0\QuanLySanBong.DTO.pdb
+D:\DFL\Project\.NET\QuanLy\Football_project\QuanLySanBong.DAL\obj\Debug\net10.0\QuanLySanBong.DAL.csproj.AssemblyReference.cache
+D:\DFL\Project\.NET\QuanLy\Football_project\QuanLySanBong.DAL\obj\Debug\net10.0\QuanLySanBong.DAL.GeneratedMSBuildEditorConfig.editorconfig
+D:\DFL\Project\.NET\QuanLy\Football_project\QuanLySanBong.DAL\obj\Debug\net10.0\QuanLySanBong.DAL.AssemblyInfoInputs.cache
+D:\DFL\Project\.NET\QuanLy\Football_project\QuanLySanBong.DAL\obj\Debug\net10.0\QuanLySanBong.DAL.AssemblyInfo.cs
+D:\DFL\Project\.NET\QuanLy\Football_project\QuanLySanBong.DAL\obj\Debug\net10.0\QuanLySanBong.DAL.csproj.CoreCompileInputs.cache
+D:\DFL\Project\.NET\QuanLy\Football_project\QuanLySanBong.DAL\obj\Debug\net10.0\QuanLySanBong.DAL.sourcelink.json
+D:\DFL\Project\.NET\QuanLy\Football_project\QuanLySanBong.DAL\obj\Debug\net10.0\QuanLySa.EBA136E1.Up2Date
+D:\DFL\Project\.NET\QuanLy\Football_project\QuanLySanBong.DAL\obj\Debug\net10.0\QuanLySanBong.DAL.dll
+D:\DFL\Project\.NET\QuanLy\Football_project\QuanLySanBong.DAL\obj\Debug\net10.0\refint\QuanLySanBong.DAL.dll
+D:\DFL\Project\.NET\QuanLy\Football_project\QuanLySanBong.DAL\obj\Debug\net10.0\QuanLySanBong.DAL.pdb
+D:\DFL\Project\.NET\QuanLy\Football_project\QuanLySanBong.DAL\obj\Debug\net10.0\ref\QuanLySanBong.DAL.dll

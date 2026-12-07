@@ -1,6 +1,4 @@
-
 using System;
-using System.Data;
 using System.Windows.Forms;
 using QuanLySanBong.BUS;
 
@@ -8,90 +6,77 @@ namespace QuanLySanBong.GUI
 {
     public partial class FormDangNhap : Form
     {
-        private TaiKhoanBUS taiKhoanBUS = new TaiKhoanBUS();
+        private readonly TaiKhoanBUS taiKhoanBUS = new TaiKhoanBUS();
 
         public FormDangNhap()
         {
             InitializeComponent();
         }
 
-        private void btnDangNhap_Click(object sender, EventArgs e)
+        private async void btnDangNhap_Click(object sender, EventArgs e)
         {
             string tenDangNhap = txtTenDangNhap.Text.Trim();
             string matKhau = txtMatKhau.Text;
 
-            DataTable data = taiKhoanBUS.DangNhap(
-                tenDangNhap, matKhau);
-
-            if (data != null && data.Rows.Count > 0)
+            btnDangNhap.Enabled = false;
+            try
             {
-                string hoTen = data.Rows[0]["HoTen"].ToString();
-                string vaiTro = data.Rows[0]["VaiTro"].ToString();
-
-                MessageBox.Show(
-                    "Đăng nhập thành công. Xin chào " + hoTen,
-                    "Thông báo",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information
-                );
-
-                Form_Main formMain = new Form_Main();
-
-                this.Hide();
-
-                formMain.FormClosed += (s, args) =>
+                bool thanhCong = await TienIch.TaiAsync(this, () => taiKhoanBUS.DangNhap(tenDangNhap, matKhau));
+                if (!thanhCong)
                 {
-                    this.Close();
-                };
+                    ThongBao.CanhBao("Tên đăng nhập hoặc mật khẩu không đúng.");
+                    txtMatKhau.SelectAll();
+                    txtMatKhau.Focus();
+                    return;
+                }
+                MoManHinhChinh();
+            }
+            catch (ArgumentException ex)
+            {
+                ThongBao.CanhBao(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                ThongBao.Loi(ex, "Không đăng nhập được.");
+            }
+            finally
+            {
+                if (!IsDisposed) btnDangNhap.Enabled = true;
+            }
+        }
 
+        /// <summary>Ẩn form đăng nhập trong lúc dùng phần mềm; đăng xuất thì hiện lại.</summary>
+        private void MoManHinhChinh()
+        {
+            Hide();
+            bool daDangXuat;
+            using (var formMain = new Form_Main())
+            {
                 formMain.ShowDialog();
+                daDangXuat = formMain.DaDangXuat;
+            }
+
+            if (daDangXuat)
+            {
+                txtMatKhau.Clear();
+                Show();
+                txtMatKhau.Focus();
             }
             else
             {
-                MessageBox.Show(
-                    "Tên đăng nhập hoặc mật khẩu không đúng.",
-                    "Thông báo",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning
-                );
+                Close();
             }
-        } // Đóng btnDangNhap_Click  
+        }
 
         private void btnDangKy_Click(object sender, EventArgs e)
         {
             using (FormDangKy form = new FormDangKy())
-            {
-                form.ShowDialog();
-            }
+                form.ShowDialog(this);
         }
+
         private void btnThoat_Click(object sender, EventArgs e)
         {
             Application.Exit();
         }
-
-        private void txtTenDangNhap_TextChanged(object sender, EventArgs e)
-        {
-        }
-
-        private void lblTieuDe_Click(object sender, EventArgs e)
-        {
-        }
-
-        private void FormDangNhap_Load(object sender, EventArgs e)
-        {
-        }
-
-        private void lblMatKhau_Click(object sender, EventArgs e)
-        {
-        }
-
-        private void txtMatKhau_TextChanged(object sender, EventArgs e)
-        {
-        }
-
-        private void button1_Click(object sender, EventArgs e)
-        {
-
-        }
-    } // Đóng class FormDangNha
-} // Đóng namespace
+    }
+}

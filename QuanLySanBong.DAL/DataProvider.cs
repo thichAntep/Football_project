@@ -1,97 +1,82 @@
 ﻿using System;
 using System.Data;
-using Microsoft.Data.SqlClient;//Cung cấp các lớp kết nối SQL Server như SqlConnection, SqlCommand,SqlParameter
-                             // Nếu dùng .NET mới thì cài NuGet: Microsoft.Data.SqlClient
+using Microsoft.Data.SqlClient; // NuGet: Microsoft.Data.SqlClient
 
 namespace QuanLySanBong.DAL
 {
+    /// <summary>
+    /// Lớp duy nhất mở kết nối tới SQL Server. Mỗi lệnh mở 1 kết nối mới trong khối using
+    /// (ADO.NET tự dùng connection pool nên việc này rẻ) và đóng ngay khi xong.
+    /// </summary>
     public class DataProvider
     {
-        // 1 Field (trường dữ liệu)  connectionSTR =  "..." 
-        /*
-         Phạm Vi: private (vì chuỗi kết nối không cần thay đổi )
-        */
-        private string connectionSTR = @"Server=tcp:southcaodangdulich.database.windows.net,1433;Initial Catalog=southatcaodangdulich;User ID=PhamPhucQuyet;Password=MatKhauMoiManh#2026;Encrypt=True;TrustServerCertificate=False;Connection Timeout=60;";//@"Server=.;Database=QuanLySanBong;Trusted_Connection=True;TrustServerCertificate=True;";
-        /*
-         Phạm Vi: private(chỉ truy cập bên trong class)
-         thuộc tính : static 
-         kiểu dữ liệu là DataProvider */
-        private static DataProvider instance; // 1 field (Trường dữ liệu)
-        public static DataProvider Instance // 1 property Không phải method
-        {
-            get { 
-                /*
-                 Kiểm tra xem instance đã có chưa nếu chưa tạo 1 đối đượng mới */
-                if (instance == null) 
-                    instance = new DataProvider(); 
-                return instance; // Trả về đổi tượng đc lưu 
-            }
-            private set
+        private const string connectionSTR = @"Server=tcp:southcaodangdulich.database.windows.net,1433;Initial Catalog=southatcaodangdulich;User ID=PhamPhucQuyet;Password=MatKhauMoiManh#2026;Encrypt=True;TrustServerCertificate=False;Connection Timeout=60;";//@"Server=.;Database=QuanLySanBong;Trusted_Connection=True;TrustServerCertificate=True;";
+
+        // Thời gian tối đa (giây) cho 1 câu lệnh
+        private const int COMMAND_TIMEOUT = 30;
+
+        // Azure SQL serverless tự "ngủ" khi không dùng; lần kết nối đầu báo lỗi 40613
+        // "Database is not currently available". Thử lại vài lần để chờ DB thức dậy.
+        private static readonly SqlRetryLogicBaseProvider retryProvider =
+            SqlConfigurableRetryFactory.CreateExponentialRetryProvider(new SqlRetryLogicOption
             {
-                instance = value;
-            }
+                NumberOfTries = 5,
+                DeltaTime = TimeSpan.FromSeconds(2),
+                MaxTimeInterval = TimeSpan.FromSeconds(20),
+                TransientErrors = new[] { 40613, 40197, 40501, 49918, 49919, 49920, 4060, 4221, 233, 64, 10053, 10054, 10060 }
+            });
+
+        private static readonly DataProvider instance = new DataProvider();
+        public static DataProvider Instance => instance;
+
+        private DataProvider() { }
+
+        private static SqlConnection MoKetNoi()
+        {
+            var connection = new SqlConnection(connectionSTR) { RetryLogicProvider = retryProvider };
+            connection.Open();
+            return connection;
         }
 
-        private DataProvider() { } // 1 contructer
+        private static SqlCommand TaoLenh(SqlConnection connection, string query, SqlParameter[]? parameters)
+        {
+            var command = new SqlCommand(query, connection) { CommandTimeout = COMMAND_TIMEOUT };
+            if (parameters != null)
+                command.Parameters.AddRange(parameters);
+            return command;
+        }
 
-        // Dùng cho câu lệnh SELECT (trả về bảng dữ liệu DataTable)
-        public DataTable ExecuteQuery( 
-            string query,                       // Tham số chứa câu lệnh SQL
-            SqlParameter[] parameters = null)   //  Mảng các tham số SQL nếu ko truyền vào mặc định là null
-        {   // Câu lệnh SqlParameter-> truyền giá trị tham số vào câu SQL
-            DataTable data = new DataTable();   // Tạo 1 đối tượng DataTable để chứa kết quả truy vấn
-            // Tạo kết nối với SQL SERVER
-            using (SqlConnection connection = new SqlConnection(connectionSTR))
+        // SELECT -> DataTable
+        public DataTable ExecuteQuery(string query, SqlParameter[]? parameters = null)
+        {
+            DataTable data = new DataTable();
+            using (SqlConnection connection = MoKetNoi())
+            using (SqlCommand command = TaoLenh(connection, query, parameters))
+            using (SqlDataAdapter adapter = new SqlDataAdapter(command))
             {
-                connection.Open(); // Mở Kết nối    // query là câu lệnh cần thưc hiện // connection là đường kết nối đến server
-                SqlCommand command = new SqlCommand(query, connection); // SqlCommand 1 class trong thư viện Microsoft.Data.SqlClient 
-                // SqlCommand dùng để gửi và thực thi câu lệnh 
-                if (parameters != null)
-                {
-                    command.Parameters.AddRange(parameters);
-                }
-                SqlDataAdapter adapter = new SqlDataAdapter(command);
                 adapter.Fill(data);
             }
             return data;
         }
 
-        // Dùng cho câu lệnh INSERT, UPDATE, DELETE (trả về số dòng bị ảnh hưởng)
-        public int ExecuteNonQuery(string query, SqlParameter[] parameters = null)
+        // INSERT, UPDATE, DELETE -> số dòng bị ảnh hưởng
+        public int ExecuteNonQuery(string query, SqlParameter[]? parameters = null)
         {
-            int data = 0;
-            using (SqlConnection connection = new SqlConnection(connectionSTR))
+            using (SqlConnection connection = MoKetNoi())
+            using (SqlCommand command = TaoLenh(connection, query, parameters))
             {
-                connection.Open();
-                SqlCommand command = new SqlCommand(query, connection); 
-                if (parameters != null)
-                {
-                    command.Parameters.AddRange(parameters);
-                }
-                data = command.ExecuteNonQuery();
+                return command.ExecuteNonQuery();
             }
-            return data;
         }
-        public object ExecuteScalar(string query, SqlParameter[] parameters = null)
+
+        // Lấy 1 giá trị (ô đầu tiên của kết quả)
+        public object? ExecuteScalar(string query, SqlParameter[]? parameters = null)
         {
-            object data = null;
-
-            using (SqlConnection connection = new SqlConnection(connectionSTR))
+            using (SqlConnection connection = MoKetNoi())
+            using (SqlCommand command = TaoLenh(connection, query, parameters))
             {
-                connection.Open();
-
-                using (SqlCommand command = new SqlCommand(query, connection))
-                {
-                    if (parameters != null)
-                    {
-                        command.Parameters.AddRange(parameters);
-                    }
-
-                    data = command.ExecuteScalar();
-                }
+                return command.ExecuteScalar();
             }
-
-            return data;
         }
     }
 }

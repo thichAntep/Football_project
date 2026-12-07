@@ -9,10 +9,11 @@ namespace QuanLySanBong.BUS
     public class DatSanBUS
     {
         private readonly DatSanDAL dal = new DatSanDAL();
+        private readonly LoaiSanDAL loaiSanDal = new LoaiSanDAL();
 
         public List<LoaiSanDTO> LayLoaiSan()
         {
-            return dal.LayDanhSachLoaiSan();
+            return loaiSanDal.LayDanhSach();
         }
 
         // Khung giờ có thể kết thúc sau 0h (vd 23:45 -> 01:15) nên cộng thêm 24h khi giờ kết thúc <= giờ bắt đầu
@@ -69,7 +70,7 @@ namespace QuanLySanBong.BUS
         {
             loi = "";
 
-            if (PhienDangNhap.MaTK <= 0) { loi = "Chưa đăng nhập (PhienDangNhap.MaTK chưa được gán)."; return false; }
+            if (PhienDangNhap.MaTK <= 0) { loi = "Phiên đăng nhập không hợp lệ. Vui lòng đăng nhập lại."; return false; }
             if (o == null) { loi = "Hãy chọn một ô sân trống trên sơ đồ."; return false; }
             if (o.SanBaoTri) { loi = "Sân đang bảo trì."; return false; }
             if (o.MaPhieu.HasValue) { loi = "Khung giờ này đã có người đặt."; return false; }

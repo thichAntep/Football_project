@@ -8,36 +8,27 @@ namespace QuanLySanBong.BUS
 {
     public class BaoCaoBUS
     {
-        private static BaoCaoBUS instance;
-        public static BaoCaoBUS Instance
-        {
-            get { if (instance == null) instance = new BaoCaoBUS(); return instance; }
-            private set { instance = value; }
-        }
+        private static readonly BaoCaoBUS instance = new BaoCaoBUS();
+        public static BaoCaoBUS Instance => instance;
 
         private BaoCaoBUS() { }
 
-        public DataTable GetDanhSachSanBong()
-        {
-            return BaoCaoDAL.Instance.GetDanhSachSanBong();
-        }
+        public DataTable GetDanhSachSanBong() => BaoCaoDAL.Instance.GetDanhSachSanBong();
 
+        /// <summary>Hóa đơn từ đầu ngày tuNgay đến hết ngày denNgay.</summary>
         public List<BaoCaoHoaDonDTO> GetDanhSachHoaDon(DateTime tuNgay, DateTime denNgay, int maSan)
         {
-            List<BaoCaoHoaDonDTO> list = new List<BaoCaoHoaDonDTO>();
-            DataTable data = BaoCaoDAL.Instance.GetDanhSachHoaDonBaoCao(tuNgay, denNgay, maSan);
+            if (tuNgay.Date > denNgay.Date)
+                throw new ArgumentException("Ngày bắt đầu không được lớn hơn ngày kết thúc.");
 
+            DataTable data = BaoCaoDAL.Instance.GetDanhSachHoaDonBaoCao(tuNgay.Date, denNgay.Date.AddDays(1), maSan);
+
+            var list = new List<BaoCaoHoaDonDTO>();
             foreach (DataRow item in data.Rows)
-            {
                 list.Add(new BaoCaoHoaDonDTO(item));
-            }
-
             return list;
         }
 
-        public DataTable GetThongKeDichVu(DateTime tuNgay, DateTime denNgay)
-        {
-            return BaoCaoDAL.Instance.GetThongKeDichVu(tuNgay, denNgay);
-        }
+        public ThongKeHomNayDTO LayThongKeHomNay() => BaoCaoDAL.Instance.LayThongKeHomNay(DateTime.Now);
     }
 }

@@ -1,63 +1,51 @@
-﻿
-using QuanLySanBong.DAL;
-using System;
+﻿using System;
 using System.Data;
+using QuanLySanBong.DAL;
+using QuanLySanBong.DTO;
 
 namespace QuanLySanBong.BUS
 {
     public class TaiKhoanBUS
     {
-        private TaiKhoanDAL taiKhoanDAL = new TaiKhoanDAL();
+        private readonly TaiKhoanDAL taiKhoanDAL = new TaiKhoanDAL();
 
-        // Đăng nhập
-        public DataTable DangNhap(string tenDangNhap, string matKhau)
-        {    // .IsNullOrWhiteSpace(value);
-            // Parameters : Value -> String    | Returns = Boolean
-            // Hàm trả về "True" với giá trị rỗng trong value
-            // Hàm Trả về "Flase" với giá trị ký tự hoặc khoảng trắng
-            if (string.IsNullOrWhiteSpace(tenDangNhap))
-                return null;
+        /// <summary>
+        /// Đăng nhập. Thành công: lưu tài khoản vào PhienDangNhap và trả về true.
+        /// </summary>
+        public bool DangNhap(string tenDangNhap, string matKhau)
+        {
+            if (string.IsNullOrWhiteSpace(tenDangNhap) || string.IsNullOrEmpty(matKhau))
+                throw new ArgumentException("Vui lòng nhập tên đăng nhập và mật khẩu.");
 
-            if (string.IsNullOrWhiteSpace(matKhau))
-                return null;
+            DataTable data = taiKhoanDAL.DangNhap(tenDangNhap.Trim(), matKhau);
+            if (data.Rows.Count == 0)
+                return false;
 
-            return taiKhoanDAL.DangNhap(tenDangNhap, matKhau);
+            DataRow r = data.Rows[0];
+            PhienDangNhap.MaTK = Convert.ToInt32(r["MaTK"]);
+            PhienDangNhap.HoTen = r["HoTen"].ToString()!;
+            PhienDangNhap.VaiTro = r["VaiTro"].ToString()!;
+            return true;
         }
 
-        // Đăng ký
-        public int DangKy(
-            string tenDangNhap,
-            string matKhau,
-            string hoTen)
+        /// <summary>Đăng ký tài khoản nhân viên mới. Ném ArgumentException khi dữ liệu không hợp lệ.</summary>
+        public void DangKy(string tenDangNhap, string matKhau, string nhapLai, string hoTen)
         {
-            // Bước 1: Kiểm tra thông tin trống
-            if (string.IsNullOrWhiteSpace(tenDangNhap) ||
-                string.IsNullOrWhiteSpace(matKhau) ||
-                string.IsNullOrWhiteSpace(hoTen))
-            {   // Throw phát hiện ném 1 ngoại lệ
-                throw new ArgumentException( // ArgumentExceptrion tạo ra lỗi
-                    "Vui lòng nhập đầy đủ thông tin!");
-            }
+            tenDangNhap = (tenDangNhap ?? "").Trim();
+            hoTen = (hoTen ?? "").Trim();
 
-            // Bước 2: Loại bỏ khoảng trắng ở đầu và cuối
-            // Câu lệnh 
-            tenDangNhap = tenDangNhap.Trim(); // .Trim() Loại Bỏ khoảng trắng đầu cuối
-            hoTen = hoTen.Trim();
-
-            // Bước 3: Kiểm tra tên đăng nhập đã tồn tại chưa
+            if (tenDangNhap.Length == 0 || string.IsNullOrEmpty(matKhau) || hoTen.Length == 0)
+                throw new ArgumentException("Vui lòng nhập đầy đủ thông tin.");
+            if (tenDangNhap.Length > 50 || hoTen.Length > 100)
+                throw new ArgumentException("Tên đăng nhập tối đa 50 ký tự, họ tên tối đa 100 ký tự.");
+            if (matKhau.Length < 4)
+                throw new ArgumentException("Mật khẩu phải có ít nhất 4 ký tự.");
+            if (matKhau != nhapLai)
+                throw new ArgumentException("Mật khẩu nhập lại không khớp.");
             if (taiKhoanDAL.KiemTraTenDangNhap(tenDangNhap))
-            {
-                throw new ArgumentException(
-                    "Tên đăng nhập đã tồn tại!");
-            }
+                throw new ArgumentException("Tên đăng nhập đã tồn tại.");
 
-            // Bước 4: Thêm tài khoản với quyền Khách Hàng
-            return taiKhoanDAL.DangKy(
-                tenDangNhap,
-                matKhau,
-                hoTen,
-                "NhanVien");
+            taiKhoanDAL.DangKy(tenDangNhap, matKhau, hoTen, HangSo.VAI_TRO_NHAN_VIEN);
         }
     }
 }
-

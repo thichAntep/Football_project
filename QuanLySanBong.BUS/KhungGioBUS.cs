@@ -1,10 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using System.Collections.Generic;
+using QuanLySanBong.DAL;
+using QuanLySanBong.DTO;
 
 namespace QuanLySanBong.BUS
 {
-    internal class KhungGioBUS
+    public class KhungGioBUS
     {
+        public List<KhungGioDTO> LayDanhSach() => LichSanDAL.Instance.GetAllKhungGio();
     }
 }
